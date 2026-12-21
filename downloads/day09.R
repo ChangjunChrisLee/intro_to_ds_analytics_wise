@@ -1,124 +1,152 @@
-# Day 9 · From Analysis to Data Story
-# Will your headline still be true after someone changes the code?
-# A film club wants a one-page brief about differences between critics and audiences.
-# Its definition of a large gap may change. Make the text and the chart update together,
-# then transfer the method to your own notebook.
+# Day 9 · AI-Assisted and Responsible Data Analysis
+# Monday, 4 January 2027 · Live class. Audit the simulated AI response using Seoul
+# bike data. Bring your individual candidate for the team approval discussion in the
+# last 20 minutes.
+# Simulated reply to audit · “Seoul averaged 704.6 rentals per operating hour. The
+# 295 zero hours show that nobody wanted bikes. Stations near universities were
+# busiest. The 18:00 peak proves students commute home then.”
+# Can a correct calculation support a misleading AI answer?
+# We use an instructor-written simulation of an AI response. Everyone audits the same
+# claims. You can finish without an AI account or uploading any data. The question is
+# how many rentals Seoul recorded per hour while the system was operating.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
 
 
-# 09:00–09:15   Find the reader ----
-# Predict · Does a row represent one trip?
+# Audit 1 · Mark the claims ----
+# Predict · Which parts could a table of hourly citywide counts possibly verify?
+
+
+# Try · Create a four-row audit note. For each claim write a required field, a
+# calculation or comparison, and your provisional verdict. Keep the first version to
+# compare with your final decision.
+# Write your attempt here.
+
+
+
+# Audit 1 lab · Check the available evidence ----
+# Predict · Would `is.na()` tell you whether a proposed column exists?
 library(tidyverse)
-glimpse(mpg)
-mpg |> slice_head(n = 3)
+bike <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
+names(bike)
+c("hour", "station_id", "bike_count", "functioning_day") %in% names(bike)
 
-# Try · Inspect the column names and first three rows. Write a two-sentence reply to one
-# reader. Include the evidence you would still need for the other.
+# Try · Run the check. Write your own vector that tests for `age`, `trip_purpose` and
+# `date`. Write the earliest and latest dates and state the geographic unit in words.
 # Write your attempt here.
 
 
 
-# 09:15–09:35   Read a Quarto file from the top ----
-# Predict · Will a chart appear if its code is hidden?
-file.exists("data/movies_ratings.csv")
-films <- read_csv("data/movies_ratings.csv", show_col_types = FALSE)
-films |> select(film, rt_audience_pct, rt_critic_pct) |> slice_head(n = 3)
+# Audit 2 · Reproduce before repairing ----
+# Predict · For the fictional counts 0, 3 and 9, what happens when the zero represents a
+# closure?
+all_hours <- bike |>
+  summarise(hours = n(), missing = sum(is.na(bike_count)),
+            rentals = sum(bike_count), average = mean(bike_count))
+print(all_hours, width = Inf)
+round(all_hours$average, 4)
 
-# Try · Find the setup chunk, chart chunk and first sentence. Click Render. Identify the
-# source file and its HTML result. If rendering stops, read the first error and check
-# the file location before editing the analysis.
+# Try · Calculate both toy means. Reproduce the assistant’s number in R. Then check
+# whether ignoring missing values changes the result. State exactly which hours your
+# first number includes.
 # Write your attempt here.
 
 
 
-# 09:35–10:00   Decide what counts as disagreement ----
-# Predict · If one film has a gap of +12 and another −12, what happens when we average
-# them?
-gaps <- films |>
-  transmute(film, distance = abs(rt_audience_pct - rt_critic_pct)) |>
-  drop_na(distance)
-gaps |> summarise(rows = n(), titles = n_distinct(film))
+# Audit 2 lab · Find the missing condition ----
+# Predict · A new row has a true service flag and zero rentals. Should it enter an
+# operating-hour average?
+bike |>
+  mutate(zero = bike_count == 0) |>
+  count(functioning_day, zero)
 
-# Try · Calculate the signed and absolute means of those two examples by hand. Run the
-# code, then write a pipeline that finds the three widest gaps and retains their titles.
+# Try · Write a fresh pipeline to store only operating hours. Summarize their count, sum
+# and mean. Compare with the full file and explain why one number stays fixed. Document
+# the rule even if a shortcut happens to give the same result.
 # Write your attempt here.
 
 
 
-# 10:00–10:30   Connect a number to a sentence ----
-# Predict · How many films would we lose by using a strict greater-than sign?
-limit <- 10
-large <- sum(gaps$distance >= limit)
-total <- nrow(gaps)
-large
-total
+# Audit 3 · Verify by a second route ----
+# Predict · What assumption would fail if a closed hour had a positive rental count?
+operating <- bike |> filter(functioning_day)
+direct <- mean(operating$bike_count)
+closed <- sum(!bike$functioning_day)
+reconstructed <- sum(bike$bike_count) / (nrow(bike) - closed)
+stopifnot(near(direct, reconstructed))
+round(c(direct, reconstructed), 4)
 
-# Try · In the script, count films exactly at the cutoff. Save your own copy of
-# story.qmd. Replace 10 with 15 in the setup chunk, render and check the changed
-# sentence and line. Then write an inline expression for a percentage rounded to one
-# decimal.
+# Try · Run the independent check. Calculate the change in rentals per hour and write a
+# revised sentence reporting both averages. Explain why the change cannot be called a
+# gain caused by opening longer.
 # Write your attempt here.
 
 
 
-# 10:40–11:00   Rebuild one notebook result ----
-# Predict · Which object would be missing if a classmate ran only the plotting lines?
+# Audit 3 lab · Debug a convincing peak ----
+# Predict · Can a high average at 18:00 establish who took the trips?
+operating |>
+  group_by(hour) |>
+  summarise(total = sum(bike_count), .groups = "drop") |>
+  arrange(desc(total)) |>
+  slice_head(n = 3)
 
-
-# Try · On paper list the chain of dependencies. Create a new QMD beside data. Write the
-# import, the smallest necessary transformation and a check yourself. Render before
-# adding the figure.
+# Try · Run the suggested total. Then independently rank mean rentals by clock hour,
+# carrying along the number of observations. Keep ties. Report the largest mean and
+# remove the unsupported explanation about students.
 # Write your attempt here.
 
 
 
-# 11:00–11:30   Write the page without copying the example ----
-# Predict · Which number must stay synchronized with your caption?
+# Audit 4 · Ask for help without sharing records ----
+# Predict · Could an assistant explain the problem using three invented rows?
+toy <- tibble(open = c(FALSE, TRUE, TRUE), rentals = c(0, 3, 9))
+toy |> filter(open) |> summarise(average = mean(rentals))
 
-
-# Try · Close the worked example. Write one chart chunk with a descriptive label and alt
-# text, one computed sentence and a source line. Render. Read it at normal laptop width
-# and remove anything that competes with the central comparison.
+# Try · Write a prompt asking for an explanation of why a mean is wrong. Use only made-
+# up rows. Run the toy example yourself. Add an open hour with zero rentals and compare
+# a status filter with a positive-count filter. You do not need to send the prompt.
 # Write your attempt here.
 
 
 
-# 11:30–11:50   Trade reports ----
-# Predict · Can someone identify the comparison without reading the script?
+# Audit 4 lab · Attribute and revise ----
+# Predict · Which audience might be harmed by a decision based on the unsupported
+# station claim?
 
 
-# Try · Swap rendered pages. Write four lines for your partner. I think the claim is __.
-# I found the evidence in __. I could misread __. I would change __ because __. Then
-# exchange source files and check the named input.
+# Try · Return to the four original claims. Assign a verdict to each. Write a corrected
+# statement and name the evidence a station-level decision would require. Include your
+# own AI-use disclosure.
 # Write your attempt here.
 
 
 
-# 11:50–12:15   Repair and repeat ----
-# Predict · Would a different filter change the denominator, the numerator or both?
+# Independent check · Submit the audit ----
+# Predict · Which statement from the original reply was easiest to believe?
 
 
-# Try · Adopt one review suggestion. Change one input, render, confirm a dependent value
-# changes as expected and restore it. Restart R, render again, then open the HTML from
-# the Files pane. Record the difference between the two drafts.
+# Try · Rerun the script and reconcile your note. Reflect on one risk you initially missed and a specific safeguard you will use for your final
+# project.
 # Write your attempt here.
 
 
 
-# 12:15–12:30   Read the final claim aloud ----
-# Predict · What would a reader remember if the chart disappeared?
+# Stretch · Calculate the mean of the 24 clock-hour means and compare it with the
+# operating-hour mean. Explain why giving each clock hour equal weight can differ from
+# giving each observed hour equal weight.
+# Submit · AI verification note and responsible-use reflection. For each original claim
+# record the test, result, verdict and correction. Include your rerunnable R checks,
+# data credit, disclosure and a privacy or bias safeguard.
+# Exit · An AI assistant invents a station map from the same file. What would you ask
+# for before using it?
 
 
-# Try · Read your sentence in 20 seconds. Ask a partner to repeat the unit, time and
-# limitation. Save the revised page and its source together.
-# Write your attempt here.
+# Team question approval ----
+# Use the last 20 minutes for your team proposal. Compare Day 8 candidates and select
+# one question your team can answer. Document the dataset and source, the question
+# and why it matters. Explain one planned quality check.
 
-
-
-# Stretch · Use one Quarto parameter for the cutoff and compare two rendered versions.
-# Explain where your audience would see a difference.
-# Submit · Revised one-page data story. Include the editable QMD and rendered HTML, the
-# input or its permitted retrieval instructions, the source and a brief description of
-# the revision.
-# Exit · Your chart updates when the data change, but the headline stays the same. What
-# would you inspect first?
+# For external proposals, show the public source, terms of use, size and variable
+# descriptions. Ask the instructor to review the question and source. Record approval
+# or requested changes, the review date and the next step. While approval is pending,
+# use only a WISE sample. Do not begin external data analysis before approval.

@@ -1,4 +1,6 @@
 # Day 7 · Prediction Without the Hype
+# Thursday, 31 December 2026 · Prediction lab, team formation and final project
+# brief. Reserve the last 15 minutes for your team.
 # Would a rule based only on the clock help a team spot busy rental hours?
 # A Seoul bike operations team wants to flag hours that might need extra attention. For
 # this exercise, a busy hour means at least 800 recorded rentals across the system. We
@@ -10,7 +12,7 @@
 # Start in the WISE project. Work through each block in order. Save your own attempts.
 
 
-# 09:00–09:15   Identify the answer before building the model ----
+# Identify the answer before building the model ----
 # Predict · At 07:55, what can you know about the hour beginning at 08:00?
 
 
@@ -21,7 +23,7 @@
 
 
 
-# 09:15–09:35   Try a decision tree on paper ----
+# Try a decision tree on paper ----
 # Predict · How many errors would an always-quiet rule make?
 
 
@@ -32,7 +34,7 @@
 
 
 
-# 09:35–09:55   Build one label per operating hour ----
+# Build one label per operating hour ----
 # Predict · How would 799, 800 and 801 be labelled?
 library(tidyverse)
 raw <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
@@ -50,7 +52,7 @@ glimpse(hours)
 
 
 
-# 09:55–10:10   Protect a future test period ----
+# Protect a future test period ----
 # Predict · Which table receives the hour beginning on 1 October at midnight if it is
 # open?
 cutoff <- as.Date("2018-10-01")
@@ -66,7 +68,7 @@ nrow(test)
 
 
 
-# 10:10–10:30   Give a simple guess a fair chance ----
+# Give a simple guess a fair chance ----
 # Predict · What kind of error can a constant quiet rule never make?
 frequency <- train |> count(actual, sort = TRUE)
 frequency
@@ -80,7 +82,7 @@ guess
 
 
 
-# 10:40–11:10   Fit the tree and follow its branches ----
+# Fit the tree and follow its branches ----
 # Predict · Could two leaves make the same prediction but contain different proportions
 # of busy hours?
 tree <- rpart::rpart(
@@ -100,7 +102,7 @@ predict(tree, newdata = probes, type = "class")
 
 
 
-# 11:10–11:35   Open the test set once ----
+# Open the test set once ----
 # Predict · Will the training majority necessarily remain equally common in October and
 # November?
 labels <- predict(tree, newdata = select(test, hour), type = "class")
@@ -117,7 +119,7 @@ scored |>
 
 
 
-# 11:35–12:00   Count mistakes before recommending an alert ----
+# Count mistakes before recommending an alert ----
 # Predict · Which cell contains a missed rush?
 scored |>
   count(actual, predicted) |>
@@ -130,13 +132,12 @@ scored |>
 
 
 
-# 12:00–12:30   Write a model card and challenge it ----
+# Write a model card and challenge it ----
 # Predict · Would you send a truck automatically for every alert?
 
 
-# Try · Spend twelve minutes drafting the card. Give a partner eight minutes to trace a
-# prediction and check one rate. Revise your recommendation for five minutes, then
-# answer the exit question.
+# Try · Draft the card, trade checks with a partner and revise one recommendation.
+# Answer the exit question.
 # Write your attempt here.
 
 
@@ -149,3 +150,18 @@ scored |>
 # count, a limitation and your deployment recommendation.
 # Exit · A teammate proposes adding the total number of rentals for the predicted day.
 # Is this safe at 08:00? Suggest a replacement.
+
+
+# Team formation and final project brief ----
+# Form your final project team in the last 15 minutes. Choose a shared place for
+# notes and assign someone to record decisions. Each person should suggest a possible
+# audience and decision.
+
+# Choose Your Data Story counts for 40% of the course. Use a WISE dataset or propose
+# an external public source. Explain one question, support a comparison with a clear
+# visual and discuss a limitation. The team showcase on Thursday, 7 January includes
+# seven minutes to present and three minutes for questions.
+
+# Prepare one candidate individually on Day 8. Bring your source, question,
+# motivation and quality check on Day 9. Teams request approval then. Do not analyze
+# an external dataset before instructor approval.

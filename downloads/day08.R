@@ -1,139 +1,86 @@
-# Day 8 · AI-Assisted and Responsible Data Analysis
-# Can a correct calculation support a misleading AI answer?
-# This is the asynchronous New Year’s Day lesson. Work at your own pace. Use the short
-# recorded modules when available or follow the written explanations below. Pause for
-# the lab after each prompt. Save the R script and your own decisions as you go.
-# We use an instructor-written simulation of an AI response. Everyone audits the same
-# claims. You can finish without an AI account or uploading any data. The question is
-# how many rentals Seoul recorded per hour while the system was operating.
-# Start in the WISE project. Work through each block in order. Save your own attempts.
+# Day 8 · From Patterns to Questions
+# Friday, 1 January 2027 · Asynchronous study via WISE iCampus. Watch both ML4HS
+# recordings and bring an individual proposal to your team on Monday, 4 January. You
+# can do the entire task on paper. No programming or data upload is required.
+
+# Choose a pattern ----
+# ML4HS Week 4 · From Patterns to Questions (46:22)
+
+# Watch on WISE iCampus. As you listen, note an observation and the question it
+# suggests. Separate what you saw from one explanation you are tempted to add.
+
+# Try it with a course example. A game can have many reviews and a low share of
+# positive reviews. Could those two measures answer different questions for a student
+# games club? Decide which measure your reader actually needs.
+
+# My notes
 
 
-# 00:00–00:15   Module 1 · Mark the claims ----
-# Predict · Which parts could a table of hourly citywide counts possibly verify?
+# Write an answerable question ----
+# “Are free games better?” leaves the outcome and population open. A narrower
+# question is “In the WISE July 2026 Steam sample, how does the median positive
+# review share compare between free and paid games?” One game contributes one
+# percentage.
+
+# Now choose your own topic. Specify the records, period, groups or trend,
+# measurement and unit. Name the reader and one decision the answer could influence.
+# Keep a possible explanation separate from the comparison.
+
+# My notes
 
 
-# Try · Create a four-row audit note. For each claim write a required field, a
-# calculation or comparison, and your provisional verdict. Keep the first version to
-# compare with your final decision.
-# Write your attempt here.
+# Keep the comparison reproducible ----
+# ML4HS Week 12 · Data Freeze and Comparison Readiness (42:27)
+
+# Watch on WISE iCampus. A data freeze keeps the exact version used for a comparison.
+# Write down the provider, date, version, file name and how someone could obtain that
+# version again. Preserve the raw input.
+
+# Ask whether both groups use the same unit, time window and definition. A review
+# count and a percentage cannot be compared as if they measured the same thing. List
+# the columns that would support your own question.
+
+# My notes
 
 
+# Plan a quality check ----
+# If each game should have one row, a repeated identifier could give one game extra
+# weight. Before computing anything, choose one check for your own candidate and
+# describe what you would do if it failed. A missing release year affects a
+# comparison by release year even when a free-versus-paid comparison remains
+# possible.
 
-# 00:15–00:35   Module 1 lab · Check the available evidence ----
-# Predict · Would `is.na()` tell you whether a proposed column exists?
+# Use the WISE course sample for practice. If you propose an external public dataset,
+# consult its documentation and use terms only. Wait for instructor approval before
+# any external data analysis.
+
+# My notes
+
+
+# Bring one individual candidate ----
+# Fill this in independently. It is a proposal, so leave the answer open.
+
+# My candidate question is __. My source and snapshot are __. One row represents __.
+# This matters to __ because __. Before analysis, I will check __. If the check
+# fails, I will __.
+
+# Bring it to the Day 9 live class. Your team will compare ideas, choose one, and
+# request instructor approval. Keep a WISE fallback if your first choice is external.
+
+# My notes
+
+
+# Optional R check · WISE Steam sample only ----
+# Predict whether counting rows gives the same result as counting distinct game IDs.
+# Read the pipe as passing the game table into a one-row summary. The test is.na()
+# flags missing years. Summing those flags counts missing entries.
 library(tidyverse)
-bike <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
-names(bike)
-c("hour", "station_id", "bike_count", "functioning_day") %in% names(bike)
+games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
+games |>
+  summarise(rows = n(), ids = n_distinct(app_id),
+            missing_years = sum(is.na(release_year)))
 
-# Try · Run the check. Write your own vector that tests for `age`, `trip_purpose` and
-# `date`. Write the earliest and latest dates and state the geographic unit in words.
-# Write your attempt here.
-
-
-
-# 00:35–01:00   Module 2 · Reproduce before repairing ----
-# Predict · For the fictional counts 0, 3 and 9, what happens when the zero represents a
-# closure?
-all_hours <- bike |>
-  summarise(hours = n(), missing = sum(is.na(bike_count)),
-            rentals = sum(bike_count), average = mean(bike_count))
-print(all_hours, width = Inf)
-round(all_hours$average, 4)
-
-# Try · Calculate both toy means. Reproduce the assistant’s number in R. Then check
-# whether ignoring missing values changes the result. State exactly which hours your
-# first number includes.
-# Write your attempt here.
-
-
-
-# 01:00–01:30   Module 2 lab · Find the missing condition ----
-# Predict · A new row has a true service flag and zero rentals. Should it enter an
-# operating-hour average?
-bike |>
-  mutate(zero = bike_count == 0) |>
-  count(functioning_day, zero)
-
-# Try · Write a fresh pipeline to store only operating hours. Summarize their count, sum
-# and mean. Compare with the full file and explain why one number stays fixed. Document
-# the rule even if a shortcut happens to give the same result.
-# Write your attempt here.
-
-
-
-# 01:40–02:05   Module 3 · Verify by a second route ----
-# Predict · What assumption would fail if a closed hour had a positive rental count?
-operating <- bike |> filter(functioning_day)
-direct <- mean(operating$bike_count)
-closed <- sum(!bike$functioning_day)
-reconstructed <- sum(bike$bike_count) / (nrow(bike) - closed)
-stopifnot(near(direct, reconstructed))
-round(c(direct, reconstructed), 4)
-
-# Try · Run the independent check. Calculate the change in rentals per hour and write a
-# revised sentence reporting both averages. Explain why the change cannot be called a
-# gain caused by opening longer.
-# Write your attempt here.
-
-
-
-# 02:05–02:25   Module 3 lab · Debug a convincing peak ----
-# Predict · Can a high average at 18:00 establish who took the trips?
-operating |>
-  group_by(hour) |>
-  summarise(total = sum(bike_count), .groups = "drop") |>
-  arrange(desc(total)) |>
-  slice_head(n = 3)
-
-# Try · Run the suggested total. Then independently rank mean rentals by clock hour,
-# carrying along the number of observations. Keep ties. Report the largest mean and
-# remove the unsupported explanation about students.
-# Write your attempt here.
-
-
-
-# 02:25–02:50   Module 4 · Ask for help without sharing records ----
-# Predict · Could an assistant explain the problem using three invented rows?
-toy <- tibble(open = c(FALSE, TRUE, TRUE), rentals = c(0, 3, 9))
-toy |> filter(open) |> summarise(average = mean(rentals))
-
-# Try · Write a prompt asking for an explanation of why a mean is wrong. Use only made-
-# up rows. Run the toy example yourself. Add an open hour with zero rentals and compare
-# a status filter with a positive-count filter. You do not need to send the prompt.
-# Write your attempt here.
-
-
-
-# 02:50–03:15   Module 4 lab · Attribute and revise ----
-# Predict · Which audience might be harmed by a decision based on the unsupported
-# station claim?
-
-
-# Try · Return to the four original claims. Assign a verdict to each. Write a corrected
-# statement and name the evidence a station-level decision would require. Include your
-# own AI-use disclosure.
-# Write your attempt here.
-
-
-
-# 03:15–03:30   Independent check · Submit the audit ----
-# Predict · Which statement from the original reply was easiest to believe?
-
-
-# Try · Use ten minutes to rerun and reconcile the note. Use five minutes to reflect on
-# one risk you initially missed and a specific safeguard you will use for your final
-# project.
-# Write your attempt here.
-
-
-
-# Stretch · Calculate the mean of the 24 clock-hour means and compare it with the
-# operating-hour mean. Explain why giving each clock hour equal weight can differ from
-# giving each observed hour equal weight.
-# Submit · AI verification note and responsible-use reflection. For each original claim
-# record the test, result, verdict and correction. Include your rerunnable R checks,
-# data credit, disclosure and a privacy or bias safeguard.
-# Exit · An AI assistant invents a station map from the same file. What would you ask
-# for before using it?
+# Compare your result with 200 rows, 200 distinct IDs and 1 missing release year.
+# Which question would that blank affect? A count of distinct IDs alone cannot
+# guarantee complete IDs or balanced groups. Keep this check separate from your own
+# proposal.

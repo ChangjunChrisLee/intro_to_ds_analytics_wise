@@ -27,21 +27,42 @@ Reader / question / source and sample / cleaning decision / visual / numeric fin
 ## 07 · Model card
 Intended decision / threshold and prediction time / training and test windows / features / excluded information / baseline and model with denominators / one branch / false alarms and misses / whom errors affect / limits
 
-## 08 · AI verification
+## 07 · Team formation
+
+Team / audience / shared notes location / decision recorder / one idea per member
+
+## 08 · From Patterns to Questions
+
+Watch on WISE iCampus.
+
+1. ML4HS Week 4 · From Patterns to Questions (46:22)
+2. ML4HS Week 12 · Data Freeze and Comparison Readiness (42:27)
+
+Individual preparation. No programming required.
+
+My candidate question is …. My source and snapshot are …. One row represents …. This matters to … because …. Before analysis, I will check …. If the check fails, I will ….
+
+## 09 · AI verification
 Claim | Evidence needed | R check | Independent check | Verdict | Correction
 ---|---|---|---|---|---
  | | | | |
 Privacy risk / unsupported inference / how I checked the answer / what I disclosed
 
-## 09 · Peer review
+## 09 · Team question approval
+
+Dataset and source / proposed question / why it matters / quality check / WISE fallback / instructor decision and date / revisions requested
+
+Check the source documentation and permissions for an external proposal. Wait for approval before any external data analysis.
+
+## 10 · Quarto team draft and peer review
 Reader and intended action / headline in your words / numerical check / chart feedback / citation / missing limit / change after render
 
-## 10 · Team proposal and canvas
+## 11A · Optional reference for the team canvas and prototype
 Dataset with source and use terms / research question / why it matters
 External data require instructor approval before analysis. Record approval here.
 Audience / row unit / fields and units / exclusions / planned comparison / chart sketch / minimum deliverable / optional extension / responsibilities / date of instructor check-in / prototype
 
-## 11 · Rehearsal
+## 11B · Main studio and rehearsal
 Evidence sequence / sensitivity check / reproduce from a clean session / peer objection / revision / named presenter and time for each part / likely questions
 
 ## 12 · Showcase

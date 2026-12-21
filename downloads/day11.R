@@ -1,12 +1,15 @@
-# Day 11 · Build Your Data Story
+# Day 11 · Choose & Build Your Data Story · Part B
+# Wednesday, 6 January 2027 · Main team studio. Open your Day 10 draft. If needed,
+# consult day11_choose.R for the optional Part A canvas and prototype. Use approved
+# data only. Review, revise and rehearse for 7 January.
 # Does your headline survive a different reasonable calculation?
 # The games club could ask about a typical game or about all reviews together. Reproduce
 # the original comparison, then test how much the answer depends on the choice. Apply
 # the same kind of challenge to your own project.
-# Start in the WISE project. Work through each block in order. Save your own attempts.
+# Start in the WISE project. Follow the team studio timetable and use relevant examples as needed. Save your own attempts.
 
 
-# 09:00–09:15   Restart and recover ----
+# Restart and recover ----
 # Predict · What result should the analyst expect before running anything?
 library(tidyverse)
 games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
@@ -21,7 +24,7 @@ games |>
 
 
 
-# 09:15–09:40   See how weighting changes a question ----
+# See how weighting changes a question ----
 # Predict · Will pooling move the answer closer to 90% or 50%?
 tiny <- tibble(positive = c(9, 1), reviews = c(10, 2))
 tiny |>
@@ -35,7 +38,7 @@ tiny |>
 
 
 
-# 09:40–10:05   Separate the effects of two choices ----
+# Separate the effects of two choices ----
 # Predict · Will the paid-minus-free difference have the same sign in all three
 # comparisons?
 rates <- games |>
@@ -54,7 +57,7 @@ rates
 
 
 
-# 10:05–10:30   Run a sensitivity check on your project ----
+# Run a sensitivity check on your project ----
 # Predict · What would you say if the direction reversed?
 
 
@@ -66,7 +69,7 @@ rates
 
 
 
-# 10:40–11:05   Choose a visual sequence ----
+# Choose a visual sequence ----
 # Predict · What does your second visual add that a sentence could not?
 rates |>
   pivot_longer(cols = c(typical, avg, pooled),
@@ -83,7 +86,7 @@ rates |>
 
 
 
-# 11:05–11:30   Make the report auditable ----
+# Make the report auditable ----
 # Predict · If your input uses several rows per title, should a title-level uniqueness
 # check pass?
 
@@ -95,7 +98,7 @@ rates |>
 
 
 
-# 11:30–11:50   Review another team’s work ----
+# Review another team’s work ----
 # Predict · Which claim would an informed skeptic challenge first?
 
 
@@ -106,18 +109,17 @@ rates |>
 
 
 
-# 11:50–12:15   Rehearse with a timer ----
+# Rehearse with a timer ----
 # Predict · Which sentence will you drop if the opening runs long?
 
 
-# Try · Draft a speaking order. Run two complete ten-minute rounds with different
-# listeners and reserve five minutes for edits. Record the end time, first unclear term
-# and one audience question from each round.
+# Try · Draft a speaking order. Practise a seven-minute talk and three minutes of questions. Record the end time, first unclear term
+# and one audience question from your listener.
 # Write your attempt here.
 
 
 
-# 12:15–12:30   Freeze a reproducible draft ----
+# Freeze a reproducible draft ----
 # Predict · Does the presentation use numbers from the latest render?
 
 

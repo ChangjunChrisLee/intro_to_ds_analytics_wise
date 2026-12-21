@@ -1,129 +1,135 @@
-# Day 10 · Choose Your Data Story
-# Could a second team answer your question from the same file?
-# Choose Your Data Story begins with a proposal another person can test. Use a campus
-# games club as a rehearsal, then replace its question with your own.
+# Day 10 · A Data Story with Quarto
+# Tuesday, 5 January 2027 · Work through the film example, then draft a page with
+# your approved team data. Use the WISE example if approval is pending. Render
+# locally in RStudio.
+# Will your headline still be true after someone changes the code?
+# A film club wants a one-page brief about differences between critics and audiences.
+# Its definition of a large gap may change. Make the text and the chart update together,
+# then apply the method to your team project.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
 
 
-# 09:00–09:15   Start a team and a decision ----
-# Predict · Which version could you investigate with a store snapshot?
-
-
-# Try · Each person proposes one reader and a decision. Choose one pair. Assign a data
-# lead, analyst, visual editor and skeptical reviewer. Combine roles in smaller groups
-# and give everyone a second person to check their work.
-# Write your attempt here.
-
-
-
-# 09:15–09:35   Select a feasible source ----
-# Predict · Could you identify a person’s route from one hour of bike rentals?
-
-
-# Try · Write down a preferred source and a WISE fallback. Name the row unit, coverage,
-# available measurements, permission to reuse the file and one question it cannot
-# answer.
-# Write your attempt here.
-
-
-
-# 09:35–10:00   Turn an interest into a proposal ----
-# Predict · Does a title with a million reviews have more influence on that median than
-# one with a thousand?
-
-
-# Try · Write the three proposal lines. Dataset and source __. Research question with
-# population, period, variable and comparison __. Why this matters to a specific reader
-# __. Trade proposals and underline every word without a corresponding measurement.
-# Write your attempt here.
-
-
-
-# 10:00–10:30   Test the example and meet the instructor ----
-# Predict · What evidence would tell you that an identifier repeats?
+# Find the reader ----
+# Predict · Does a row represent one trip?
 library(tidyverse)
-games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
-games |> glimpse()
-games |>
-  summarise(across(c(is_free, positive_pct, release_year),
-                   ~ sum(is.na(.x))))
+glimpse(mpg)
+mpg |> slice_head(n = 3)
 
-# Try · Inspect the sample and write a check for the number of distinct IDs. Take your
-# three proposal lines and the planned dictionary to an instructor check-in. Record
-# requested changes and approval status. Use only a course dataset until external
-# approval arrives.
+# Try · Inspect the column names and first three rows. Write a two-sentence reply to one
+# reader. Include the evidence you would still need for the other.
 # Write your attempt here.
 
 
 
-# 10:40–11:00   Design the minimum analysis ----
-# Predict · Which part of your plan could you remove without changing the question?
+# Read a Quarto file from the top ----
+# Predict · Will a chart appear if its code is hidden?
+file.exists("data/movies_ratings.csv")
+films <- read_csv("data/movies_ratings.csv", show_col_types = FALSE)
+films |> select(film, rt_audience_pct, rt_critic_pct) |> slice_head(n = 3)
 
-
-# Try · Write the inclusion rule, denominator, statistic, chart type and one alternative
-# definition. Draw a small example with four invented records. Mark it as fictional.
-# Calculate the result by hand.
+# Try · Find the setup chunk, chart chunk and first sentence. Click Render. Identify the
+# source file and its HTML result. If rendering stops, read the first error and check
+# the file location before editing the analysis.
 # Write your attempt here.
 
 
 
-# 11:00–11:25   Build an exploratory table ----
-# Predict · How many rows should the summary contain? Which columns should be numeric?
-sample_games <- games |>
-  mutate(plan = if_else(is_free, "Free", "Paid"))
-sample_games |>
-  group_by(plan) |>
-  summarise(titles = n(), typical = median(positive_pct),
-            .groups = "drop")
+# Decide what counts as disagreement ----
+# Predict · If one film has a gap of +12 and another −12, what happens when we average
+# them?
+gaps <- films |>
+  transmute(film, distance = abs(rt_audience_pct - rt_critic_pct)) |>
+  drop_na(distance)
+gaps |> summarise(rows = n(), titles = n_distinct(film))
 
-# Try · Run the example, then close it. From a blank R script, import your approved
-# data, name the rows you retain and create one summary that shows both the result and
-# its denominator. Explain each line to a teammate.
+# Try · Calculate the signed and absolute means of those two examples by hand. Run the
+# code, then write a pipeline that finds the three widest gaps and retains their titles.
 # Write your attempt here.
 
 
 
-# 11:25–11:50   Sketch first and then code ----
-# Predict · Could a difference between medians coexist with overlapping groups?
-prototype <- ggplot(sample_games, aes(plan, positive_pct)) +
-  geom_boxplot() +
-  labs(x = NULL, y = "Positive reviews per title (%)",
-       title = "Steam sample, July 2026")
-prototype
+# Connect a number to a sentence ----
+# Predict · How many films would we lose by using a strict greater-than sign?
+limit <- 10
+large <- sum(gaps$distance >= limit)
+total <- nrow(gaps)
+large
+total
 
-# Try · Draw your axes and mark each observation or summary. Write a new ggplot call for
-# your own data. Add units, a period and an informative title. Save a PNG using an
-# explicitly named plot object.
+# Try · In the script, count films exactly at the cutoff. Save your own copy of
+# story.qmd. Replace 10 with 15 in the setup chunk, render and check the changed
+# sentence and line. Then write an inline expression for a percentage rounded to one
+# decimal.
 # Write your attempt here.
 
 
 
-# 11:50–12:15   Challenge the prototype ----
-# Predict · What could reverse your comparison or weaken its relevance?
+# Build a team result from your approved question ----
+# Predict · Which object would be missing if a classmate ran only the plotting lines?
 
 
-# Try · Write a claim in one sentence. Ask the other team to identify the source,
-# measurement, comparison and one missing fact. Set a specific test for tomorrow. Have
-# the instructor confirm the revised canvas before calling it approved.
+# Try · On paper list the chain of dependencies. Create a new QMD beside data. Write the
+# import, the smallest necessary transformation and a check yourself. Render before
+# adding the figure.
 # Write your attempt here.
 
 
 
-# 12:15–12:30   Leave a handoff ----
-# Predict · Could a teammate start if the analyst were absent?
+# Write the page without copying the example ----
+# Predict · Which number must stay synchronized with your caption?
 
 
-# Try · Save the canvas and prototype. Exchange a fresh copy with a teammate. Have them
-# locate the command that produced the chart and say which change they will test first.
+# Try · Close the worked example. Write one chart chunk with a descriptive label and alt
+# text, one computed sentence and a source line. Render. Read it at normal laptop width
+# and remove anything that competes with the central comparison.
 # Write your attempt here.
 
 
 
-# Stretch · Propose one additional analysis and explain which decision it could change.
-# If it cannot change the answer, simplify the plan.
-# Submit · Approved project canvas and prototype visualization. Canvas fields: dataset
-# and source, question, importance, audience, permissions and approval, row unit,
-# variable dictionary, inclusion rule, summary, chart, limitation, minimum and stretch
-# goals, roles, next check. Record pending approval truthfully.
-# Exit · Your team learns that each row is a transaction and customers can return. What
-# claim needs rewriting?
+# Trade reports ----
+# Predict · Can someone identify the comparison without reading the script?
+
+
+# Try · Swap rendered pages. Write four lines for your partner. I think the claim is __.
+# I found the evidence in __. I could misread __. I would change __ because __. Then
+# exchange source files and check the named input.
+# Write your attempt here.
+
+
+
+# Repair and repeat ----
+# Predict · Would a different filter change the denominator, the numerator or both?
+
+
+# Try · Adopt one review suggestion. Change one input, render, confirm a dependent value
+# changes as expected and restore it. Restart R, render again, then open the HTML from
+# the Files pane. Record the difference between the two drafts.
+# Write your attempt here.
+
+
+
+# Read the final claim aloud ----
+# Predict · What would a reader remember if the chart disappeared?
+
+
+# Try · Read your sentence in 20 seconds. Ask a partner to repeat the unit, time and
+# limitation. Save the revised page and its source together.
+# Write your attempt here.
+
+
+
+# Stretch · Use one Quarto parameter for the cutoff and compare two rendered versions.
+# Explain where your audience would see a difference.
+# Submit · Revised one-page data story. Include the editable QMD and rendered HTML, the
+# input or its permitted retrieval instructions, the source and a brief description of
+# the revision.
+# Exit · Your chart updates when the data change, but the headline stays the same. What
+# would you inspect first?
+
+
+# Apply the method to your team project ----
+# Use your approved question and data to draft a team page. In RStudio, save a copy
+# of the Quarto file beside data/. Replace the example with your own import, check,
+# chart, computed sentence, source and limitation. Restart R and render it. Save the
+# QMD and HTML for Day 11. If approval is pending, practise with the WISE example
+# only.

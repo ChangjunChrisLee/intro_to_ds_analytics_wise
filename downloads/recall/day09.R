@@ -1,71 +1,90 @@
-# Day 9 · From Analysis to Data Story · Recall practice
+# Day 9 · AI-Assisted and Responsible Data Analysis · Recall practice
+# Monday, 4 January 2027 · Live class. Audit the simulated AI response using Seoul
+# bike data. Bring your individual candidate for the team approval discussion in the
+# last 20 minutes.
+# Simulated reply to audit · “Seoul averaged 704.6 rentals per operating hour. The
+# 295 zero hours show that nobody wanted bikes. Stations near universities were
+# busiest. The 18:00 peak proves students commute home then.”
 # Work from the questions. Use the lesson if stuck.
-# Files: data/movies_ratings.csv
+# Files: data/travel_seoul_bikes.csv
 
-# 09:00–09:15   Find the reader ----
-# Inspect the column names and first three rows. Write a two-sentence reply to one
-# reader. Include the evidence you would still need for the other.
-
-
-
-# 09:15–09:35   Read a Quarto file from the top ----
-# Find the setup chunk, chart chunk and first sentence. Click Render. Identify the
-# source file and its HTML result. If rendering stops, read the first error and check
-# the file location before editing the analysis.
+# Audit 1 · Mark the claims ----
+# Create a four-row audit note. For each claim write a required field, a calculation or
+# comparison, and your provisional verdict. Keep the first version to compare with your
+# final decision.
 
 
 
-# 09:35–10:00   Decide what counts as disagreement ----
-# Calculate the signed and absolute means of those two examples by hand. Run the code,
-# then write a pipeline that finds the three widest gaps and retains their titles.
+# Audit 1 lab · Check the available evidence ----
+# Run the check. Write your own vector that tests for `age`, `trip_purpose` and `date`.
+# Write the earliest and latest dates and state the geographic unit in words.
 
 
 
-# 10:00–10:30   Connect a number to a sentence ----
-# In the script, count films exactly at the cutoff. Save your own copy of story.qmd.
-# Replace 10 with 15 in the setup chunk, render and check the changed sentence and line.
-# Then write an inline expression for a percentage rounded to one decimal.
+# Audit 2 · Reproduce before repairing ----
+# Calculate both toy means. Reproduce the assistant’s number in R. Then check whether
+# ignoring missing values changes the result. State exactly which hours your first
+# number includes.
 
 
 
-# 10:40–11:00   Rebuild one notebook result ----
-# On paper list the chain of dependencies. Create a new QMD beside data. Write the
-# import, the smallest necessary transformation and a check yourself. Render before
-# adding the figure.
+# Audit 2 lab · Find the missing condition ----
+# Write a fresh pipeline to store only operating hours. Summarize their count, sum and
+# mean. Compare with the full file and explain why one number stays fixed. Document the
+# rule even if a shortcut happens to give the same result.
 
 
 
-# 11:00–11:30   Write the page without copying the example ----
-# Close the worked example. Write one chart chunk with a descriptive label and alt text,
-# one computed sentence and a source line. Render. Read it at normal laptop width and
-# remove anything that competes with the central comparison.
+# Audit 3 · Verify by a second route ----
+# Run the independent check. Calculate the change in rentals per hour and write a
+# revised sentence reporting both averages. Explain why the change cannot be called a
+# gain caused by opening longer.
 
 
 
-# 11:30–11:50   Trade reports ----
-# Swap rendered pages. Write four lines for your partner. I think the claim is __. I
-# found the evidence in __. I could misread __. I would change __ because __. Then
-# exchange source files and check the named input.
+# Audit 3 lab · Debug a convincing peak ----
+# Run the suggested total. Then independently rank mean rentals by clock hour, carrying
+# along the number of observations. Keep ties. Report the largest mean and remove the
+# unsupported explanation about students.
 
 
 
-# 11:50–12:15   Repair and repeat ----
-# Adopt one review suggestion. Change one input, render, confirm a dependent value
-# changes as expected and restore it. Restart R, render again, then open the HTML from
-# the Files pane. Record the difference between the two drafts.
+# Audit 4 · Ask for help without sharing records ----
+# Write a prompt asking for an explanation of why a mean is wrong. Use only made-up
+# rows. Run the toy example yourself. Add an open hour with zero rentals and compare a
+# status filter with a positive-count filter. You do not need to send the prompt.
 
 
 
-# 12:15–12:30   Read the final claim aloud ----
-# Read your sentence in 20 seconds. Ask a partner to repeat the unit, time and
-# limitation. Save the revised page and its source together.
+# Audit 4 lab · Attribute and revise ----
+# Return to the four original claims. Assign a verdict to each. Write a corrected
+# statement and name the evidence a station-level decision would require. Include your
+# own AI-use disclosure.
 
 
 
-# Stretch · Use one Quarto parameter for the cutoff and compare two rendered versions.
-# Explain where your audience would see a difference.
-# Submit · Revised one-page data story. Include the editable QMD and rendered HTML, the
-# input or its permitted retrieval instructions, the source and a brief description of
-# the revision.
-# Exit · Your chart updates when the data change, but the headline stays the same. What
-# would you inspect first?
+# Independent check · Submit the audit ----
+# Rerun the script and reconcile your note. Reflect on one risk you initially missed and a specific safeguard you will use for your final
+# project.
+
+
+
+# Stretch · Calculate the mean of the 24 clock-hour means and compare it with the
+# operating-hour mean. Explain why giving each clock hour equal weight can differ from
+# giving each observed hour equal weight.
+# Submit · AI verification note and responsible-use reflection. For each original claim
+# record the test, result, verdict and correction. Include your rerunnable R checks,
+# data credit, disclosure and a privacy or bias safeguard.
+# Exit · An AI assistant invents a station map from the same file. What would you ask
+# for before using it?
+
+
+# Team question approval ----
+# Use the last 20 minutes for your team proposal. Compare Day 8 candidates and select
+# one question your team can answer. Document the dataset and source, the question
+# and why it matters. Explain one planned quality check.
+
+# For external proposals, show the public source, terms of use, size and variable
+# descriptions. Ask the instructor to review the question and source. Record approval
+# or requested changes, the review date and the next step. While approval is pending,
+# use only a WISE sample. Do not begin external data analysis before approval.
