@@ -23,10 +23,30 @@ function route(){
  if(aim){if(aim.tagName==='DETAILS'){aim.hidden=false;aim.open=true}aim.scrollIntoView()}else window.scrollTo(0,0)
 }
 function saveBlob(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function dl(name){const a=document.createElement('a');a.href='downloads/'+name;a.download=name.split('/').pop();document.body.appendChild(a);a.click();a.remove()}
+function dl(name,version){const a=document.createElement('a');a.href='downloads/'+name+(version?'?v='+version:'');a.download=name.split('/').pop();document.body.appendChild(a);a.click();a.remove()}
 function progress(){for(let area of all('[data-progress]')){let page=area.closest('section'),boxes=all('input[type=checkbox]',page);area.textContent=boxes.filter(x=>x.checked).length+' of '+boxes.length+' activities reviewed'}}
 for(let field of all('[data-key]')){let key=field.dataset.key,box=field.type==='checkbox';if(box)field.checked=get(key)==='1';else field.value=get(key);field.addEventListener('input',()=>{set(key,box?(field.checked?'1':'0'):field.value);if(box)progress()})}
-function show(idx){let k=Math.max(0,Math.min(41,idx));$('#slides').selectedIndex=k;$('#slideview').src='assets/lecture-'+(k+1)+'.png';$('#slideview').alt=$('#slides').selectedOptions[0].textContent;$('#number').textContent=(k+1)+' / 42';$('#prev').disabled=k===0;$('#next').disabled=k===41}
+function show(idx){
+ const menu=$('#slides'),count=menu.options.length;
+ const current=Math.max(0,Math.min(count-1,idx));
+ menu.selectedIndex=current;
+ const option=menu.options[current],image=$('#slideview'),page=$('#slide-page');
+ image.src=option.dataset.image;
+ image.alt=option.textContent;
+ const counter=(current+1)+' / '+count;
+ $('#number').textContent=counter;
+ // The original 42-slide snapshots have a printed counter in the top right.
+ page.hidden=!option.dataset.tone;
+ if(!page.hidden){
+  const dark=option.dataset.tone==='dark';
+  page.style.background=dark?'#103938':'#fafaf4';
+  page.style.color=dark?'#fad488':'#006d60';
+  page.textContent=counter.padStart(7,'0');
+ }
+ $('#survey-direct').hidden=!option.hasAttribute('data-survey');
+ $('#prev').disabled=current===0;
+ $('#next').disabled=current===count-1;
+}
 $('#slides').onchange=e=>show(e.target.selectedIndex);
 document.addEventListener('keydown',e=>{if(!viewer.open||e.target.tagName==='SELECT')return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show($('#slides').selectedIndex+(e.key==='ArrowLeft'?-1:1))}})
 document.addEventListener('click',async e=>{
@@ -40,7 +60,7 @@ document.addEventListener('click',async e=>{
   frame.replaceWith(fresh);
  }
 
- if(d.file)dl(d.file);
+ if(d.file)dl(d.file,d.version);
  if(d.show){show(+d.show-1);viewer.showModal()}
  if(b.id==='close')viewer.close();
  if(b.id==='prev'||b.id==='next')show($('#slides').selectedIndex+(b.id==='next'?1:-1));
