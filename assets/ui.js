@@ -2,10 +2,19 @@ const $=(s,d=document)=>d.querySelector(s),all=(s,d=document)=>[...d.querySelect
 const scratch={}; function get(k){try{return localStorage.getItem('wise-skku-2026-'+k)||scratch[k]||''}catch{return scratch[k]||''}}
 function set(k,v){scratch[k]=v;try{localStorage.setItem('wise-skku-2026-'+k,v)}catch{}}
 const main=$('main'),viewer=$('dialog');
+
+function syncDecks(page){
+ for(const frame of all('.lesson-deck iframe')){
+  if(page.contains(frame)){
+   if(!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+  }else if(frame.hasAttribute('src'))frame.removeAttribute('src');
+ }
+}
 function route(){
  const [name,spot]=location.hash.slice(1).split('/');
  const page=document.getElementById('view-'+name)||$('#view-home');
  all('main>section').forEach(el=>el.hidden=el!==page);
+ syncDecks(page);
  const kind=page.dataset.nav;
  all('header nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+kind));
  document.title=$('h1',page).innerText+' · WISE';
@@ -23,6 +32,14 @@ document.addEventListener('keydown',e=>{if(!viewer.open||e.target.tagName==='SEL
 document.addEventListener('click',async e=>{
  let b=e.target.closest('button');if(!b)return;
  let d=b.dataset;
+ if('reloadDeck' in d){
+  const frame=$('iframe',b.closest('.lesson-deck'));
+  if(!frame.hasAttribute('src'))return;
+  const fresh=frame.cloneNode(false);
+  fresh.src=frame.dataset.src;
+  frame.replaceWith(fresh);
+ }
+
  if(d.file)dl(d.file);
  if(d.show){show(+d.show-1);viewer.showModal()}
  if(b.id==='close')viewer.close();
