@@ -1,0 +1,13 @@
+alias,day_type,commute_min,music_min,video_min
+A01,Class,30,20,60
+A02,Class,10,35,45
+A03,Class,45,65,20
+A04,Class,15,0,30
+A05,Class,50,80,15
+A06,Class,20,40,90
+A07,Free,0,15,120
+A08,Free,25,45,75
+A09,Free,0,60,0
+A10,Free,0,90,110
+A11,Free,40,30,65
+A12,Free,10,0,50

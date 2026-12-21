@@ -1,0 +1,51 @@
+# WISE · Working notes
+Save one copy for the lesson. Use placeholders or public data in AI prompts. Keep identifying information out of shared code.
+
+## 01 · Data selfie
+Alias and recorded day / question / chart with units / two values / signed difference / one limitation / peer revision
+
+## 02 · Quality log
+Issue | Example ID | How detected | Decision | Rows affected | Check after export
+---|---|---|---|---|---
+ | | | | |
+
+## 03 · Chart makeover
+Original question / before and after / two design choices and their effects / what stayed constant / reader feedback
+
+## 04 · Comparison
+Unit and year / group sizes / center and spread / unusual case / result of sensitivity test / qualified conclusion
+
+## 05 · Storyboard
+Panel A · pattern and units
+Panel B · change over time
+Panel C · conditional comparison
+Alternative explanation / data source / question we cannot resolve
+
+## 06 · Individual visual data story
+Reader / question / source and sample / cleaning decision / visual / numeric finding / limitation / peer feedback / own revision / script / AI statement
+
+## 07 · Model card
+Intended decision / threshold and prediction time / training and test windows / features / excluded information / baseline and model with denominators / one branch / false alarms and misses / whom errors affect / limits
+
+## 08 · AI verification
+Claim | Evidence needed | R check | Independent check | Verdict | Correction
+---|---|---|---|---|---
+ | | | | |
+Privacy risk / unsupported inference / how I checked the answer / what I disclosed
+
+## 09 · Peer review
+Reader and intended action / headline in your words / numerical check / chart feedback / citation / missing limit / change after render
+
+## 10 · Team proposal and canvas
+Dataset with source and use terms / research question / why it matters
+External data require instructor approval before analysis. Record approval here.
+Audience / row unit / fields and units / exclusions / planned comparison / chart sketch / minimum deliverable / optional extension / responsibilities / date of instructor check-in / prototype
+
+## 11 · Rehearsal
+Evidence sequence / sensitivity check / reproduce from a clean session / peer objection / revision / named presenter and time for each part / likely questions
+
+## 12 · Showcase
+Seven-minute talk / three-minute Q&A / reproducible report / presentation / individual reflection on a decision changed by evidence
+
+## AI disclosure, when applicable
+Tool and purpose / what I shared / what I used or rejected / how I verified it / what remains uncertain

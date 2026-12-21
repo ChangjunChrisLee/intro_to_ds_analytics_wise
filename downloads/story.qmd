@@ -1,0 +1,52 @@
+---
+title: "How far apart were the film ratings?"
+author: "WISE • worked example for revision"
+format:
+  html:
+    embed-resources: true
+    toc: false
+    page-layout: article
+execute:
+  echo: false
+---
+
+<!-- Open this file in RStudio's Source mode. Keep it beside data/, not inside it.
+     Render once. Save a copy as my-story.qmd. Change the reader, threshold and
+     conclusion. Then use this structure for your own notebook question.
+     Replace the entire analysis, including the title, source and limitation. -->
+
+```{r}
+#| label: prepare
+#| message: false
+library(tidyverse)
+films <- read_csv("data/movies_ratings.csv", show_col_types = FALSE)
+limit <- 10
+gaps <- films |>
+  transmute(film, distance = abs(rt_audience_pct - rt_critic_pct)) |>
+  drop_na(distance)
+stopifnot(nrow(gaps) > 0, n_distinct(gaps$film) == nrow(gaps))
+large <- sum(gaps$distance >= limit)
+total <- nrow(gaps)
+```
+
+For our campus film club, a difference of at least `r limit` percentage points is a reason to read both sets of reviews. In this 2015 snapshot, **`r large` of `r total` selected films** met that threshold.
+
+```{r}
+#| label: distribution
+#| fig-height: 2.7
+#| fig-width: 7
+#| fig-alt: "Histogram of absolute differences in film ratings, with a dashed vertical line at the club's threshold."
+ggplot(gaps, aes(x = distance)) +
+  geom_histogram(binwidth = 5, boundary = 0, closed = "left",
+                 fill = "#126658", colour = "white") +
+  geom_vline(xintercept = limit, linetype = 2, linewidth = 1) +
+  labs(x = "Absolute gap in Rotten Tomatoes scores (percentage points)",
+       y = "Films", subtitle = "Dashed line marks our discussion threshold") +
+  theme_minimal(base_size = 11)
+```
+
+We subtracted the critic percentage from the audience percentage and kept the size of each difference. Both directions count. Each film receives equal weight. The threshold reflects our club's choice. The source selected films with ratings on several sites, so we cannot extend this result to all releases.
+
+Source: FiveThirtyEight, [Fandango score comparison](https://github.com/fivethirtyeight/data/tree/master/fandango), 24 August 2015. WISE column names and subset, CC BY 4.0. We calculated the absolute gap.
+
+<!-- Add your own AI-use statement here. Say what assistance you used and which result you verified. -->

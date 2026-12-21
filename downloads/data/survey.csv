@@ -1,0 +1,27 @@
+respondent,country_code,minutes_text
+S01,kr,0
+S02," KR ",30
+S03,KR,60 min
+S04,Kr,90
+S05,KR,120
+S06,kr,
+S07,jp,20
+S08,JP,40
+S09,JP,60
+S10,JP,80 min
+S11,Jp,100
+S12,JP,120
+S13,br,0
+S14,BR,15
+S15,BR,30 min
+S16,BR,45
+S17,Br,60
+S18,BR,?
+S19,fr,20
+S20,FR,40
+S21,FR,60
+S22,FR,80
+S23,Fr,100
+S24,FR,1500
+S25,ZZ,100
+S05,KR,120

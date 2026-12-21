@@ -1,0 +1,58 @@
+file,variable,description
+music_radio.csv,song,Song title
+music_radio.csv,artist,Artist label
+music_radio.csv,release_year,Release year; blank if unknown
+music_radio.csv,play_count,Observed radio plays in source
+music_radio.csv,release_decade,Release decade; blank if year unknown
+travel_seoul_bikes.csv,date,Date (ISO YYYY-MM-DD)
+travel_seoul_bikes.csv,bike_count,Rentals per hour
+travel_seoul_bikes.csv,hour,Hour 0–23
+travel_seoul_bikes.csv,temperature_c,Temperature (°C)
+travel_seoul_bikes.csv,humidity_pct,Relative humidity (%)
+travel_seoul_bikes.csv,wind_speed_ms,Wind speed (m/s)
+travel_seoul_bikes.csv,visibility_10m,Visibility (units of 10 m)
+travel_seoul_bikes.csv,dew_point_c,Dew point (°C)
+travel_seoul_bikes.csv,solar_mj_m2,Solar radiation (MJ/m²)
+travel_seoul_bikes.csv,rainfall_mm,Rainfall (mm)
+travel_seoul_bikes.csv,snowfall_cm,Snowfall (cm)
+travel_seoul_bikes.csv,season,Season
+travel_seoul_bikes.csv,holiday,TRUE when holiday
+travel_seoul_bikes.csv,functioning_day,TRUE when rental system operated
+travel_seoul_bikes.csv,weekday,Day of week (derived)
+movies_ratings.csv,film,Film label with year
+movies_ratings.csv,rt_critic_pct,Rotten Tomatoes critic score (%)
+movies_ratings.csv,rt_audience_pct,Rotten Tomatoes audience score (%)
+movies_ratings.csv,metacritic_critic,Metacritic critic score (0–100)
+movies_ratings.csv,metacritic_user,Metacritic user score (0–10)
+movies_ratings.csv,imdb_score,IMDb rating (0–10)
+movies_ratings.csv,fandango_stars,Fandango displayed stars (0–5)
+movies_ratings.csv,fandango_average,Fandango underlying average (0–5)
+movies_ratings.csv,imdb_votes,IMDb vote count
+movies_ratings.csv,fandango_votes,Fandango vote count
+movies_ratings.csv,critic_audience_gap_pp,Audience minus critic (percentage points)
+movies_ratings.csv,display_gap_stars,Displayed minus underlying stars
+games_steam.csv,app_id,Steam app ID
+games_steam.csv,game_title,Game title
+games_steam.csv,release_year,Release year; may be blank
+games_steam.csv,is_free,TRUE when free
+games_steam.csv,positive_reviews,Positive review count
+games_steam.csv,negative_reviews,Negative review count
+games_steam.csv,price_usd,Snapshot price (USD)
+games_steam.csv,review_count,Positive plus negative reviews
+games_steam.csv,positive_pct,Positive share (%)
+global_gapminder.csv,country,Country name
+global_gapminder.csv,continent,Continent
+global_gapminder.csv,year,Observation year
+global_gapminder.csv,life_expectancy,Life expectancy (years)
+global_gapminder.csv,population,Population
+global_gapminder.csv,gdp_per_capita,GDP per capita (historical PPP-adjusted dollars)
+media_day.csv,alias,Fictional student ID with one recorded day each
+media_day.csv,day_type,Class or Free day
+media_day.csv,commute_min,Total travel minutes on the recorded day
+media_day.csv,music_min,Music listening minutes including possible overlap with travel
+media_day.csv,video_min,Video watching minutes on the recorded day
+survey.csv,respondent,Fictional response ID. One row is duplicated
+survey.csv,country_code,Reported code with mixed case and spacing. ZZ is unmatched
+survey.csv,minutes_text,Self-reported video time yesterday in minutes. Check units and validity
+countries.csv,code,Unique lookup key for the four classroom codes
+countries.csv,country,Country name for the practice join

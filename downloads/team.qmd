@@ -1,0 +1,75 @@
+---
+title: "How did positive reviews vary between free and paid games?"
+author: "WISE • team example"
+format:
+  html:
+    embed-resources: true
+    toc: false
+    code-fold: true
+execute:
+  echo: true
+---
+
+<!-- This example runs with the supplied CSV in data/. For another project,
+     save a copy in the same folder and replace every section, including code,
+     captions, source, access conditions and AI disclosure. Keep only examples
+     that answer your team's question. Obtain approval before external analysis.
+     Your canvas should name the dataset, question, audience, importance,
+     unit, columns, inclusion rule, chart, check and roles. -->
+
+## Question
+
+A campus games club wants to understand reviews before exploring new titles. We compare typical game ratings in a historical sample of widely owned Steam titles. Each game counts once.
+
+```{r}
+#| label: inspect
+#| message: false
+library(tidyverse)
+games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
+stopifnot(n_distinct(games$app_id) == nrow(games),
+          !anyNA(games$app_id), !anyNA(games$is_free),
+          !anyNA(games$positive_pct),
+          all(games$review_count > 0),
+          all(games$review_count == games$positive_reviews + games$negative_reviews))
+analysis <- games |>
+  mutate(plan = if_else(is_free, "Free", "Paid"))
+by_plan <- analysis |>
+  group_by(plan) |>
+  summarise(titles = n(), typical = median(positive_pct),
+            pooled = 100 * sum(positive_reviews) / sum(review_count),
+            .groups = "drop")
+stopifnot(nrow(by_plan) == 2)
+paid <- by_plan |> filter(plan == "Paid")
+free <- by_plan |> filter(plan == "Free")
+```
+
+## Evidence
+
+The median positive share was **`r sprintf("%.1f", paid$typical)`%** for `r paid$titles` paid games and **`r sprintf("%.1f", free$typical)`%** for `r free$titles` free games. The paid-minus-free difference was `r sprintf("%.1f", paid$typical - free$typical)` percentage points.
+
+```{r}
+#| label: review-distribution
+#| fig-width: 7
+#| fig-height: 3.4
+#| fig-alt: "Two boxplots show game-level positive review shares for free and paid games."
+ggplot(analysis, aes(x = positive_pct, y = plan)) +
+  geom_boxplot(fill = "#92D0C7", width = 0.55) +
+  scale_x_continuous(limits = c(0, 100)) +
+  labs(x = "Positive reviews per game (%)", y = NULL,
+       subtitle = "The line inside each box marks the median") +
+  theme_minimal(base_size = 12)
+```
+
+## Does weighting change the conclusion?
+
+Pooling all reviews gives more influence to widely reviewed games. Under that definition the paid-minus-free difference was `r sprintf("%.1f", paid$pooled - free$pooled)` percentage points. The direction is `r ifelse(sign(paid$typical - free$typical) == sign(paid$pooled - free$pooled), "the same", "different")`.
+
+## Limits and implication
+
+This sample contains 200 titles selected by estimated ownership. Reviews come from users who chose to post them. The groups may also differ in genre and age. The club should examine individual titles before deciding what to play. We cannot infer what changing a game's price would do.
+
+Source: Crawlora, [Steam Catalog Dataset](https://github.com/Crawlora-org/steam-catalog-data), public sample, 11 July 2026. Provider declares CC BY 4.0. WISE selected columns and calculated review totals and percentages.
+
+<!-- Replace this comment with a contribution record, AI disclosure and exact reproduction steps.
+     Example steps: Open the project in RStudio, confirm data/games_steam.csv is present,
+     then open this file and click Render. Include permitted source files or access instructions. -->
