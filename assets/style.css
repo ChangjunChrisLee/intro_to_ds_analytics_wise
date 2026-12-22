@@ -21,3 +21,63 @@
 .deck-screen iframe{position:absolute;inset:0;display:block;height:100%;aspect-ratio:auto}
 @media(max-width:430px){.lesson-deck .deck-actions{width:100%}.lesson-deck a.btn{flex:1;text-align:center}.lesson-deck a.btn,.lesson-deck button{font-size:13px;padding:11px 8px}}
 @media print{.lesson-deck{display:none}}
+
+/* WISE project start and optional data */
+.hero .wise-begin{border-top:1px solid #52746f;margin-top:22px;padding-top:18px}
+.hero .wise-begin p{font-size:1.03rem;line-height:1.5;color:#f3faf4;margin:0 0 14px}
+.hero .wise-begin strong{color:#ffd29e}
+.wise-begin .row{margin:0;gap:10px}
+.wise-begin .zip-button{background:#ffd09b;color:#153c34}
+.wise-begin .row a{color:white;font-size:.95rem;text-underline-offset:4px;margin-left:4px}
+.zip-button,.data-save{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:41px}
+.zip-button svg,.data-save svg{height:17px;width:17px;flex:none}
+.wise-launch{margin:18px 0 26px;padding:clamp(18px,2.5vw,28px);border:1px solid #bbd5c9;border-radius:13px;background:#e6f2ea;overflow-wrap:anywhere}
+.wise-launch .launch-title{font-family:inherit;font-size:clamp(1.25rem,2vw,1.52rem);line-height:1.35;font-weight:700;margin:0 0 8px;letter-spacing:-.02em}
+.wise-launch ol{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:22px;margin:16px 0;padding:0;list-style:none;counter-reset:launch}
+.wise-launch li{display:grid;grid-template-columns:1.7rem minmax(0,1fr);align-content:start;column-gap:9px;margin:0;counter-increment:launch;font-size:1rem;line-height:1.5}
+.wise-launch li::before{content:counter(launch);font-weight:700;font-size:.88rem;color:white;background:var(--pine);height:1.7rem;border-radius:50%;display:grid;place-items:center;grid-row:1/3}
+.wise-launch li b{margin:1px 0 3px}
+.wise-launch li span{grid-column:2;color:#30564a}
+.wise-launch code,.wise-short code{background:white}
+.wise-launch .row{margin:12px 0 0}
+.wise-launch details{border-color:#bdd6c7;margin-top:15px;padding:12px 0 0}
+.wise-launch details p:last-child{margin-bottom:0}
+.wise-short{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #bbd1c6;margin-top:14px;padding-top:12px;font-size:1rem}
+.daylist aside a.wise-jump{margin:4px 0;font-size:.92rem;color:var(--sea);font-weight:650;background:#e4f0e9}
+.daylist aside a.wise-jump:hover{background:#cee6d9}
+.wise-practice{padding:clamp(18px,2.35vw,28px);overflow-wrap:anywhere}
+.data-prep{min-width:0}
+.data-prep>h2,.data-prep>h3{margin-bottom:10px;font-size:clamp(1.38rem,2.6vw,1.8rem);letter-spacing:-.025em}
+.data-prep .data-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 22px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.data-prep .data-row>div{min-width:0}
+.data-prep p,.wise-practice .try-it{font-size:1rem;line-height:1.53;margin-bottom:11px;color:#24463e}
+.data-prep .data-row p{margin:4px 0 0}
+.data-prep .data-row strong{line-height:1.38;display:block}
+.data-prep .data-row small{font-size:.91rem;font-weight:500;padding-left:6px;display:inline-block;color:#48645c}
+.data-prep .data-save{border-color:#a1bfb1;color:#094e41}
+.data-prep .data-note{margin:0;background:#ebf4ed;border-radius:8px;padding:12px 15px}
+.data-prep .source{margin:14px 0 12px}
+.data-prep .bar{gap:6px}
+.data-prep .source pre{padding:14px 16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.data-prep .source pre code{line-height:inherit;font-size:.92rem;white-space:pre-wrap}
+.data-prep .row{margin:14px 0;gap:9px}
+.data-prep .row a{font-size:.95rem;font-weight:600}
+.wise-practice>details{padding:15px 0 0;margin-top:16px}
+.wise-practice>details>summary{font-size:1.08rem}
+.wise-practice .try-it{margin:0 0 12px}
+.in-solution .data-prep{margin:18px 0 22px;padding:18px 20px;background:#f5faf6;border:1px solid var(--line);border-radius:10px}
+.in-solution .data-prep>h3{font-size:1.15rem}
+.in-solution .data-prep .row{margin-bottom:0}
+@media(max-width:800px){
+ .wise-launch ol{grid-template-columns:1fr;gap:14px}
+ .wise-short{display:block}.wise-short a{display:block;margin-top:4px}
+}
+@media(max-width:630px){
+ .data-prep .data-row{grid-template-columns:minmax(0,1fr)}
+ .data-prep .data-save{justify-self:start}
+ .data-prep .bar{padding:8px 11px}
+ .data-prep .source pre{padding:12px}
+ .wise-practice .row button{padding:9px 12px}
+ .in-solution .data-prep{padding:13px}
+}
+@media print{.wise-jump,.wise-launch .row,.wise-short,.data-prep .row,.data-save{display:none!important}.data-prep pre{white-space:pre-wrap}}
