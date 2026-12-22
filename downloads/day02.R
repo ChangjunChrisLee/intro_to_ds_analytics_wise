@@ -10,8 +10,7 @@
 # A program coordinator wants to schedule an evening screening. A survey asked about
 # yesterday’s video viewing, but a second export repeated a response and some people
 # left the question blank. Decide what the records support before the coordinator sends
-# an announcement. These are fictional teaching records. No real participants or
-# countries can be evaluated from this exercise.
+# an announcement.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
 
 

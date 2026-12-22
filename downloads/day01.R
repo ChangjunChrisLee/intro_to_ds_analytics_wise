@@ -1,7 +1,7 @@
 # Day 1 · Data Science for Everyone
 # What does a day of listening look like?
 # A campus radio team wants to know when music fits into student life. You have one day
-# of activity for each of twelve fictional students. Build a short data selfie for one
+# of activity for each of twelve students. Build a short data selfie for one
 # of them, then decide how much the records can tell the radio team. You never need to
 # share your own listening history.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
@@ -180,10 +180,9 @@ ggplot(class_days, aes(x = alias, y = music_min)) +
 # minutes exceed commute minutes. Explain why subtracting commute time from listening
 # time cannot reliably measure music at home. What extra field would make that question
 # easier?
-# Submit · My data selfie · use one fictional alias. Include your question, alias and
+# Submit · My data selfie · use one alias. Include your question, alias and
 # day type, a chart with units, one comparison with numbers and one sentence about what
-# the chart cannot show. Keep your own R script with the chart. The submission uses
-# fictional records only.
+# the chart cannot show. Keep your own R script with the chart.
 # Exit · A new student has 0 music minutes and a blank video field. Which value can you
 # count as zero? Write a question you can still answer about this record and one you
 # must postpone.

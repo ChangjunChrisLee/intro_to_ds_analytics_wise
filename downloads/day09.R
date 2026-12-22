@@ -44,7 +44,7 @@ c("hour", "station_id", "bike_count", "functioning_day") %in% names(bike)
 
 
 # Audit 2 · Reproduce before repairing ----
-# Predict · For the fictional counts 0, 3 and 9, what happens when the zero represents a
+# Predict · For the counts 0, 3 and 9, what happens when the zero represents a
 # closure?
 all_hours <- bike |>
   summarise(hours = n(), missing = sum(is.na(bike_count)),
