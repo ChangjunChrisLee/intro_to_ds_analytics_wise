@@ -1,4 +1,11 @@
 # Day 11 · Choose & Build Your Data Story · Part B
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day11/r-day11
+# R for Data Science (2e)
+# Compare measures in long format · https://r4ds.hadley.nz/data-tidy.html#sec-pivoting
+# Label a chart · https://r4ds.hadley.nz/communication.html#labels
+# Create a portable report · https://r4ds.hadley.nz/quarto.html#self-contained
+#
 # Wednesday, 6 January 2027 · Main team studio. Open your Day 10 draft. If needed,
 # consult day11_choose.R for the optional Part A canvas and prototype. Use approved
 # data only. Review, revise and rehearse for 7 January.

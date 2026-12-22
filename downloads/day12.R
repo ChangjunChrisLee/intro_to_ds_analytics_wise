@@ -1,4 +1,11 @@
 # Day 12 · Tell Your Data Story
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day12/r-day12
+# R for Data Science (2e)
+# Check a percentage · https://r4ds.hadley.nz/logicals.html#sec-numeric-summaries-of-logicals
+# Add context to a chart · https://r4ds.hadley.nz/communication.html#annotations
+# Rebuild the report · https://r4ds.hadley.nz/quarto.html#workflow
+#
 # What should someone outside your field believe after seven minutes?
 # Tell Your Data Story is a public explanation to classmates with different backgrounds.
 # Present one defensible answer. Listen for a decision your evidence can support and one

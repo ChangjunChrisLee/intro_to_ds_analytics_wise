@@ -1,4 +1,11 @@
 # Day 7 · Prediction Without the Hype
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day7/r-day7
+# R for Data Science (2e)
+# Define two outcomes · https://r4ds.hadley.nz/logicals.html#if_else
+# Count correct predictions · https://r4ds.hadley.nz/logicals.html#sec-numeric-summaries-of-logicals
+# Build a wide table · https://r4ds.hadley.nz/data-tidy.html#widening-data
+#
 # Thursday, 31 December 2026 · Prediction lab, team formation and final project
 # brief. Reserve the last 15 minutes for your team.
 # Would a rule based only on the clock help a team spot busy rental hours?

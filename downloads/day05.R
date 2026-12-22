@@ -1,4 +1,11 @@
 # Day 5 · Relationships and Change
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day5/r-day5
+# R for Data Science (2e)
+# Plot a relationship · https://r4ds.hadley.nz/data-visualize.html#two-numerical-variables
+# Choose a plot layer · https://r4ds.hadley.nz/layers.html#sec-geometric-objects
+# Round dates to months · https://r4ds.hadley.nz/datetimes.html#rounding
+#
 # Do warmer afternoons always mean more bike rentals in Seoul?
 # A planner wants to send more bikes to busy areas whenever a hotter afternoon is
 # forecast. You have a year of citywide records. Show the association, follow it through

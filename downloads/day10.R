@@ -1,4 +1,11 @@
 # Day 10 · A Data Story with Quarto
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day10/r-day10
+# R for Data Science (2e)
+# Start a Quarto document · https://r4ds.hadley.nz/quarto.html#quarto-basics
+# Run a code chunk · https://r4ds.hadley.nz/quarto.html#code-chunks
+# Use a result in a sentence · https://r4ds.hadley.nz/quarto.html#inline-code
+#
 # Tuesday, 5 January 2027 · Work through the film example, then draft a page with
 # your approved team data. Use the WISE example if approval is pending. Render
 # locally in RStudio.

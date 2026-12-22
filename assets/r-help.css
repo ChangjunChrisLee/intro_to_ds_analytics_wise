@@ -1,0 +1,47 @@
+/* In-lesson reading links and R reference */
+.rh-start{border:1px solid #bfd8cb;border-radius:12px;background:white;padding:17px 22px;margin:0 0 20px}
+.rh-start>summary,.rh-lookup>summary{font-weight:700;color:var(--pine);font-size:18px}
+.rh-start>summary small{font-weight:700;color:var(--sea);margin-right:.65em}
+.rh-start[open]>summary,.rh-lookup[open]>summary{margin-bottom:14px}
+.rh-start p{margin:10px 0;max-width:72ch}
+.rh-start pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0;background:#143a35;color:#f0fff2;border-radius:8px;padding:14px 18px}
+.rh-start .rh-example-code{color:inherit;background:none;padding:0}
+.rh-start .rh-terms{margin:12px 0 3px}
+.rh-start .rh-links{padding-bottom:0}
+.rh-start .rh-search-link{display:inline-block;margin-top:12px;font-size:15px;font-weight:600}
+.daylist .rh-jump{font-weight:650;color:var(--sea);margin-top:5px}
+.rh-inline{margin:-5px 0 16px;padding:0 2px}
+.rh-terms,.rh-links,.rh-name{display:flex;align-items:baseline;gap:6px 9px;flex-wrap:wrap}
+.rh-label{color:var(--ash);font-size:12px;font-weight:700;letter-spacing:1.05px;text-transform:uppercase;margin-right:2px}
+.rh-term{appearance:none;border-radius:4px;border:1px solid #d2e5d9;font:600 13px/1.4 Consolas,monospace;background:#f3f8f3;color:#125848;padding:4px 7px;max-width:100%;overflow-wrap:anywhere}
+.rh-term:hover,.rh-term[aria-expanded=true]{background:var(--pine);border-color:var(--pine);color:white;filter:none}
+.rh-answer,.rh-hit[open] .rh-explanation{background:#f1f7f2;border-left:3px solid #287564;border-radius:0 8px 8px 0;padding:15px 17px;margin:10px 0}
+.rh-answer{scroll-margin:0 0 20px}
+.rh-name{padding-right:58px;line-height:1.45}
+.rh-name strong{font:700 17px/1.5 Consolas,monospace;color:#103f39;overflow-wrap:anywhere}
+.rh-name span,.rh-hit summary span{font-size:14px;color:#4b665c;font-weight:500}
+.rh-explanation p{margin:6px 0;font-size:16px;line-height:1.56;max-width:75ch}
+.rh-close{float:right;background:transparent;color:#125848;text-decoration:underline;padding:2px 0 6px 5px;font-weight:600}
+.rh-example{padding:8px 12px;margin:10px 0;background:white;border-radius:6px}
+.rh-example span{font-size:12px;color:var(--ash);font-weight:650;display:block}
+.rh-example code{font:14px/1.5 Consolas,monospace;display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:none;padding:0}
+.rh-about,.guide .rh-about{margin:9px 0 5px;padding:0;border:0;font-size:15px}
+.rh-about summary,.guide[open] .rh-about summary{font-size:14px;font-weight:600;color:var(--sea);margin:0}
+.rh-links{font-size:14px;line-height:1.5;padding:6px 0 3px;gap:5px 18px}
+.rh-reading{margin:8px 0 16px;border-top:1px solid #e0eae3;padding-top:12px}
+.rh-lookup{margin:16px 0 24px}
+.rh-lookup label{font-weight:600;display:block;margin:10px 0 5px}
+#r-matches{margin:6px 0 10px}
+.rh-hit{border-top:1px solid #d2e2d8;padding:8px 0}
+.rh-hit summary{font:600 16px/1.65 Consolas,monospace}
+.rh-hit summary span{margin-left:12px;font:14px "Segoe UI",Arial,sans-serif}
+.rh-more{margin:10px 0 0}
+.rh-start :focus-visible,.rh-inline :focus-visible,.rh-lookup :focus-visible{outline:3px solid #287564;outline-offset:2px}
+@media(max-width:520px){.rh-terms{gap:6px}.rh-term{font-size:13px;min-height:33px}.rh-start{padding:14px 16px}.rh-start summary small{display:block}.rh-reading{display:grid;gap:6px}.rh-answer,.rh-hit[open] .rh-explanation{padding:12px}.rh-name strong{font-size:16px}.rh-name{padding-right:0}.rh-example code{font-size:13px}}
+@media print{.rh-inline,.rh-lookup,.rh-search-link,.rh-terms{display:none}.rh-start pre{color:black;background:white}}
+.rh-links a[target="_blank"]::after,.rh-about a[target="_blank"]::after{content:"";display:inline-block;width:.82em;height:.82em;margin-left:.3em;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='black' stroke-width='2' fill='none' d='M3 13 13 3M3 3h10v10'/%3E%3C/svg%3E") center/contain no-repeat}
+.rh-try{margin:8px 0 15px}
+.rh-try .rh-label{text-transform:none;letter-spacing:0;font-size:14px}
+.rh-hit .rh-name{display:none}
+.rh-start p code{font-size:.92em}
+@media(max-width:520px){.rh-start>summary small{display:inline}}

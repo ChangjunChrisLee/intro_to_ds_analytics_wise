@@ -1,4 +1,11 @@
 # Day 11 · Choose & Build Your Data Story · Part A
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day11/r-day11
+# R for Data Science (2e)
+# Check several columns · https://r4ds.hadley.nz/iteration.html#sec-across
+# Group the rows · https://r4ds.hadley.nz/data-transform.html#group_by
+# Compare distributions · https://r4ds.hadley.nz/data-visualize.html#a-numerical-and-a-categorical-variable
+#
 # Wednesday, 6 January 2027 · Optional reference for choosing a comparison and
 # prototyping a chart. Revisit your Day 9 approval and Day 10 draft. Use only the
 # sections you need, then continue with day11.R, Part B.

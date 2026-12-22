@@ -1,4 +1,11 @@
 # Day 3 · Seeing Patterns
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day3/r-day3
+# R for Data Science (2e)
+# Map variables to a chart · https://r4ds.hadley.nz/layers.html#aesthetic-mappings
+# Stack columns with pivot_longer() · https://r4ds.hadley.nz/data-tidy.html#sec-pivoting
+# Choose axis scales · https://r4ds.hadley.nz/communication.html#scales
+#
 # Did audiences like these films more than critics did?
 # A student film club wants to screen movies that critics and audiences disagreed about.
 # Its designer has an alarming graph of two averages. Can you show what that picture

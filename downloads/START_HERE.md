@@ -45,7 +45,12 @@ Day 11 has two parts in one class. Part A is an optional reference for the canva
 5. Try recall/day01.R with no demonstration code after the guided lesson. Save your own attempt under a new name. Use reference.R for short examples. Use templates.md to plan submissions. Days 10–12 use the local RStudio Render button with Quarto, story.qmd and team.qmd. The examples/ folder contains worked HTML outputs.
 6. For coding activities, begin in a new R session. Use Session → Restart R. Run from the top without loading a saved workspace. Save scripts and figures outside the raw data folder. Course and AI rules are in Syllabus.docx. Short missions are practice. Day 6 and the final team story carry the individual and team assessments.
 
-Reading · R for Data Science 1e https://r4ds.had.co.nz/ and 2e https://r4ds.hadley.nz/
+## Find help while you code
+
+From Day 2 through Day 12, use the inline R help in each online lesson to check what a function does and which package provides it. Start with [Day 2](https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day2/r-day2) or [search the R field guide](https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#guide/r-lookup) for a function such as `mutate()` or a package such as `dplyr`.
+
+The guided scripts and notebooks link to selected sections of [R for Data Science, second edition](https://r4ds.hadley.nz/). Open the matching section when you want a longer example.
+
 See DATA_SOURCES.md and data_dictionary.csv for provenance and field notes.
 
 Optional coding checks · Open practice.R and run the setup section. Replace NULL one exercise at a time. The two textbook CSVs are already in textbook/. Use the R field guide in the course site for explanations. If your solution is equivalent but fails a naming or ordering check, discuss it with the instructor.

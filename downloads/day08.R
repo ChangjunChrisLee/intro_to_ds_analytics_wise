@@ -1,4 +1,10 @@
 # Day 8 · From Patterns to Questions
+#
+# Optional R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day8/r-day8
+# R for Data Science (2e)
+# Identify one observation · https://r4ds.hadley.nz/data-tidy.html#sec-tidy-data
+# Check for repeated IDs · https://r4ds.hadley.nz/joins.html#checking-primary-keys
+#
 # Friday, 1 January 2027 · Asynchronous study via WISE iCampus. Watch both ML4HS
 # recordings and bring an individual proposal to your team on Monday, 4 January. You
 # can do the entire task on paper. No programming or data upload is required.

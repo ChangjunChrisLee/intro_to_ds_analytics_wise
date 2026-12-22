@@ -1,4 +1,11 @@
 # Day 4 · Comparing People and Groups
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day4/r-day4
+# R for Data Science (2e)
+# Summarize each group · https://r4ds.hadley.nz/data-transform.html#sec-summarize
+# Measure spread · https://r4ds.hadley.nz/numbers.html#spread
+# Compare distributions · https://r4ds.hadley.nz/data-visualize.html#a-numerical-and-a-categorical-variable
+#
 # Can two groups have nearly the same middle and very different spreads?
 # An editor proposes the headline “Life expectancy was about the same in Asia and the
 # Americas.” You have country estimates from 2007. A single statistic could make the

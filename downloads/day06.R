@@ -1,4 +1,11 @@
 # Day 6 · Data Detective Challenge
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day6/r-day6
+# R for Data Science (2e)
+# Filter rows · https://r4ds.hadley.nz/data-transform.html#filter
+# Choose a typical value · https://r4ds.hadley.nz/numbers.html#center
+# Save a plot · https://r4ds.hadley.nz/data-visualize.html#sec-ggsave
+#
 # Which games have the stronger review record, releases before 2016 or those from 2016
 # onward?
 # Your campus games club wants a recommendation for its newsletter. One editor counts

@@ -1,4 +1,11 @@
 # Day 2 · From Messy to Tidy
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day2/r-day2
+# R for Data Science (2e)
+# Check column types · https://r4ds.hadley.nz/data-import.html#sec-col-types
+# Create columns with mutate() · https://r4ds.hadley.nz/data-transform.html#sec-mutate
+# Match rows across tables · https://r4ds.hadley.nz/joins.html#sec-mutating-joins
+#
 # Did a majority watch at least an hour of video yesterday?
 # A program coordinator wants to schedule an evening screening. A survey asked about
 # yesterday’s video viewing, but a second export repeated a response and some people

@@ -1,4 +1,11 @@
 # Day 9 · AI-Assisted and Responsible Data Analysis
+#
+# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day9/r-day9
+# R for Data Science (2e)
+# Check numerical comparisons · https://r4ds.hadley.nz/logicals.html#sec-fp-comparison
+# Inspect missing values · https://r4ds.hadley.nz/logicals.html#is.na
+# Check group sizes · https://r4ds.hadley.nz/data-transform.html#sec-sample-size
+#
 # Monday, 4 January 2027 · Live class. Audit the simulated AI response using Seoul
 # bike data. Bring your individual candidate for the team approval discussion in the
 # last 20 minutes.
