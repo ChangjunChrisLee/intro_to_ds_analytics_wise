@@ -1,26 +1,51 @@
-# Day 3 · Seeing Patterns · Recall practice
-# Work from the questions. Use the lesson if stuck.
-# Files: data/movies_ratings.csv
+# Day 3 · Seeing Patterns · Recall after the guided examples
+# Start with day03.R in class. Return here after you have drawn the first graph.
+# The examples below are starting points. Make your changes in a copy.
+# From 09:50 use data/movies_ratings.csv.
 
-# 09:00–09:15   Choose a picture before typing ----
-# Draw two bars for the averages. Then draw two axes from 0 to 100, critics across and
-# audiences up. Place a dot for each film. Exchange sketches. Ask a partner to recover
-# both score pairs from each picture.
 
+# 09:00–09:15   Two films, two dots ----
+library(tidyverse)
+two_films <- tibble(
+  film = c("A", "B"),
+  critic = c(20, 80),
+  audience = c(80, 20)
+)
+two_films
+# Which dot is film B? Read its x and y values aloud.
+# Change just the 3 in `size = 3` to 6. Run the whole plot again. What got bigger?
+# Did either film move?
+ggplot(two_films,
+       aes(x = critic,
+           y = audience)) +
+  geom_point(size = 3)
+# My observation.
 
 
 # 09:15–09:35   Build a plot one layer at a time ----
-# Run the two plot expressions separately. Locate the first vehicle in the second
-# picture. Now write a new plot from memory with fuel economy on the horizontal axis.
-# Sketch where the same vehicle will move before running it.
+library(tidyverse)
+mpg |>
+  select(model, displ, hwy, class) |>
+  slice_head(n = 3)
+# Which two rows in the preview would you mistake for one if you only counted visible
+# dots?
+# In a copy of the swapped plot, put `displ` back on x and `hwy` back on y. Run both
+# lines. Trace row 3 and tell your partner its two coordinates and units.
+ggplot(mpg, aes(x = hwy, y = displ)) +
+  geom_point()
+# My observation.
 
 
-
-# 09:35–09:50   Map a variable or set a constant ----
-# Compare the three outputs. Make one version using a fixed colour within every panel.
-# Tell a partner why writing `aes(colour = "navy")` could produce a legend even though
-# every point has one colour.
-
+# 09:35–09:50   Set one colour or use a column ----
+library(tidyverse)
+canvas <- ggplot(mpg, aes(x = displ, y = hwy))
+canvas + geom_point(aes(colour = class))
+# Which plot needs a legend to tell you what the colours mean?
+# Start from the single-colour line. Change "navy" to "orange", then compare it with
+# the plot coloured by `class`. Name one thing you can learn only from the colour
+# key.
+canvas + geom_point(colour = "navy")
+# My observation.
 
 
 # 09:50–10:10   Match two scores to one film ----
