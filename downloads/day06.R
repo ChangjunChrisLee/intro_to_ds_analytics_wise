@@ -16,21 +16,26 @@
 # script and wording. The worked example uses cars so you can make your own decisions
 # about games.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
+# Hints and answers are on the lesson page.
+
+# Self-check. It prints OK or Not yet. Nothing is recorded or sent.
+check <- function(label, ok) {
+  passed <- tryCatch(isTRUE(ok), error = function(e) FALSE)
+  message(if (passed) "OK       " else "Not yet  ", label)
+}
 
 
-# 09:00–09:15   Separate volume from approval ----
-# Predict · Which game leads on total reviews? Which leads on positive share?
+# 09:00–09:15   Which game would you recommend? ----
+# Your turn
+# 1. Put both games together. What share of all 1,100 reviews is positive?
+# 2. Now take the average of the two percentages. Why is it different?
+# Check yourself. You should get 80.9% and 85%.
 
-
-# Try · Calculate both percentages. Pool the two games, divide total positives by total
-# reviews, and compare that answer with the average of the two game percentages. Write
-# down whose experience each number summarizes.
-# Write your attempt here.
 
 
 
 # 09:15–09:35   Rehearse on a different dataset ----
-# Predict · If you change the grouping variable from drive system to vehicle class,
+# Vote · If you change the grouping variable from drive system to vehicle class,
 # which lines must change together?
 library(tidyverse)
 cars <- ggplot2::mpg
@@ -42,15 +47,31 @@ ggplot(cars, aes(x = drv, y = hwy)) +
   geom_boxplot() +
   labs(x = "Drive system", y = "Highway miles per gallon")
 
-# Try · Run the example. Change both the summary and chart to compare `class`. Match one
-# printed median to its line in the plot. Update the horizontal label. Close the example
-# before the timed investigation.
-# Write your attempt here.
+# Your turn
+# 1. Run the example with `drv`.
+# 2. Change the summary and the chart to compare `class`. Fix the axis label too.
+# 3. Match one median in the table to its line in the chart.
+# Check yourself. You should get seven groups. The medians for compact and midsize
+# are both 27.
 
+
+
+
+# Level up. Three medians are in the table. What does the boxplot show that they
+# can’t?
+
+
+
+# Advanced. A second way to be “better”. For each `drv`, find the share of cars that
+# reach at least 30 miles per gallon on the highway. Does the best group change?
+# Check yourself. Front-wheel drive has about 24.5%. The other two groups have 0%.
+
+
+check("Front-wheel share is about 24.5", round(max(shares$share), 1) == 24.5)
 
 
 # 09:35–09:50   Inspect the case file ----
-# Predict · Which variable would you count to check that games are represented once?
+# Vote · Which variable would you count to check that games are represented once?
 games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
 glimpse(games)
 games |>
@@ -58,89 +79,112 @@ games |>
   select(app_id, game_title, review_count, positive_pct) |>
   slice_head(n = 2)
 
-# Try · Locate the two largest review counts and compare their positive shares. Make a
-# private list of fields needed for one question below. Explain why blank release years
-# might matter for one comparison and be irrelevant to another.
-# Write your attempt here.
+# Your turn
+# 1. Find the two games with the most reviews. Which one has the higher positive
+# share?
+# 2. Read the column names. Write down the ones you might need.
+# 3. One release year is missing. Which question does that hurt?
+# Check yourself. You should see 200 games. Counter-Strike 2 has 86.7% positive
+# reviews and PUBG has 59.4%.
 
+
+
+check("200 games", nrow(games) == 200)
 
 
 # 09:50–10:05   Timed investigation I · Commit to a question ----
-# Predict · Could the game with the largest review volume reverse a mean comparison?
+# Vote · Could the game with the largest review volume reverse a mean comparison?
 # Would the same change affect a median as strongly?
 
 
-# Try · Spend five minutes writing a question with a sample, group and measured
-# quantity. Sketch one possible chart. Spend the remaining time drafting a rule for
-# keeping rows and a result that would challenge your expectation.
-# Write your attempt here.
+# Your turn
+# 1. Choose a route. Route A compares positive share. Route B compares the number of
+# reviews.
+# 2. Write your question in one sentence.
+# 3. Sketch the chart you hope to make.
+# 4. Write your rule for keeping a game.
+
 
 
 
 # 10:05–10:30   Timed investigation II · Audit the table ----
-# Predict · Where does a 2016 title belong? How should a missing release year affect
+# Vote · Where does a 2016 title belong? How should a missing release year affect
 # your denominator?
 
 
-# Try · Use a blank section of the script. Produce one audit table, one analysis table
-# and an inclusion note. Check that the two groups together account for every retained
-# title.
-# Write your attempt here.
+# Your turn
+# 1. Count the rows, the different IDs and the missing years.
+# 2. Check that positive and negative reviews add up to the total.
+# 3. Make a new table with a column for the release period.
+# 4. Write one comment that says which games you kept.
+# Check yourself. Your two periods should add up to 199 games.
+
 
 
 
 # 10:40–11:10   Timed investigation III · Build the evidence ----
-# Predict · Which values would disappear if you plotted only two bars for group means?
+# Vote · Which values would disappear if you plotted only two bars for group means?
 
 
-# Try · Write the summary from memory, check it and draw the chart. Add an informative
-# title and source. Save a named plot with `ggsave()`. Use the final five minutes to
-# verify that the label names the statistic actually calculated.
-# Write your attempt here.
+# Your turn
+# 1. Summarise each period. Include the number of games.
+# 2. Draw a chart from the games themselves, so the spread is visible.
+# 3. Add a title, units and the source.
+# 4. Save it with `ggsave()`.
+
 
 
 
 # 11:10–11:30   Timed investigation IV · Explain the result ----
-# Predict · Which verb in your draft implies a causal effect?
+# Vote · Which verb in your draft implies a causal effect?
 
 
-# Try · Write the caption and a limitation. Close your script, restart R, reopen the
-# project and run your own file from the beginning. Record the first error, if any, and
-# its fix. Save your independent draft before peer feedback.
-# Write your attempt here.
+# Your turn
+# 1. Write the result with both groups, the direction and the size of the gap.
+# 2. Add one limit.
+# 3. Restart R and run your file from the top. Fix the first error only, then run
+# again.
+
 
 
 
 # 11:30–11:50   Peer critique · Try to disprove the headline ----
-# Predict · Could a reader tell whether each game or each review has equal weight?
+# Vote · Could a reader tell whether each game or each review has equal weight?
 
 
-# Try · Take ten minutes per author. State the claim you heard, trace one value to code
-# and ask one question about exclusions or scope. Record the exact feedback and your
-# planned response.
-# Write your attempt here.
+# Your turn
+# 1. Show your partner only the chart and the caption. Listen without explaining.
+# 2. Your partner says what they learned and traces one number to your code.
+# 3. Write down one comment you will act on. Swap roles.
+
 
 
 
 # 11:50–12:30   Revise, verify and hand in ----
-# Predict · What would a reader need to reproduce your comparison six months from now?
+# Vote · What would a reader need to reproduce your comparison six months from now?
 
 
-# Try · Spend ten minutes comparing the claim to your original sketch, ten on revisions
-# and fifteen on a final rerun. Revise individually, rerun the full file and open the
-# exported chart. Make a short source and AI-use note. Reserve five minutes for
-# submission and the exit question.
-# Write your attempt here.
+# Your turn
+# 1. Fix one thing your partner found.
+# 2. Restart R and run the whole file once more.
+# 3. Open the saved chart. Is it the new version?
+# 4. Go through the hand-in list below.
 
 
 
-# Stretch · Change only the cutoff to before 2015 versus 2015 onward. Repeat the summary
-# for both outcomes. Do the directions of the median differences survive? Report both
-# cutoffs even if one contradicts your first headline.
-# Submit · Individual Visual Data Story (30%). Hand in your chart and short narrative,
-# the R script that reproduces them, your source and cleaning decisions, one peer
-# comment and your response, and a disclosure of any AI assistance. Include the
-# question, a numerical comparison and one limitation.
+
+# Level up. Move the cut-off from 2016 to 2015 and run your summary again. Does the
+# direction stay the same?
+
+
+
+# Advanced. Do games with more reviews also have happier reviewers? Put all 200
+# games on one chart, with the number of reviews across and the positive share up.
+# Check yourself. With log10 of the review count, r is about 0.22.
+
+
+# Hand in · chart PNG, short story, R script, source and which games you kept, one
+# partner comment with your change and any AI help.
 # Exit · An editor claims that an earlier launch causes a game to get more reviews. What
 # evidence would you need to distinguish launch timing from time available to accumulate
 # reviews?

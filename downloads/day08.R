@@ -9,6 +9,12 @@
 # recordings and bring an individual proposal to your team on Monday, 4 January. You
 # can do the entire task on paper. No programming or data upload is required.
 
+# Self-check. It prints OK or Not yet. Nothing is recorded or sent.
+check <- function(label, ok) {
+  passed <- tryCatch(isTRUE(ok), error = function(e) FALSE)
+  message(if (passed) "OK       " else "Not yet  ", label)
+}
+
 # Choose a pattern ----
 # ML4HS Week 4 · From Patterns to Questions (46:22)
 
@@ -90,3 +96,15 @@ games |>
 # Which question would that blank affect? A count of distinct IDs alone cannot
 # guarantee complete IDs or balanced groups. Keep this check separate from your own
 # proposal.
+
+
+# Extra · Inspect a data source ----
+# Level up. One game has no release year. Would you remove it before comparing free
+# and paid games?
+
+
+
+# Advanced. Optional, in RStudio. Answer the example question yourself. What are the
+# median positive shares of free and paid games in the WISE Steam file?
+# Check yourself. You should get 58 free games at about 81.1% and 142 paid games at
+# about 92.8%.

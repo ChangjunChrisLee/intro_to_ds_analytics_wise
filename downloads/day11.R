@@ -14,6 +14,13 @@
 # the original comparison, then test how much the answer depends on the choice. Apply
 # the same kind of challenge to your own project.
 # Start in the WISE project. Follow the team studio timetable and use relevant examples as needed. Save your own attempts.
+# Hints and answers are on the lesson page.
+
+# Self-check. It prints OK or Not yet. Nothing is recorded or sent.
+check <- function(label, ok) {
+  passed <- tryCatch(isTRUE(ok), error = function(e) FALSE)
+  message(if (passed) "OK       " else "Not yet  ", label)
+}
 
 
 # Restart and recover ----
@@ -136,11 +143,44 @@ rates |>
 # Write your attempt here.
 
 
+# Extra · Build the comparison and chart ----
+# Level up. Put the group sizes in your chart or your caption. Does the comparison
+# look different now?
 
-# Stretch · Only if prediction answers a separate reader need, compare a model and a
-# transparent baseline on the same held-out cases. State what was known at prediction
-# time. Complexity alone earns no extra credit.
-# Submit · Near-final Quarto report and presentation draft. Keep your reproducible code,
-# peer feedback, one revision and the result of a sensitivity check with the draft.
+
+
+# Advanced. Write the group sizes on the axis with code. In the Steam example, turn
+# “Free” into “Free (58 games)” without typing 58.
+# Check yourself. The axis says “Free (58 games)” and “Paid (142 games)”.
+
+
+check("Two labels with sizes", setequal(unique(labelled$label), c("Free (58 games)", "Paid (142 games)")))
+
+# Extra · Choose the sequence and refine the chart ----
+# Level up. Your result keeps its direction but shrinks by half. What do you tell
+# the audience?
+
+
+
+# Advanced. Test many cut-offs at once. In the Steam data, keep only games with at
+# least 0, 100,000, 250,000 and 500,000 reviews. Find the paid-minus-free gap for
+# each.
+# Check yourself. The gaps are about 11.7, 12.7, 9.7 and 8.9 points.
+
+
+check("Paid leads at every cut-off", all(gaps_by_cutoff$gap > 0))
+
+# Extra · Rehearse twice and edit ----
+# Level up. Your timer says six minutes and you haven’t shown the chart. What do you
+# cut?
+
+
+
+# Further study · Rows or people? ----
+# Your data has one row per purchase, and some customers buy twice. You wrote “60%
+# of customers chose the free plan”. What is wrong, and how would you fix it?
+
+
+
 # Exit · A headline stays positive after reweighting, but the gap halves. What should
 # you report?

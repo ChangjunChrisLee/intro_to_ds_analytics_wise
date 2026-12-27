@@ -11,22 +11,26 @@
 # forecast. You have a year of citywide records. Show the association, follow it through
 # the seasons and test whether the same pattern appears in summer.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
+# Hints and answers are on the lesson page.
+
+# Self-check. It prints OK or Not yet. Nothing is recorded or sent.
+check <- function(label, ok) {
+  passed <- tryCatch(isTRUE(ok), error = function(e) FALSE)
+  message(if (passed) "OK       " else "Not yet  ", label)
+}
 
 
-# 09:00–09:15   Draw a forecast before seeing the data ----
-# Predict · Would you expect an extra degree to have the same association at 5 °C and 35
-# °C?
+# 09:00–09:15   Would you send more bikes tomorrow? ----
+# Your turn
+# 1. Sketch two curves that both pass through the January and May points. One keeps
+# rising. One turns down.
+# 2. Mark the temperatures where you would need more data to tell them apart.
 
-
-# Try · Sketch two possible curves. Label temperature in degrees Celsius across the
-# bottom and rentals per hour up the side. Mark a range of temperatures that would help
-# distinguish the curves. Compare your reasoning with a neighbour.
-# Write your attempt here.
 
 
 
 # 09:15–09:35   Learn to read a fitted line ----
-# Predict · Which way will the line slope if larger engines usually travel fewer miles
+# Vote · Which way will the line slope if larger engines usually travel fewer miles
 # per gallon?
 library(tidyverse)
 cars_plot <- ggplot(mpg, aes(x = displ, y = hwy)) +
@@ -35,15 +39,17 @@ cars_plot
 cars_plot +
   geom_smooth(method = "lm", formula = y ~ x, se = FALSE)
 
-# Try · Draw your line on a sketch before running the second plot. Find a region where
-# cars with similar engines have different fuel economy. Build a version using city
-# mileage, `cty`, and compare the directions.
-# Write your attempt here.
+# Your turn
+# 1. Before the second plot, draw your own line on paper.
+# 2. Find two cars with nearly the same engine size and different mileage.
+# 3. Change `hwy` to `cty` and draw the plot again. Does the line still go down?
+# Check yourself. Both lines slope down.
+
 
 
 
 # 09:35–09:50   Put a number on direction ----
-# Predict · For five days with equally spaced temperatures, can a perfectly symmetric
+# Vote · For five days with equally spaced temperatures, can a perfectly symmetric
 # peak give a correlation near zero?
 toy <- tibble(temp = c(5, 10, 15, 20, 25),
               rentals = c(10, 30, 50, 30, 10))
@@ -51,14 +57,30 @@ ggplot(toy, aes(temp, rentals)) + geom_point(size = 3)
 toy |> summarise(r = cor(temp, rentals))
 mpg |> summarise(r = cor(displ, hwy))
 
-# Try · Replace the toy rental counts with 10, 20, 30, 40 and 50. Predict and check the
-# new r. Reverse just this increasing toy sequence and repeat the calculation.
-# Write your attempt here.
+# Your turn
+# 1. Replace the toy rentals with 10, 20, 30, 40, 50. Say r before you run it.
+# 2. Reverse that sequence. What happens to r?
+# Check yourself. You should get 1 and then −1.
 
+
+
+
+# Level up. The symmetric peak gave r = 0. Your friend says, “So temperature has
+# nothing to do with rentals.” Are they right?
+
+
+
+# Advanced. Can one afternoon flip the sign of r? Start with rentals 10, 20, 30, 40,
+# 50. Change just one number so that r becomes negative. Rentals can’t go below
+# zero.
+# Check yourself. Your r is below 0. With 100 in the first place it is about −0.41.
+
+
+check("r is negative", cor(flip$temp, flip$rentals) < 0)
 
 
 # 09:50–10:10   Choose comparable operating hours ----
-# Predict · Will there be 365 comparable afternoon observations? What could make the
+# Vote · Will there be 365 comparable afternoon observations? What could make the
 # count smaller?
 bikes <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
 bikes |> count(functioning_day)
@@ -69,15 +91,20 @@ afternoons <- bikes |>
 afternoons |> summarise(rows = n(), days = n_distinct(date),
                          missing = sum(is.na(temperature_c) | is.na(bike_count)))
 
-# Try · Write an inclusion rule in everyday words. Check counts for the full file and
-# for 14:00. Calculate how many candidate afternoons you excluded. Name one question
-# that still requires keeping the closed hours.
-# Write your attempt here.
+# Your turn
+# 1. Finish this sentence. “We kept an hour if ___.”
+# 2. How many afternoons did the closures remove?
+# 3. Name one question where you should keep the closed hours.
+# Check yourself. You should have 353 afternoons. The closures removed 12.
 
+
+
+check("353 operating afternoons", nrow(afternoons) == 353)
 
 
 # 10:10–10:30   Panel A. Describe the full year ----
-# Predict · Will the hottest day also have the largest rental count?
+# Vote · The line will slope up. Where will the hottest afternoon sit, above the
+# line or below it?
 panel_a <- ggplot(afternoons, aes(temperature_c, bike_count)) +
   geom_point(alpha = 0.45) +
   geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
@@ -87,15 +114,18 @@ panel_a
 afternoons |> summarise(r = cor(temperature_c, bike_count))
 afternoons |> slice_max(temperature_c, n = 1)
 
-# Try · Write one line finding the afternoon with the most rentals. Mark that point and
-# the hottest point on your sketch. Write a sentence describing both the overall
-# direction and one exception.
-# Write your attempt here.
+# Your turn
+# 1. Write one line that finds the afternoon with the most rentals. What was the
+# date?
+# 2. On the chart, point to that afternoon and to the hottest one.
+# 3. Say one sentence with the overall direction and one exception.
+# Check yourself. The busiest afternoon was 19 May 2018, with 2,128 rentals.
+
 
 
 
 # 10:40–11:00   Turn dates into comparable months ----
-# Predict · Would June and August contribute the same number of operating afternoons?
+# Vote · Would June and August contribute the same number of operating afternoons?
 monthly <- afternoons |>
   mutate(month = lubridate::floor_date(date, unit = "month")) |>
   group_by(month) |>
@@ -105,14 +135,20 @@ monthly <- afternoons |>
 monthly |> print(n = 12)
 sum(monthly$days)
 
-# Try · Read the June and August rows aloud. Compute August minus June for each mean.
-# Check that the sum of monthly observation counts equals the number used in Panel A.
-# Write your attempt here.
+# Your turn
+# 1. Read June and August aloud. Then calculate August minus June for both means.
+# 2. Check that the 12 monthly day counts add up to your number in Panel A.
+# Check yourself. The mean fell by about 599 rentals while the temperature rose by
+# about 4.6 °C. The days add up to 353.
 
+
+
+check("Twelve months", nrow(monthly) == 12)
+check("Days add up to 353", sum(monthly$days) == 353)
 
 
 # 11:00–11:20   Panel B. Trace the time pattern ----
-# Predict · Which month will sit highest on the rental line? Will it be the warmest
+# Vote · Which month will sit highest on the rental line? Will it be the warmest
 # month?
 panel_b <- ggplot(monthly, aes(month, avg_rentals)) +
   geom_line(colour = "steelblue") +
@@ -122,55 +158,98 @@ panel_b <- ggplot(monthly, aes(month, avg_rentals)) +
        x = NULL, y = "Mean rentals at 14:00")
 panel_b
 
-# Try · Build a separate time plot from memory for mean temperature. Compare the two
-# peak months. Add one subtitle to Panel B that a reader could verify from the monthly
-# table.
-# Write your attempt here.
+# Your turn
+# 1. Draw the same chart for the mean temperature. Use a new name so Panel B stays.
+# 2. Which month is the peak in each chart?
+# 3. Add a subtitle to Panel B with one number from the table.
+# Check yourself. Rentals peak in June. Temperature peaks in August.
 
+
+
+
+# Level up. Compare total rentals instead of means. Which two months swap places
+# near the top, and why?
+
+
+
+# Advanced. At what temperature do people ride most? Put the 353 afternoons into
+# 5-degree bands. Find the mean rentals in each band and draw the result.
+# Check yourself. You should get 11 bands. The highest is the 25-degree band, with a
+# mean of about 1,202.
+
+
+check("11 temperature bands", nrow(bands) == 11)
+check("The 25-degree band is highest", bands$band[which.max(bands$avg_rentals)] == 25)
 
 
 # 11:20–11:45   Panel C. Test the summer pattern independently ----
-# Predict · Given Panel B, what sign do you expect within summer? Record the prediction
+# Vote · Given Panel B, what sign do you expect within summer? Record the prediction
 # before calculating.
 
 
-# Try · Start with blank lines. Inspect the season labels and count the groups. Save the
-# operating summer afternoons as `summer`. Report the count and r. Build `panel_c` as a
-# labelled scatterplot with a fitted line. Use the same variables as Panel A. Finally,
-# calculate a separate correlation for every season.
-# Write your attempt here.
+# Your turn
+# 1. Keep only the summer afternoons and save them as `summer`.
+# 2. Find the number of rows and r.
+# 3. Draw `panel_c` with points and a line, using the same variables as Panel A.
+# 4. Now find r for all four seasons at once.
+# Check yourself. Summer has 92 afternoons and r is about −0.23. The other three
+# seasons are positive.
 
+
+
+check("92 summer afternoons", nrow(summer) == 92)
+check("Summer r is about -0.23", round(cor(summer$temperature_c, summer$bike_count), 2) == -0.23)
 
 
 # 11:45–12:10   Challenge the explanation and assemble the storyboard ----
-# Predict · Could a year-round rise and a summer decline both appear even if temperature
+# Vote · Could a year-round rise and a summer decline both appear even if temperature
 # were only one of many influences?
 
 
-# Try · Write a one-sentence caption per panel. Include the observation unit, restricted
-# dates or season and one checkable number. Save each plot with a separate explicit
-# `plot` argument. Arrange the three PNGs in one document or present them as an ordered
-# sequence. Give one alternative explanation and describe the data needed to examine it.
-# Write your attempt here.
+# Your turn
+# 1. Write one sentence for each panel. Include the days you counted and one number.
+# 2. Save the three plots with `ggsave()`. Name the plot each time.
+# 3. Give one explanation other than heat.
+# Check yourself. Open all three PNG files. They should show three different charts.
 
+
+
+
+# Level up. Which panel would you show first to someone who has ten seconds?
+
+
+
+# Advanced. Is 2 p.m. special? For summer days, find r between temperature and
+# rentals for every hour from 0 to 23. Draw r by hour. When is it below zero?
+# Check yourself. You should get 24 rows. The lowest r is about −0.27 at 11:00. At
+# 18:00 it is slightly above zero.
+
+
+check("24 hours", nrow(by_hour) == 24)
+check("Lowest at 11:00", by_hour$hour[which.min(by_hour$r)] == 11)
 
 
 # 12:10–12:30   Defend a decision under uncertainty ----
-# Predict · Which word in the opening question is hardest to defend?
+# Vote · Which word in the opening question is hardest to defend?
 
 
-# Try · Give a one-minute briefing to a partner. Have the listener identify the
-# strongest and weakest claims. Exchange roles, revise the final sentence and rerun the
-# script from a clean session. Verify the three saved figures against the source table.
-# Write your attempt here.
+# Your turn
+# 1. Brief your partner in one minute. They play the planner and ask, “So how many
+# bikes?”
+# 2. Your partner names your strongest and your weakest claim. Swap roles.
+# 3. Go back to the vote at 09:00. Finish the sentence “Send more bikes when it’s
+# warmer, unless ___.”
+
+
+# Further study · Dry afternoons · Does rain explain the summer line? ----
+# Keep only the summer afternoons with zero rainfall. Predict r before you run it.
 
 
 
-# Stretch · Try only summer afternoons with zero recorded rainfall in that hour. Predict
-# the change, then report how many records remain and the new r. Explain why selecting
-# dry hours still leaves differences in humidity and schedules.
-# Submit · Three ordered panels with captions, a source line for Seoul Bike Sharing
-# Demand (UCI, December 2017 to November 2018), one alternative explanation and a
-# limitation. Keep the script that rebuilds all three panels.
+# Further study · Four small charts · One line per season ----
+# Draw Panel A again with one panel for each season. Give all four the same scale.
+
+
+
 # Exit · At 18:00 the summer association is weakly positive. Does that prove the 14:00
 # analysis is wrong? Identify the changed condition and one possible reason it matters.

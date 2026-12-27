@@ -14,60 +14,107 @@
 # Its definition of a large gap may change. Make the text and the chart update together,
 # then apply the method to your team project.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
+# Hints and answers are on the lesson page.
+
+# Self-check. It prints OK or Not yet. Nothing is recorded or sent.
+check <- function(label, ok) {
+  passed <- tryCatch(isTRUE(ok), error = function(e) FALSE)
+  message(if (passed) "OK       " else "Not yet  ", label)
+}
 
 
-# Find the reader ----
-# Predict · Does a row represent one trip?
+# Who noticed the wrong headline? ----
 library(tidyverse)
 glimpse(mpg)
 mpg |> slice_head(n = 3)
 
-# Try · Inspect the column names and first three rows. Write a two-sentence reply to one
-# reader. Include the evidence you would still need for the other.
-# Write your attempt here.
+# Your turn
+# 1. Look at the car table above. A renter asks about mileage. A city planner asks
+# how many of these cars drive in the city. Whose question can it answer?
+# 2. Write one sentence to the person you can help.
+
 
 
 
 # Read a Quarto file from the top ----
-# Predict · Will a chart appear if its code is hidden?
+# Vote · Will a chart appear if its code is hidden?
 file.exists("data/movies_ratings.csv")
 films <- read_csv("data/movies_ratings.csv", show_col_types = FALSE)
 films |> select(film, rt_audience_pct, rt_critic_pct) |> slice_head(n = 3)
 
-# Try · Find the setup chunk, chart chunk and first sentence. Click Render. Identify the
-# source file and its HTML result. If rendering stops, read the first error and check
-# the file location before editing the analysis.
-# Write your attempt here.
+# Your turn
+# 1. Open `story.qmd` and find three things. The settings at the top, a grey R block
+# and a normal sentence.
+# 2. Click Render. Which two files do you have now?
+# 3. Find the 89 in the page. Then look for 89 in the `.qmd` file. Is it there?
+# Check yourself. 89 is on the page, but not in the file. The file has `` `r large`
+# `` in that place.
+
 
 
 
 # Decide what counts as disagreement ----
-# Predict · If one film has a gap of +12 and another −12, what happens when we average
+# Vote · If one film has a gap of +12 and another −12, what happens when we average
 # them?
 gaps <- films |>
   transmute(film, distance = abs(rt_audience_pct - rt_critic_pct)) |>
   drop_na(distance)
 gaps |> summarise(rows = n(), titles = n_distinct(film))
 
-# Try · Calculate the signed and absolute means of those two examples by hand. Run the
-# code, then write a pipeline that finds the three widest gaps and retains their titles.
-# Write your attempt here.
+# Your turn
+# 1. One film has a gap of +12 and another −12. Find the mean with the signs and
+# without them.
+# 2. Run the code. How many films have both scores?
+# 3. Find the three films with the widest gaps.
+# Check yourself. The means are 0 and 12. There are 146 films, and “Do You Believe?
+# (2015)” is first with 66 points.
+
+
+
+check("146 films", nrow(gaps) == 146)
+
+# Level up. Change the title and the author at the top of your own copy, then
+# render. Did you need to touch any R code?
+
+
+
+# Advanced. Let the reader open the code. Your page hides the code. Change the
+# settings so that a reader can click to see it.
+# Check yourself. Your page shows a small “Code” button above each chart.
+
 
 
 
 # Connect a number to a sentence ----
-# Predict · How many films would we lose by using a strict greater-than sign?
+# Vote · How many films would we lose by using a strict greater-than sign?
 limit <- 10
 large <- sum(gaps$distance >= limit)
 total <- nrow(gaps)
 large
 total
 
-# Try · In the script, count films exactly at the cutoff. Save your own copy of
-# story.qmd. Replace 10 with 15 in the setup chunk, render and check the changed
-# sentence and line. Then write an inline expression for a percentage rounded to one
-# decimal.
-# Write your attempt here.
+# Your turn
+# 1. How many films are exactly at 10 points?
+# 2. In your own copy, change `limit` from 10 to 15 and render. What changed on the
+# page?
+# 3. Add a percentage to the sentence with one decimal place.
+# Check yourself. Five films are exactly at 10. With 15 the page says 60 of 146, or
+# 41.1%.
+
+
+
+check("89 films at 10 points", sum(gaps$distance >= 10) == 89)
+check("60 films at 15 points", sum(gaps$distance >= 15) == 60)
+
+# Level up. What is the smallest whole-number limit that leaves fewer than half of
+# the films?
+
+
+
+# Advanced. Two pages from one file. Give your story a parameter, so the limit is
+# set in one place at the top. Then make one page for 10 and one for 20.
+# Check yourself. At 20 points the page says 45 of 146 films.
+
 
 
 
@@ -83,53 +130,64 @@ total
 
 
 # Write the page without copying the example ----
-# Predict · Which number must stay synchronized with your caption?
+# Vote · Which number must stay synchronized with your caption?
 
 
-# Try · Close the worked example. Write one chart chunk with a descriptive label and alt
-# text, one computed sentence and a source line. Render. Read it at normal laptop width
-# and remove anything that competes with the central comparison.
-# Write your attempt here.
+# Your turn
+# 1. Add one chart that answers your question.
+# 2. Write one sentence with a number that comes from the code.
+# 3. Add a source line and one limit.
+# 4. Render, and read the page as if you had never seen it.
+
+
+
+
+# Level up. Cover the chart with your hand. Does the sentence still tell the reader
+# what was compared, when, and in what unit?
+
+
+
+# Advanced. Let the page protect itself. Add a check that stops the render if your
+# data changes in a way that would break your claim.
+# Check yourself. The page renders. If you change the expected number on purpose, it
+# stops.
+
 
 
 
 # Trade reports ----
-# Predict · Can someone identify the comparison without reading the script?
+# Vote · Can someone identify the comparison without reading the script?
 
 
-# Try · Swap rendered pages. Write four lines for your partner. I think the claim is __.
-# I found the evidence in __. I could misread __. I would change __ because __. Then
-# exchange source files and check the named input.
-# Write your attempt here.
+# Your turn
+# 1. Swap pages with another team. The writers stay silent for one minute.
+# 2. Readers finish two sentences. “I think you found ___.” “I got lost at ___.”
+# 3. Writers choose one thing to fix.
+
 
 
 
 # Repair and repeat ----
-# Predict · Would a different filter change the denominator, the numerator or both?
+# Vote · Would a different filter change the denominator, the numerator or both?
 
 
-# Try · Adopt one review suggestion. Change one input, render, confirm a dependent value
-# changes as expected and restore it. Restart R, render again, then open the HTML from
-# the Files pane. Record the difference between the two drafts.
-# Write your attempt here.
+# Your turn
+# 1. Fix that one thing.
+# 2. Change one input on purpose. Does the sentence follow? Change it back.
+# 3. Restart R and render once more.
+
 
 
 
 # Read the final claim aloud ----
-# Predict · What would a reader remember if the chart disappeared?
+# Vote · What would a reader remember if the chart disappeared?
 
 
-# Try · Read your sentence in 20 seconds. Ask a partner to repeat the unit, time and
-# limitation. Save the revised page and its source together.
-# Write your attempt here.
+# Your turn
+# 1. Read your main sentence aloud. Take twenty seconds.
+# 2. Your partner repeats the number, the unit and the period. What did they miss?
 
 
-
-# Stretch · Use one Quarto parameter for the cutoff and compare two rendered versions.
-# Explain where your audience would see a difference.
-# Submit · Revised one-page data story. Include the editable QMD and rendered HTML, the
-# input or its permitted retrieval instructions, the source and a brief description of
-# the revision.
 # Exit · Your chart updates when the data change, but the headline stays the same. What
 # would you inspect first?
 

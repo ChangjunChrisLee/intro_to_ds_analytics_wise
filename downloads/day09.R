@@ -17,34 +17,56 @@
 # claims. You can finish without an AI account or uploading any data. The question is
 # how many rentals Seoul recorded per hour while the system was operating.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
+# Hints and answers are on the lesson page.
+
+# Self-check. It prints OK or Not yet. Nothing is recorded or sent.
+check <- function(label, ok) {
+  passed <- tryCatch(isTRUE(ok), error = function(e) FALSE)
+  message(if (passed) "OK       " else "Not yet  ", label)
+}
 
 
-# Audit 1 · Mark the claims ----
-# Predict · Which parts could a table of hourly citywide counts possibly verify?
+# How many of these four sentences would you publish? ----
+# Your turn
+# 1. For each sentence, name the column you would need.
+# 2. Give each one a first verdict. Can test, can’t test, or partly.
 
-
-# Try · Create a four-row audit note. For each claim write a required field, a
-# calculation or comparison, and your provisional verdict. Keep the first version to
-# compare with your final decision.
-# Write your attempt here.
 
 
 
 # Audit 1 lab · Check the available evidence ----
-# Predict · Would `is.na()` tell you whether a proposed column exists?
+# Vote · Would `is.na()` tell you whether a proposed column exists?
 library(tidyverse)
 bike <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
 names(bike)
 c("hour", "station_id", "bike_count", "functioning_day") %in% names(bike)
 
-# Try · Run the check. Write your own vector that tests for `age`, `trip_purpose` and
-# `date`. Write the earliest and latest dates and state the geographic unit in words.
-# Write your attempt here.
+# Your turn
+# 1. Run the check. Which of the four columns doesn’t exist?
+# 2. Test three more names, `age`, `trip_purpose` and `date`.
+# 3. Find the first and last date in the file.
+# Check yourself. Only `date` exists. The file runs from 1 December 2017 to 30
+# November 2018.
 
+
+
+
+# Level up. The AI could have written “stations near rivers” instead. How would you
+# know it was invented?
+
+
+
+# Advanced. Make your script refuse invented columns. Write a check that stops with
+# an error if a column you need is missing. Test it with `station_id`.
+# Check yourself. The first check is silent. The second one, with `station_id`,
+# stops with an error.
+
+
+check("All needed columns exist", all(needed %in% names(bike)))
 
 
 # Audit 2 · Reproduce before repairing ----
-# Predict · For the counts 0, 3 and 9, what happens when the zero represents a
+# Vote · For the counts 0, 3 and 9, what happens when the zero represents a
 # closure?
 all_hours <- bike |>
   summarise(hours = n(), missing = sum(is.na(bike_count)),
@@ -52,29 +74,41 @@ all_hours <- bike |>
 print(all_hours, width = Inf)
 round(all_hours$average, 4)
 
-# Try · Calculate both toy means. Reproduce the assistant’s number in R. Then check
-# whether ignoring missing values changes the result. State exactly which hours your
-# first number includes.
-# Write your attempt here.
+# Your turn
+# 1. For 0, 3 and 9, find the mean of all three hours. Then find the mean of the two
+# open hours.
+# 2. Reproduce the AI’s 704.6 in R.
+# 3. Say exactly which hours that number includes.
+# Check yourself. You should get 4 and 6. The AI’s number is 704.6021 across all
+# 8,760 hours.
 
+
+
+check("Reproduced the AI number", round(all_hours$average, 1) == 704.6)
 
 
 # Audit 2 lab · Find the missing condition ----
-# Predict · A new row has a true service flag and zero rentals. Should it enter an
+# Vote · A new row has a true service flag and zero rentals. Should it enter an
 # operating-hour average?
 bike |>
   mutate(zero = bike_count == 0) |>
   count(functioning_day, zero)
 
-# Try · Write a fresh pipeline to store only operating hours. Summarize their count, sum
-# and mean. Compare with the full file and explain why one number stays fixed. Document
-# the rule even if a shortcut happens to give the same result.
-# Write your attempt here.
+# Your turn
+# 1. Keep only the operating hours in a new table called `operating`.
+# 2. Find the number of hours, the total and the mean.
+# 3. Which of the three stayed the same? Why?
+# Check yourself. You should have 8,465 hours, the same 6,172,314 rentals, and a
+# mean of about 729.2.
 
+
+
+check("8,465 operating hours", nrow(operating) == 8465)
+check("Mean is about 729.2", round(mean(operating$bike_count), 1) == 729.2)
 
 
 # Audit 3 · Verify by a second route ----
-# Predict · What assumption would fail if a closed hour had a positive rental count?
+# Vote · What assumption would fail if a closed hour had a positive rental count?
 operating <- bike |> filter(functioning_day)
 direct <- mean(operating$bike_count)
 closed <- sum(!bike$functioning_day)
@@ -82,68 +116,103 @@ reconstructed <- sum(bike$bike_count) / (nrow(bike) - closed)
 stopifnot(near(direct, reconstructed))
 round(c(direct, reconstructed), 4)
 
-# Try · Run the independent check. Calculate the change in rentals per hour and write a
-# revised sentence reporting both averages. Explain why the change cannot be called a
-# gain caused by opening longer.
-# Write your attempt here.
+# Your turn
+# 1. Run the second route. Do the two answers match?
+# 2. How much did the correct average change?
+# 3. Write one sentence that reports both numbers.
+# Check yourself. Both routes give 729.157. The difference is about 24.6 rentals per
+# hour.
 
+
+
+
+# Level up. The average went up by 24.6. Did Seoul rent more bikes?
+
+
+
+# Advanced. Where did the mistake hurt most? For each season, find the AI’s way of
+# averaging and the correct one. In which season is the gap largest?
+# Check yourself. Autumn has the largest gap, about 105 rentals per hour.
+
+
+check("Autumn has the largest gap", by_season$season[which.max(by_season$gap)] == "Autumn")
 
 
 # Audit 3 lab · Debug a convincing peak ----
-# Predict · Can a high average at 18:00 establish who took the trips?
+# Vote · Can a high average at 18:00 establish who took the trips?
 operating |>
   group_by(hour) |>
   summarise(total = sum(bike_count), .groups = "drop") |>
   arrange(desc(total)) |>
   slice_head(n = 3)
 
-# Try · Run the suggested total. Then independently rank mean rentals by clock hour,
-# carrying along the number of observations. Keep ties. Report the largest mean and
-# remove the unsupported explanation about students.
-# Write your attempt here.
+# Your turn
+# 1. Run the AI’s version. It ranks total rentals.
+# 2. Now rank the mean per hour. Include how many days each hour has.
+# 3. Which part of the 18:00 sentence survives? Which part goes?
+# Check yourself. 18:00 is still first, with a mean of about 1,554 across 353 days.
+
 
 
 
 # Audit 4 · Ask for help without sharing records ----
-# Predict · Could an assistant explain the problem using three invented rows?
+# Vote · Could an assistant explain the problem using three invented rows?
 toy <- tibble(open = c(FALSE, TRUE, TRUE), rentals = c(0, 3, 9))
 toy |> filter(open) |> summarise(average = mean(rentals))
 
-# Try · Write a prompt asking for an explanation of why a mean is wrong. Use only made-
-# up rows. Run the toy example yourself. Add an open hour with zero rentals and compare
-# a status filter with a positive-count filter. You do not need to send the prompt.
-# Write your attempt here.
+# Your turn
+# 1. Write a prompt that asks why a mean is wrong. Use only the three made-up rows.
+# 2. Add an open hour with zero rentals. What is the mean now?
+# 3. Name one thing in a real file that you would never paste into an AI tool.
+# Check yourself. The mean falls from 6 to 4 when you add the open zero.
+
 
 
 
 # Audit 4 lab · Attribute and revise ----
-# Predict · Which audience might be harmed by a decision based on the unsupported
+# Vote · Which audience might be harmed by a decision based on the unsupported
 # station claim?
 
 
-# Try · Return to the four original claims. Assign a verdict to each. Write a corrected
-# statement and name the evidence a station-level decision would require. Include your
-# own AI-use disclosure.
-# Write your attempt here.
+# Your turn
+# 1. Give each of the four sentences a final verdict.
+# 2. Rewrite one so that it could be published.
+# 3. Write one line that credits the data and one line about any AI help.
 
 
 
-# Independent check · Submit the audit ----
-# Predict · Which statement from the original reply was easiest to believe?
 
-
-# Try · Rerun the script and reconcile your note. Reflect on one risk you initially missed and a specific safeguard you will use for your final
-# project.
-# Write your attempt here.
+# Level up. How many of the four sentences can be published exactly as written?
 
 
 
-# Stretch · Calculate the mean of the 24 clock-hour means and compare it with the
-# operating-hour mean. Explain why giving each clock hour equal weight can differ from
-# giving each observed hour equal weight.
-# Submit · AI verification note and responsible-use reflection. For each original claim
-# record the test, result, verdict and correction. Include your rerunnable R checks,
-# data credit, disclosure and a privacy or bias safeguard.
+# Advanced. Give the AI’s last sentence a fair test. Compare the busiest hours on
+# weekdays and at weekends. Does the 18:00 peak hold for both? Does that prove
+# anything about students?
+# Check yourself. On weekdays 18:00 leads with about 1,724. At weekends 17:00 leads
+# with about 1,161.
+
+
+check("Weekday peak is 18:00", peaks$hour[which.max(peaks$average)] == 18)
+
+
+# Run it once more ----
+# Vote · Which statement from the original reply was easiest to believe?
+
+
+# Your turn
+# 1. Restart R and run your script from the top.
+# 2. Check that your corrected sentence has a number, a period and the words
+# “operating hour”.
+# 3. Tell your partner one check you will use in your team project.
+
+
+# Further study · Equal hours · Does each clock hour deserve one vote? ----
+# Find the mean for each clock hour. Then take the mean of those 24 numbers. Compare
+# it with 729.157.
+
+
+
 # Exit · An AI assistant invents a station map from the same file. What would you ask
 # for before using it?
 
