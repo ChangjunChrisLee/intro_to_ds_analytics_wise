@@ -1,31 +1,19 @@
-# Day 4 · Comparing People and Groups
+# Day 4 · Same middle. Same story?
 #
-# R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day4/r-day4
-# R for Data Science (2e)
-# Summarize each group · https://r4ds.hadley.nz/data-transform.html#sec-summarize
-# Measure spread · https://r4ds.hadley.nz/numbers.html#spread
-# Compare distributions · https://r4ds.hadley.nz/data-visualize.html#a-numerical-and-a-categorical-variable
-#
-# Can two groups have nearly the same middle and very different spreads?
-# An editor proposes the headline “Life expectancy was about the same in Asia and the
-# Americas.” You have country estimates from 2007. A single statistic could make the
-# headline sound convincing. Your job is to find what it leaves out.
-# Start in the WISE project. Work through each block in order. Save your own attempts.
+# Lesson and hints · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day4
+# Open WISE.Rproj first. Run one block at a time.
+# Replace every FILL before you run its block. "object 'FILL_1' not found" means that
+# blank is still waiting. Hints and answers are on the lesson page.
+
+# Self-check. It prints OK or Not yet. Nothing is recorded or sent.
+check <- function(label, ok) {
+  passed <- tryCatch(isTRUE(ok), error = function(e) FALSE)
+  message(if (passed) "OK       " else "Not yet  ", label)
+}
 
 
-# 09:00–09:15   Two queues at lunch ----
-# Predict · Which stand has the lower mean? Which has fewer waits over eight minutes?
-
-
-# Try · Draw a number line from 0 to 12 and place five marks for each queue on separate
-# rows. Calculate both means, both medians and both ranges. Pick a stand and defend your
-# decision.
-# Write your attempt here.
-
-
-
-# 09:15–09:35   Watch an extreme observation move the mean ----
-# Predict · Which summary changes by six minutes? Does the median also move?
+# 09:15  What if one person waits 38 minutes? ----
+# Vote. Which will move, the mean or the median?
 library(tidyverse)
 waits <- tibble(
   original = c(4, 5, 6, 7, 8),
@@ -35,65 +23,62 @@ waits |>
   summarise(before = mean(original), after = mean(delayed),
             middle_before = median(original), middle_after = median(delayed))
 
-# Try · Explain each column in the result. Now add `sandwich` as a column with the other
-# five waits. Compute its mean, median and width in one row. Decide which number helps
-# someone who cannot risk a long delay.
-# Write your attempt here.
+# Your turn. Change 38 to 100. Say both answers aloud before you run it.
 
 
-
-# 09:35–09:55   Learn to read a histogram ----
-# Predict · If you double the bin width, will the number of diamonds change?
-nrow(diamonds)
-weights <- ggplot(diamonds, aes(x = carat))
-weights + geom_histogram(binwidth = 0.1, boundary = 0)
-weights + geom_histogram(binwidth = 0.02, boundary = 0)
-
-# Try · Draw a third version with a bin width of 0.2. Find a concentration that survives
-# all three choices and one fine detail that becomes hard to see. Tell a partner what a
-# tall bar represents.
-# Write your attempt here.
-
-
-
-# 09:55–10:10   Define who enters the comparison ----
-# Predict · Why would filtering only by continent give too many observations?
+# 09:35  Mission 1 · Watch ----
+library(tidyverse)
 world <- read_csv("data/global_gapminder.csv", show_col_types = FALSE)
-world |> count(year)
 sample07 <- world |>
-  filter(year == 2007, continent %in% c("Asia", "Americas")) |>
-  select(country, continent, life_expectancy, population)
+  filter(year == 2007, continent %in% c("Asia", "Americas"))
 sample07 |> count(continent)
-sample07 |> summarise(rows = n(), countries = n_distinct(country),
-                       missing = sum(is.na(life_expectancy)))
 
-# Try · Write a sentence defining one row before and after the filter. Rerun just the
-# count after changing 2007 to 1952 in a separate pipeline. Keep `sample07` unchanged.
-# Write your attempt here.
-
-
-
-# 10:10–10:30   Calculate the middle half ----
-# Predict · Which group would you expect to have the wider middle half? State your guess
-# before reading the table.
-by_region <- sample07 |>
+region07 <- sample07 |>
   group_by(continent) |>
-  summarise(countries = n(), average = mean(life_expectancy),
-            q1 = quantile(life_expectancy, 0.25),
+  summarise(countries = n(),
             middle = median(life_expectancy),
-            q3 = quantile(life_expectancy, 0.75),
             spread = IQR(life_expectancy), .groups = "drop")
-by_region
-
-# Try · Calculate Q3 minus Q1 for each group on paper and verify the result against
-# `spread`. Report the median difference and the mean difference in the same direction.
-# Keep full precision until the last step.
-# Write your attempt here.
+region07
 
 
+# Mission 1 · Fill the blanks ----
+# Vote. In 1952, was the gap between the two medians smaller, the same or bigger?
+sample52 <- world |>
+  filter(year == FILL_1, continent %in% c("Asia", "Americas"))
 
-# 10:40–11:05   Read a boxplot from the inside out ----
-# Predict · Which box should be taller? Do you expect the boxes to overlap?
+region52 <- sample52 |>
+  group_by(FILL_2) |>
+  summarise(countries = n(),
+            middle = median(FILL_3),
+            spread = IQR(FILL_4), .groups = "drop")
+region52
+
+check("58 countries in sample52", nrow(sample52) == 58)
+check("One row per continent", nrow(region52) == 2)
+check("Median gap is about 9.9 years", round(abs(diff(region52$middle)), 1) == 9.9)
+
+
+# Mission 1 · Take your own year ----
+# Pick a year from 1957 to 2002, in steps of five. Copy your block, use new names
+# and write your median gap on the board.
+
+
+
+# Level up. Compare spread in region52 and region07. In which continent did the
+# middle half shrink more?
+
+
+
+# Mission 1 · Advanced ----
+# Can R fill in the whole board? Get the medians for all 12 years in one table
+# called by_year. Draw one line per continent.
+
+
+check("24 rows, two continents in 12 years", nrow(by_year) == 24)
+
+
+# 10:40  Mission 2 · Watch ----
+# Vote. Which box will be taller?
 country_plot <- ggplot(sample07, aes(x = continent, y = life_expectancy)) +
   geom_boxplot(width = 0.45, outlier.shape = NA) +
   geom_point(position = position_jitter(width = 0.12, height = 0, seed = 4),
@@ -101,71 +86,119 @@ country_plot <- ggplot(sample07, aes(x = continent, y = life_expectancy)) +
   labs(x = NULL, y = "Life expectancy at birth (years)")
 country_plot
 
-# Try · Sketch the expected two boxes from your table before running the code. Identify
-# the median, quartiles and one low observation. Draw a version with the boxplot alone.
-# Explain what a reader loses when the points disappear.
-# Write your attempt here.
+sample07 |>
+  group_by(continent) |>
+  slice_min(life_expectancy, n = 1) |>
+  select(continent, country, life_expectancy)
+
+
+# Mission 2 · Fill the blanks ----
+# Vote. Which country was lowest in each region in 1952? This uses sample52 from
+# Mission 1.
+plot52 <- ggplot(FILL_1, aes(x = FILL_2, y = FILL_3)) +
+  geom_boxplot(width = 0.45, outlier.shape = NA) +
+  geom_point(position = position_jitter(width = 0.12, height = 0, seed = 4),
+             alpha = 0.65, colour = "steelblue") +
+  labs(title = "1952", x = NULL, y = "Life expectancy at birth (years)")
+plot52
+
+lowest52 <- sample52 |>
+  group_by(continent) |>
+  slice_min(FILL_4, n = 1) |>
+  select(continent, country, life_expectancy)
+lowest52
+
+check("plot52 uses the 58 countries of 1952", nrow(plot52$data) == 58 && all(plot52$data$year == 1952))
+check("Lowest countries found", setequal(lowest52$country, c("Afghanistan", "Haiti")))
+
+
+# Mission 2 · Put two years side by side ----
+# Make a table called both with 1952 and 2007. Copy the box plot code, use both and
+# add one line that makes two panels.
 
 
 
-# 11:05–11:25   Investigate a flagged country ----
-# Predict · How many rows should the joined table have? Would a low value alone justify
-# deletion?
-checked <- sample07 |>
-  left_join(by_region, by = "continent") |>
-  mutate(low = q1 - 1.5 * spread, high = q3 + 1.5 * spread,
-         flagged = life_expectancy < low | life_expectancy > high)
-checked |> summarise(rows = n(), missing_bounds = sum(is.na(low)))
-checked |> filter(flagged) |> select(country, life_expectancy, low, high)
-
-# Try · Compute the lower fence for one region by hand. Write a note explaining how you
-# would check a flagged value against its source. Preserve the country rows in the main
-# analysis.
-# Write your attempt here.
+# Level up. Find the two unusual countries. Why should they stay in the data?
+flags07 <- sample07 |>
+  group_by(continent) |>
+  mutate(low = quantile(life_expectancy, 0.25) - 1.5 * IQR(life_expectancy),
+         high = quantile(life_expectancy, 0.75) + 1.5 * IQR(life_expectancy),
+         flagged = life_expectancy < low | life_expectancy > high) |>
+  ungroup()
+flags07 |> filter(flagged) |> select(country, life_expectancy, low)
 
 
-
-# 11:25–11:45   Test how much your claim depends on two rows ----
-# Predict · Will the median gap grow beyond a year if both flagged rows are set aside?
-
-
-# Try · From a blank line, filter `checked` to unflagged rows, group by continent and
-# compute the count, median and mean. Compare both gaps with the full sample. Identify a
-# reason the 2007 estimates may poorly describe current conditions.
-# Write your attempt here.
+# Mission 2 · Advanced ----
+# Which country gained the most years from 1952 to 2007? Use both. Save one row per
+# country as gains, with a column called gain.
 
 
-
-# 11:45–12:10   Choose a headline for the full sample ----
-# Predict · If a reader can remember only one fact, should it be the median gap or the
-# difference in spread?
+check("58 countries, one row each", nrow(gains) == 58)
+check("Oman gained most, about 38.1 years", gains$country[which.max(gains$gain)] == "Oman" && round(max(gains$gain), 1) == 38.1)
 
 
-# Try · Build your own chart from `sample07`. Show the spread and the centre, give the
-# year and group sizes and write a claim in the title. Include the source. Save a PNG.
-# Have another student check your label against the summary table without seeing your
-# written conclusion.
-# Write your attempt here.
+# 11:30  Mission 3 · Write a headline you can defend ----
+# Compare Africa and Europe in 2007. Write your own code under each step. A fill-in
+# version is in Hint 3 on the lesson page.
+
+# 1 Keep Africa and Europe in 2007. Save the rows as pair07.
 
 
-
-# 12:10–12:30   Revisit the editor’s headline ----
-# Predict · Could the result support a claim about the experience of every person living
-# in either region?
+# 2 For each continent, find countries, middle and spread. Save as region_pair.
 
 
-# Try · Read your claim aloud to a partner. Have the partner challenge one word and
-# propose an alternative explanation. Rewrite the claim with the comparison and its
-# scope. Restart R and reproduce the final chart before handing it in.
-# Write your attempt here.
+# 3 Draw boxes with one point per country. Save as headline_plot.
+
+
+# 4 Put your headline in labs(title = ...). Add the year and units.
+
+
+# 5 Save the picture with ggsave().
+
+
+check("82 countries in pair07", nrow(pair07) == 82)
+check("Medians are 52.9 and 78.6", setequal(round(region_pair$middle, 1), c(52.9, 78.6)))
+check("Your chart is saved", file.exists("day04-headline.png"))
+
+# My headline.
+# In 2007, the middle country in ___ was at ___ years, while ___.
+
+# Level up. Repeat for 1952. Did the gap close? Did the spread inside Africa change?
 
 
 
-# Stretch · Compare `weighted.mean(life_expectancy, population)` with the ordinary mean
-# within each region. Explain why an average of national life expectancies weighted by
-# population should not be presented as a pooled life table.
-# Submit · One comparison chart, one numerical comparison and one carefully qualified
-# conclusion. Keep the R script and a short record of the sensitivity check so a partner
-# can reproduce the figures.
-# Exit · Two groups have identical medians and IQRs. Must they have the same minimum?
-# Explain using two five-value lists.
+# Mission 3 · Advanced ----
+# Which African countries were above the lowest country in Europe? Let R find the
+# cut-off, save the countries as above and draw a chart that names them.
+
+
+check("Five African countries found", nrow(above) == 5 && all(above$continent == "Africa"))
+
+
+# Further study A · Histogram ----
+# If you double the width of the bars, does the number of diamonds change?
+nrow(diamonds)
+weights <- ggplot(diamonds, aes(x = carat))
+weights + geom_histogram(binwidth = 0.1, boundary = 0)
+weights + geom_histogram(binwidth = 0.02, boundary = 0)
+# Your turn. Use bars 0.2 carat wide. Then draw life_expectancy in sample07.
+
+
+
+# Further study B · Weighted mean ----
+# When people count instead of countries, will Asia go up or down?
+sample07 |>
+  group_by(continent) |>
+  summarise(each_country_once = mean(life_expectancy),
+            by_population = weighted.mean(life_expectancy, population))
+
+
+# Further study C · Sensitivity check ----
+# Without Afghanistan and Haiti, will the median gap grow past one year? Run the
+# Mission 2 Level up first.
+sensitivity <- flags07 |>
+  filter(!FILL_1) |>
+  group_by(continent) |>
+  summarise(countries = n(),
+            middle = median(FILL_2), .groups = "drop")
+sensitivity
