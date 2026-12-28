@@ -20,7 +20,7 @@ check <- function(label, ok) {
 }
 
 
-# 09:00–09:15   Would you send more bikes tomorrow? ----
+# 09:00–09:10   Would you send more bikes tomorrow? ----
 # Your turn
 # 1. Sketch two curves that both pass through the January and May points. One keeps
 # rising. One turns down.
@@ -29,7 +29,40 @@ check <- function(label, ok) {
 
 
 
-# 09:15–09:35   Learn to read a fitted line ----
+# 09:10–09:30   From groups to a line ----
+# Vote · Bigger engines, more or fewer miles per gallon? What will the averages do?
+library(tidyverse)
+engines <- mpg |> mutate(size = round(displ))
+ggplot(engines, aes(x = factor(size), y = hwy)) +
+  geom_boxplot() +
+  labs(x = "Engine size, rounded (litres)", y = "Highway miles per gallon")
+
+by_size <- engines |>
+  group_by(size) |>
+  summarise(n = n(), average = mean(hwy))
+by_size
+
+ggplot(engines, aes(displ, hwy)) +
+  geom_point(alpha = 0.4) +
+  geom_line(data = by_size, aes(size, average), colour = "firebrick") +
+  geom_point(data = by_size, aes(size, average), colour = "firebrick", size = 3) +
+  labs(x = "Engine size (litres)", y = "Highway miles per gallon")
+
+# Your turn
+# 1. Read the red averages from 2 to 5 litres aloud. Which way do they go?
+# 2. A friend buys a car with a 4-litre engine. What mileage would you guess?
+# 3. Which red point do you trust least? Look at the column `n`.
+# 4. You may use one straight line instead of the red zigzag. Draw it with your
+# finger.
+# Check yourself. A fair guess is about 21 miles per gallon. The 7-litre group has
+# only one car.
+
+
+
+check("Six engine sizes", nrow(by_size) == 6)
+
+
+# 09:30–09:45   Learn to read a fitted line ----
 # Vote · Which way will the line slope if larger engines usually travel fewer miles
 # per gallon?
 library(tidyverse)
@@ -40,27 +73,38 @@ cars_plot +
   geom_smooth(method = "lm", formula = y ~ x, se = FALSE)
 
 # Your turn
-# 1. Before the second plot, draw your own line on paper.
-# 2. Find two cars with nearly the same engine size and different mileage.
-# 3. Change `hwy` to `cty` and draw the plot again. Does the line still go down?
-# Check yourself. Both lines slope down.
+# 1. Draw your own line on paper before you run the second plot.
+# 2. Read the height of the line at 4 litres. Compare it with the red average, 21.4.
+# 3. Find two cars with nearly the same engine size and very different mileage. What
+# does the line hide?
+# Check yourself. At 4 litres the line is at about 21.6, almost the same as the
+# average.
 
 
 
 
-# 09:35–09:50   Put a number on direction ----
-# Vote · For five days with equally spaced temperatures, can a perfectly symmetric
-# peak give a correlation near zero?
+# Level up. Change `hwy` to `cty` and draw the plot again. Does the line still go
+# down?
+
+
+
+
+# 09:45–10:05   Put a number on direction ----
+# Vote · Look at the five days in the code. When it is warmer than average, are
+# rentals also above average?
 toy <- tibble(temp = c(5, 10, 15, 20, 25),
-              rentals = c(10, 30, 50, 30, 10))
-ggplot(toy, aes(temp, rentals)) + geom_point(size = 3)
+              rentals = c(10, 20, 30, 40, 50))
+toy |> mutate(temp_from_average = temp - mean(temp),
+              rentals_from_average = rentals - mean(rentals))
 toy |> summarise(r = cor(temp, rentals))
 mpg |> summarise(r = cor(displ, hwy))
 
 # Your turn
-# 1. Replace the toy rentals with 10, 20, 30, 40, 50. Say r before you run it.
-# 2. Reverse that sequence. What happens to r?
-# Check yourself. You should get 1 and then −1.
+# 1. Reverse the rentals to 50, 40, 30, 20, 10. Say r before you run it.
+# 2. Now try a peak, 10, 30, 50, 30, 10. On how many days do both point the same
+# way? Guess r, then run it.
+# 3. For the cars r was −0.77. Match that number with the line you drew.
+# Check yourself. You should get −1 for the reversed days and 0 for the peak.
 
 
 
@@ -70,7 +114,7 @@ mpg |> summarise(r = cor(displ, hwy))
 
 
 
-# Advanced 1. Can one afternoon flip the sign of r? Start with rentals 10, 20, 30,
+# Advanced 1. Can one afternoon flip the sign of r? Go back to rentals 10, 20, 30,
 # 40, 50. Change just one number so that r becomes negative. Rentals can’t go below
 # zero.
 # Check yourself. Your r is below 0. With 100 in the first place it is about −0.41.
@@ -87,7 +131,7 @@ check("r is negative", cor(flip$temp, flip$rentals) < 0)
 check("Same r twice", round(cor(anscombe$x1, anscombe$y1), 2) == round(cor(anscombe$x2, anscombe$y2), 2))
 
 
-# 09:50–10:10   Choose comparable operating hours ----
+# 10:05–10:20   Choose comparable operating hours ----
 # Vote · Will there be 365 comparable afternoon observations? What could make the
 # count smaller?
 bikes <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
@@ -110,7 +154,7 @@ afternoons |> summarise(rows = n(), days = n_distinct(date),
 check("353 operating afternoons", nrow(afternoons) == 353)
 
 
-# 10:10–10:30   Panel A. Describe the full year ----
+# 10:20–10:40   Panel A. Describe the full year ----
 # Vote · The line will slope up. Where will the hottest afternoon sit, above the
 # line or below it?
 panel_a <- ggplot(afternoons, aes(temperature_c, bike_count)) +
@@ -132,7 +176,7 @@ afternoons |> slice_max(temperature_c, n = 1)
 
 
 
-# 10:40–11:00   Turn dates into comparable months ----
+# 10:50–11:05   Turn dates into comparable months ----
 # Vote · Would June and August contribute the same number of operating afternoons?
 monthly <- afternoons |>
   mutate(month = lubridate::floor_date(date, unit = "month")) |>
@@ -155,7 +199,7 @@ check("Twelve months", nrow(monthly) == 12)
 check("Days add up to 353", sum(monthly$days) == 353)
 
 
-# 11:00–11:20   Panel B. Trace the time pattern ----
+# 11:05–11:25   Panel B. Trace the time pattern ----
 # Vote · Which month will sit highest on the rental line? Will it be the warmest
 # month?
 panel_b <- ggplot(monthly, aes(month, avg_rentals)) +
@@ -198,7 +242,7 @@ check("The 25-degree band is highest", bands$band[which.max(bands$avg_rentals)] 
 check("24 rows", nrow(by_day_type) == 24)
 
 
-# 11:20–11:45   Panel C. Test the summer pattern independently ----
+# 11:25–11:50   Panel C. Test the summer pattern independently ----
 # Vote · Given Panel B, what sign do you expect within summer? Record the prediction
 # before calculating.
 
@@ -217,7 +261,7 @@ check("92 summer afternoons", nrow(summer) == 92)
 check("Summer r is about -0.23", round(cor(summer$temperature_c, summer$bike_count), 2) == -0.23)
 
 
-# 11:45–12:10   Challenge the explanation and assemble the storyboard ----
+# 11:50–12:10   Challenge the explanation and assemble the storyboard ----
 # Vote · Could a year-round rise and a summer decline both appear even if temperature
 # were only one of many influences?
 
