@@ -76,12 +76,20 @@ check("8,465 operating hours", nrow(hours) == 8465)
 
 
 
-# Advanced. Let R find the best split. Put the six toy hours in a table. For every
+# Advanced 1. Let R find the best split. Put the six toy hours in a table. For every
 # cut from 6 to 10, count the mistakes. Which cut wins?
 # Check yourself. The cut at 8 wins with one mistake.
 
 
 check("The best cut is 8", splits$cut[which.min(splits$errors)] == 8)
+
+# Advanced 2. Where would you cut the day? Before we let R build a tree, look for
+# yourself. For dates before 1 October, find the share of busy hours for each clock
+# hour and draw it. Where would you put your one question?
+# Check yourself. 18:00 is highest, with about 61% busy.
+
+
+check("18:00 is the busiest clock hour", by_clock$hour[which.max(by_clock$share)] == 18)
 
 
 # Protect a future test period ----
@@ -146,12 +154,20 @@ check("Tree predicts quiet, quiet, busy", identical(as.character(predict(tree, p
 
 
 
-# Advanced. Does a deeper tree learn more? Fit a second tree with `maxdepth = 3`.
+# Advanced 1. Does a deeper tree learn more? Fit a second tree with `maxdepth = 3`.
 # Compare the training accuracy of both trees. Don’t touch the test data.
 # Check yourself. You should get about 68.5% and 68.9%.
 
 
 check("The deeper tree is slightly better in training", accuracy(tree3) > accuracy(tree))
+
+# Advanced 2. Can you replace the AI with one line? Write a rule with `if_else()`
+# that makes exactly the same predictions as the tree. Check it on all the training
+# hours.
+# Check yourself. Your rule agrees with the tree on 100% of the training hours.
+
+
+check("Your rule matches the tree", mean(my_rule == predict(tree, train, type = "class")) == 1)
 
 
 # Open the test set once ----
@@ -195,12 +211,21 @@ scored |>
 
 
 
-# Advanced. What does the clock not know? Go back to the raw data before October.
+# Advanced 1. What does the clock not know? Go back to the raw data before October.
 # For 8:00, find the share of busy hours on weekdays and at weekends.
 # Check yourself. About 58% on weekdays and 11.5% at weekends.
 
 
 check("Weekday share is about 58", round(max(eight$busy_share)) == 58)
+
+# Advanced 2. Which clue helps the tree most? Give the tree one extra column, first
+# the day type, then the season. Keep `maxdepth = 2` and compare training accuracy.
+# Guess the winner first.
+# Check yourself. With the day type you stay at about 68.5%. With the season you
+# reach about 80.9%.
+
+
+check("Season helps most", which.max(clue_scores) == 3)
 
 
 # Write a model card and challenge it ----

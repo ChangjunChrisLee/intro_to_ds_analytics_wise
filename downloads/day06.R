@@ -62,12 +62,20 @@ ggplot(cars, aes(x = drv, y = hwy)) +
 
 
 
-# Advanced. A second way to be “better”. For each `drv`, find the share of cars that
-# reach at least 30 miles per gallon on the highway. Does the best group change?
+# Advanced 1. A second way to be “better”. For each `drv`, find the share of cars
+# that reach at least 30 miles per gallon on the highway. Does the best group
+# change?
 # Check yourself. Front-wheel drive has about 24.5%. The other two groups have 0%.
 
 
 check("Front-wheel share is about 24.5", round(max(shares$share), 1) == 24.5)
+
+# Advanced 2. Sort the boxes. Draw `hwy` for each `class` again, with the lowest
+# median at one end and the highest at the other. Which class is lowest?
+# Check yourself. Pickup is lowest with a median of 17. Compact and midsize share
+# the top with 27.
+
+
 
 
 # 09:35–09:50   Inspect the case file ----
@@ -178,9 +186,19 @@ check("200 games", nrow(games) == 200)
 
 
 
-# Advanced. Do games with more reviews also have happier reviewers? Put all 200
+# Advanced 1. Do games with more reviews also have happier reviewers? Put all 200
 # games on one chart, with the number of reviews across and the positive share up.
 # Check yourself. With log10 of the review count, r is about 0.22.
+
+
+
+# Advanced 2. A leaderboard for the million club. Keep only games with at least one
+# million reviews. Rank them by positive share. How many games are there, and who
+# wins?
+# Check yourself. You should get 11 games, with Terraria first at about 97.5%.
+
+
+check("11 games in the million club", nrow(million_club) == 11)
 
 
 # Hand in · chart PNG, short story, R script, source and which games you kept, one

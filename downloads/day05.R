@@ -70,13 +70,21 @@ mpg |> summarise(r = cor(displ, hwy))
 
 
 
-# Advanced. Can one afternoon flip the sign of r? Start with rentals 10, 20, 30, 40,
-# 50. Change just one number so that r becomes negative. Rentals can’t go below
+# Advanced 1. Can one afternoon flip the sign of r? Start with rentals 10, 20, 30,
+# 40, 50. Change just one number so that r becomes negative. Rentals can’t go below
 # zero.
 # Check yourself. Your r is below 0. With 100 in the first place it is about −0.41.
 
 
 check("r is negative", cor(flip$temp, flip$rentals) < 0)
+
+# Advanced 2. Same r, different picture. R has a small table called `anscombe` with
+# four pairs of columns. Find r for `x1` and `y1`, then for `x2` and `y2`. Draw
+# both. What do you notice?
+# Check yourself. Both values are about 0.816.
+
+
+check("Same r twice", round(cor(anscombe$x1, anscombe$y1), 2) == round(cor(anscombe$x2, anscombe$y2), 2))
 
 
 # 09:50–10:10   Choose comparable operating hours ----
@@ -172,7 +180,7 @@ panel_b
 
 
 
-# Advanced. At what temperature do people ride most? Put the 353 afternoons into
+# Advanced 1. At what temperature do people ride most? Put the 353 afternoons into
 # 5-degree bands. Find the mean rentals in each band and draw the result.
 # Check yourself. You should get 11 bands. The highest is the 25-degree band, with a
 # mean of about 1,202.
@@ -180,6 +188,14 @@ panel_b
 
 check("11 temperature bands", nrow(bands) == 11)
 check("The 25-degree band is highest", bands$band[which.max(bands$avg_rentals)] == 25)
+
+# Advanced 2. Do weekends follow the same year? At 14:00, compare weekdays with
+# weekends for each month. Draw two lines. Is there any month when weekdays win?
+# Check yourself. You should get 24 rows. Weekends are higher in all 12 months, but
+# July is almost a tie.
+
+
+check("24 rows", nrow(by_day_type) == 24)
 
 
 # 11:20–11:45   Panel C. Test the summer pattern independently ----
@@ -219,7 +235,7 @@ check("Summer r is about -0.23", round(cor(summer$temperature_c, summer$bike_cou
 
 
 
-# Advanced. Is 2 p.m. special? For summer days, find r between temperature and
+# Advanced 1. Is 2 p.m. special? For summer days, find r between temperature and
 # rentals for every hour from 0 to 23. Draw r by hour. When is it below zero?
 # Check yourself. You should get 24 rows. The lowest r is about −0.27 at 11:00. At
 # 18:00 it is slightly above zero.
@@ -227,6 +243,15 @@ check("Summer r is about -0.23", round(cor(summer$temperature_c, summer$bike_cou
 
 check("24 hours", nrow(by_hour) == 24)
 check("Lowest at 11:00", by_hour$hour[which.min(by_hour$r)] == 11)
+
+# Advanced 2. Is there a better clue than temperature? For the 92 summer afternoons,
+# find r between rentals and three other columns, `humidity_pct`, `solar_mj_m2` and
+# `dew_point_c`. Which one has the strongest link?
+# Check yourself. Dew point is strongest, with r of about −0.65. Temperature gave
+# only −0.23.
+
+
+check("Dew point is strongest", names(clues)[which.max(abs(unlist(clues)))] == "dew_point")
 
 
 # 12:10–12:30   Defend a decision under uncertainty ----

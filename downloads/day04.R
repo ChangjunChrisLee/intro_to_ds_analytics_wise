@@ -69,12 +69,25 @@ check("Median gap is about 9.9 years", round(abs(diff(region52$middle)), 1) == 9
 
 
 
-# Mission 1 · Advanced ----
+# Mission 1 · Advanced 1 ----
 # Can R fill in the whole board? Get the medians for all 12 years in one table
 # called by_year. Draw one line per continent.
 
 
 check("24 rows, two continents in 12 years", nrow(by_year) == 24)
+
+
+# Mission 1 · Advanced 2 ----
+# Where did countries grow further apart? Go beyond Asia and the Americas. For all
+# five continents, find the IQR of life expectancy in 1952 and in 2007. In which one
+# did the spread clearly grow?
+# Check yourself. You should get five rows. Africa’s IQR grew from about 6.3 to 11.6
+# years.
+
+
+
+check("Five continents", nrow(spread_change) == 5)
+check("Africa grew most", spread_change$continent[which.max(spread_change$change)] == "Africa")
 
 
 # 10:40  Mission 2 · Watch ----
@@ -128,13 +141,24 @@ flags07 <- sample07 |>
 flags07 |> filter(flagged) |> select(country, life_expectancy, low)
 
 
-# Mission 2 · Advanced ----
+# Mission 2 · Advanced 1 ----
 # Which country gained the most years from 1952 to 2007? Use both. Save one row per
 # country as gains, with a column called gain.
 
 
 check("58 countries, one row each", nrow(gains) == 58)
 check("Oman gained most, about 38.1 years", gains$country[which.max(gains$gain)] == "Oman" && round(max(gains$gain), 1) == 38.1)
+
+
+# Mission 2 · Advanced 2 ----
+# Did life expectancy fall anywhere? Compare 1992 with 2007 for every country in
+# `world`. How many countries went down, and which one fell the most?
+# Check yourself. You should find 20 countries. Swaziland fell the most, by about
+# 18.9 years.
+
+
+
+check("20 countries fell", nrow(fell) == 20)
 
 
 # 11:30  Mission 3 · Write a headline you can defend ----
@@ -167,12 +191,24 @@ check("Your chart is saved", file.exists("day04-headline.png"))
 
 
 
-# Mission 3 · Advanced ----
+# Mission 3 · Advanced 1 ----
 # Which African countries were above the lowest country in Europe? Let R find the
 # cut-off, save the countries as above and draw a chart that names them.
 
 
 check("Five African countries found", nrow(above) == 5 && all(above$continent == "Africa"))
+
+
+# Mission 3 · Advanced 2 ----
+# Put all five continents in one chart, in order. Use 2007. Sort the boxes from the
+# lowest median to the highest and keep one point per country. Which box should your
+# reader not trust?
+# Check yourself. From left to right you should see Africa, Asia, Americas, Europe
+# and Oceania.
+
+
+
+check("142 countries in 2007", nrow(world07) == 142)
 
 
 # Further study A · Histogram ----

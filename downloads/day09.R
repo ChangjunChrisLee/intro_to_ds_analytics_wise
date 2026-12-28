@@ -56,13 +56,20 @@ c("hour", "station_id", "bike_count", "functioning_day") %in% names(bike)
 
 
 
-# Advanced. Make your script refuse invented columns. Write a check that stops with
-# an error if a column you need is missing. Test it with `station_id`.
+# Advanced 1. Make your script refuse invented columns. Write a check that stops
+# with an error if a column you need is missing. Test it with `station_id`.
 # Check yourself. The first check is silent. The second one, with `station_id`,
 # stops with an error.
 
 
 check("All needed columns exist", all(needed %in% names(bike)))
+
+# Advanced 2. Is the file complete? A year of hourly data should have the same
+# number of rows for every date. Check it without looking at 8,760 rows.
+# Check yourself. You should see one line, 24 rows for each of 365 days.
+
+
+check("365 complete days", nrow(per_day) == 365 && all(per_day$rows == 24))
 
 
 # Audit 2 · Reproduce before repairing ----
@@ -130,12 +137,20 @@ round(c(direct, reconstructed), 4)
 
 
 
-# Advanced. Where did the mistake hurt most? For each season, find the AI’s way of
+# Advanced 1. Where did the mistake hurt most? For each season, find the AI’s way of
 # averaging and the correct one. In which season is the gap largest?
 # Check yourself. Autumn has the largest gap, about 105 rentals per hour.
 
 
 check("Autumn has the largest gap", by_season$season[which.max(by_season$gap)] == "Autumn")
+
+# Advanced 2. What kind of days were closed? 295 closed hours is an odd number. If
+# only whole days had closed, it would divide by 24. Find out what happened.
+# Check yourself. Twelve days were closed all day. One day was closed for only 7
+# hours.
+
+
+check("13 dates with closed hours", nrow(closed_days) == 13)
 
 
 # Audit 3 lab · Debug a convincing peak ----
@@ -186,7 +201,7 @@ toy |> filter(open) |> summarise(average = mean(rentals))
 
 
 
-# Advanced. Give the AI’s last sentence a fair test. Compare the busiest hours on
+# Advanced 1. Give the AI’s last sentence a fair test. Compare the busiest hours on
 # weekdays and at weekends. Does the 18:00 peak hold for both? Does that prove
 # anything about students?
 # Check yourself. On weekdays 18:00 leads with about 1,724. At weekends 17:00 leads
@@ -194,6 +209,15 @@ toy |> filter(open) |> summarise(average = mean(rentals))
 
 
 check("Weekday peak is 18:00", peaks$hour[which.max(peaks$average)] == 18)
+
+# Advanced 2. Write a claim that survives. Your turn to be the AI. Compare operating
+# hours with rain and without rain. Write one sentence with two numbers. Then try to
+# break it. Does it still hold if you look only at 18:00?
+# Check yourself. You should get about 167 rentals per hour in the rain and 766 when
+# it is dry. At 18:00 the means are about 265 and 1,657.
+
+
+check("Rainy hours average about 167", round(min(rain_check$average)) == 167)
 
 
 # Run it once more ----

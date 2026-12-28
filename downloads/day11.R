@@ -149,12 +149,20 @@ rates |>
 
 
 
-# Advanced. Write the group sizes on the axis with code. In the Steam example, turn
-# “Free” into “Free (58 games)” without typing 58.
+# Advanced 1. Write the group sizes on the axis with code. In the Steam example,
+# turn “Free” into “Free (58 games)” without typing 58.
 # Check yourself. The axis says “Free (58 games)” and “Paid (142 games)”.
 
 
 check("Two labels with sizes", setequal(unique(labelled$label), c("Free (58 games)", "Paid (142 games)")))
+
+# Advanced 2. Print the median on the box. Your audience has seven minutes. Put the
+# two medians on the chart as numbers, so nobody has to read them off the axis.
+# Don’t type them.
+# Check yourself. The chart shows 81.1 for free games and 92.8 for paid games.
+
+
+check("Two medians", nrow(middles) == 2)
 
 # Extra · Choose the sequence and refine the chart ----
 # Level up. Your result keeps its direction but shrinks by half. What do you tell
@@ -162,13 +170,22 @@ check("Two labels with sizes", setequal(unique(labelled$label), c("Free (58 game
 
 
 
-# Advanced. Test many cut-offs at once. In the Steam data, keep only games with at
+# Advanced 1. Test many cut-offs at once. In the Steam data, keep only games with at
 # least 0, 100,000, 250,000 and 500,000 reviews. Find the paid-minus-free gap for
 # each.
 # Check yourself. The gaps are about 11.7, 12.7, 9.7 and 8.9 points.
 
 
 check("Paid leads at every cut-off", all(gaps_by_cutoff$gap > 0))
+
+# Advanced 2. Could this gap be luck? Pretend the labels “free” and “paid” mean
+# nothing. Shuffle them 1,000 times and find the paid-minus-free gap each time. How
+# often is a shuffled gap as big as the real one?
+# Check yourself. The real gap is about 11.7. With `set.seed(11)`, the largest
+# shuffled gap is about 7.6, so the answer is 0 out of 1,000.
+
+
+check("No shuffle beats the real gap", sum(abs(shuffled) >= real_gap) == 0)
 
 # Extra · Rehearse twice and edit ----
 # Level up. Your timer says six minutes and you haven’t shown the chart. What do you

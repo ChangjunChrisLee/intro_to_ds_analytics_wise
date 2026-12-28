@@ -78,11 +78,20 @@ check("146 films", nrow(gaps) == 146)
 
 
 
-# Advanced. Let the reader open the code. Your page hides the code. Change the
+# Advanced 1. Let the reader open the code. Your page hides the code. Change the
 # settings so that a reader can click to see it.
 # Check yourself. Your page shows a small “Code” button above each chart.
 
 
+
+# Advanced 2. Who liked it more? The distance hides the direction. Count the films
+# where audiences were at least 10 points higher, and the films where critics were
+# at least 10 points higher. Do they add up to a number you know?
+# Check yourself. Audiences were higher for 50 films and critics for 39. Together
+# that makes 89.
+
+
+check("Both sides add up to 89", sum(unlist(direction)) == 89)
 
 
 # Connect a number to a sentence ----
@@ -111,11 +120,19 @@ check("60 films at 15 points", sum(gaps$distance >= 15) == 60)
 
 
 
-# Advanced. Two pages from one file. Give your story a parameter, so the limit is
+# Advanced 1. Two pages from one file. Give your story a parameter, so the limit is
 # set in one place at the top. Then make one page for 10 and one for 20.
 # Check yourself. At 20 points the page says 45 of 146 films.
 
 
+
+# Advanced 2. Let the word change too. Your number updates, but a word like “most”
+# can still be wrong. Make R choose between “Most” and “Fewer than half”, and use it
+# in your sentence. Test it with a limit of 10 and of 13.
+# Check yourself. At 10 points the word is “Most”. At 13 it is “Fewer than half”.
+
+
+check("The word changes", choose_word(10) == "Most" && choose_word(13) == "Fewer than half")
 
 
 # Build a team result from your approved question ----
@@ -147,10 +164,18 @@ check("60 films at 15 points", sum(gaps$distance >= 15) == 60)
 
 
 
-# Advanced. Let the page protect itself. Add a check that stops the render if your
+# Advanced 1. Let the page protect itself. Add a check that stops the render if your
 # data changes in a way that would break your claim.
 # Check yourself. The page renders. If you change the expected number on purpose, it
 # stops.
+
+
+
+# Advanced 2. Show the evidence under the chart. Add a small table to your page with
+# the five most extreme rows in your data. Give the columns names a reader can
+# understand.
+# Check yourself. Your page shows five rows with readable headings, and no column
+# names with underscores.
 
 
 
