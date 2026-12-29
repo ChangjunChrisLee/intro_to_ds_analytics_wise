@@ -11,7 +11,7 @@
 # Your campus games club wants a recommendation for its newsletter. One editor counts
 # reviews, another compares the share of positive reviews. They have one page for a
 # chart and an honest explanation. Today you will choose a question, build an argument
-# independently and let a partner try to break it.
+# independently and verify one number yourself.
 # This is the Individual Visual Data Story, worth 30% of the course. Keep your own
 # script and wording. The worked example uses cars so you can make your own decisions
 # about games.
@@ -27,6 +27,7 @@ check <- function(label, ok) {
 
 # 09:00–09:15   Which game would you recommend? ----
 # Your turn
+# Game A has 90 positive reviews out of 100, and B has 800 out of 1,000.
 # 1. Put both games together. What share of all 1,100 reviews is positive?
 # 2. Now take the average of the two percentages. Why is it different?
 # Check yourself. You should get 80.9% and 85%.
@@ -68,7 +69,9 @@ ggplot(cars, aes(x = drv, y = hwy)) +
 # Check yourself. Front-wheel drive has about 24.5%. The other two groups have 0%.
 
 
-check("Front-wheel share is about 24.5", round(max(shares$share), 1) == 24.5)
+if (exists("shares")) {
+  check("Front-wheel share is about 24.5", round(max(shares$share), 1) == 24.5)
+}
 
 # Advanced 2. Sort the boxes. Draw `hwy` for each `class` again, with the lowest
 # median at one end and the highest at the other. Which class is lowest?
@@ -78,7 +81,76 @@ check("Front-wheel share is about 24.5", round(max(shares$share), 1) == 24.5)
 
 
 
-# 09:35–09:50   Inspect the case file ----
+# 09:35–09:55   Live demonstration · Compact cars and SUVs ----
+# Follow these blocks or open Day06_Live_Demo.R. Both use the same example.
+# 09:35-09:40 | Turn a claim into a question ----
+# Draft claim: "Every compact car gets better highway mileage than every SUV."
+# What would it take to justify the word "every"?
+# Question: In these records, how do the two classes compare in median
+# highway miles per US gallon? Each row represents a vehicle configuration.
+library(tidyverse)
+cars <- ggplot2::mpg
+
+# Look at the labels first. R uses "suv" in this table.
+cars |> count(class)
+cars |> summarise(rows = n(), missing_class = sum(is.na(class)),
+                 missing_hwy = sum(is.na(hwy)))
+
+# Keep the two classes we are comparing. %in% means "one of these".
+chosen <- cars |>
+  filter(class %in% c("compact", "suv")) |>
+  drop_na(hwy)
+nrow(chosen)
+
+# 09:40-09:45 | Calculate the two typical values and their gap ----
+# A few high highway ratings can pull the mean up. We want the middle.
+by_class <- chosen |>
+  group_by(class) |>
+  summarise(n_cars = n(), median_mpg = median(hwy), .groups = "drop")
+print(by_class)
+
+# pull() takes the numbers out of one column. Use labels to pick the rows.
+compact_mpg <- by_class |> filter(class == "compact") |> pull(median_mpg)
+suv_mpg <- by_class |> filter(class == "suv") |> pull(median_mpg)
+gap_mpg <- compact_mpg - suv_mpg
+print(gap_mpg)
+
+# 09:45-09:50 | Draw the distribution and save the figure ----
+# Use the individual rows in chosen. A two-row table of medians loses the spread.
+p <- ggplot(chosen, aes(x = class, y = hwy)) +
+  geom_boxplot(fill = "#B7E1D4", colour = "#143D39", width = 0.50) +
+  scale_x_discrete(labels = c(compact = "Compact", suv = "SUV")) +
+  labs(
+    title = "Compact cars have the higher median in this sample",
+    x = NULL, y = "Highway miles per US gallon",
+    caption = "Source: ggplot2::mpg | 1999 and 2008 vehicle configurations"
+  ) +
+  theme_minimal(base_size = 14)
+print(p)
+ggsave("demo_cars.png", plot = p, width = 9, height = 5, dpi = 160, bg = "white")
+
+# 09:50-09:55 | Trace one number and revise the claim ----
+# Go back to the original table. Can we reproduce the SUV median directly?
+suv_check <- cars |>
+  filter(class == "suv") |>
+  summarise(low = min(hwy), middle = median(hwy), high = max(hwy))
+print(suv_check)
+print(suv_check$middle == suv_mpg)
+
+# Compare one extreme from each class. Can "every" still be true?
+chosen |>
+  group_by(class) |>
+  summarise(low = min(hwy), high = max(hwy), .groups = "drop") |>
+  print()
+
+# Self-check: the SUV median matches. The highest SUV rating (27) exceeds
+# the lowest compact rating (23), so I removed "every" from my headline.
+# Revised claim: Among these 109 configurations, median highway fuel economy
+# was 27 mpg for 47 compacts and 17.5 mpg for 62 SUVs, a gap of 9.5 mpg.
+# Limit: These models come from 1999 and 2008. The pattern may differ today.
+
+
+# 09:55–10:10   Inspect the case file ----
 # Vote · Which variable would you count to check that games are represented once?
 games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
 glimpse(games)
@@ -100,7 +172,12 @@ games |>
 check("200 games", nrow(games) == 200)
 
 
-# 09:50–10:05   Timed investigation I · Commit to a question ----
+# 10:10–10:25   Timed investigation I · Commit to a question ----
+# Start a new detective.R alongside WISE.Rproj. Work independently for 90 minutes,
+# pausing for the break. Read data/games_steam.csv. Compare games released before
+# 2016 with those from 2016 onward. Pick Route A (positive percentage per game) or B
+# (reviews per game). Explain which statistic best describes a typical game. Save a
+# draft by 11:50.
 # Vote · Could the game with the largest review volume reverse a mean comparison?
 # Would the same change affect a median as strongly?
 
@@ -115,7 +192,7 @@ check("200 games", nrow(games) == 200)
 
 
 
-# 10:05–10:30   Timed investigation II · Audit the table ----
+# 10:25–10:50   Timed investigation II · Audit the table ----
 # Vote · Where does a 2016 title belong? How should a missing release year affect
 # your denominator?
 
@@ -130,7 +207,13 @@ check("200 games", nrow(games) == 200)
 
 
 
-# 10:40–11:10   Timed investigation III · Build the evidence ----
+# 10:50–11:00   Break ----
+# Save your work. The investigation clock pauses for ten minutes.
+
+
+# 11:00–11:30   Timed investigation III · Build the evidence ----
+# Save chart.png. Use percentage points for the difference between percentages and
+# reviews for the difference between counts.
 # Vote · Which values would disappear if you plotted only two bars for group means?
 
 
@@ -143,7 +226,7 @@ check("200 games", nrow(games) == 200)
 
 
 
-# 11:10–11:30   Timed investigation IV · Explain the result ----
+# 11:30–11:50   Timed investigation IV · Explain the result ----
 # Vote · Which verb in your draft implies a causal effect?
 
 
@@ -152,34 +235,29 @@ check("200 games", nrow(games) == 200)
 # 2. Add one limit.
 # 3. Restart R and run your file from the top. Fix the first error only, then run
 # again.
+# Save your draft by 11:50.
+
+# 11:50–12:00   Check one number independently ----
+# Choose one number from your story. Use the original data and a different route to
+# recalculate it, such as filtering to one period first. Compare both values. Record
+# the number, the method and whether they agree. If they differ, check your groups,
+# missing values and units before revising.
 
 
+# 12:00–12:25   Revise and rerun ----
+# Compare the chart with the numbers. Record one change to the wording or chart, or
+# explain why you kept it. Give your data source and inclusion rule. Restart R and
+# run detective.R in WISE.Rproj. Check that it prints both group sizes and
+# statistics plus the gap, then creates a fresh chart.png. Open the exported image
+# and your final story.pdf.
 
 
-# 11:30–11:50   Peer critique · Try to disprove the headline ----
-# Vote · Could a reader tell whether each game or each review has equal weight?
-
-
-# Your turn
-# 1. Show your partner only the chart and the caption. Listen without explaining.
-# 2. Your partner says what they learned and traces one number to your code.
-# 3. Write down one comment you will act on. Swap roles.
-
-
-
-
-# 11:50–12:30   Revise, verify and hand in ----
-# Vote · What would a reader need to reproduce your comparison six months from now?
-
-
-# Your turn
-# 1. Fix one thing your partner found.
-# 2. Restart R and run the whole file once more.
-# 3. Open the saved chart. Is it the new version?
-# 4. Go through the hand-in list below.
-
-
-
+# Use WISE_Day06_Story_Template.docx or the same layout. Your one-page English story
+# needs a headline, a question, the chart, both group sizes and results, and the
+# source and sample decisions. In three or four sentences explain your statistic,
+# the direction and size of the gap and one limitation. Include your number check
+# and revision. Name any AI tool, its role and one result you verified in R, or
+# write "No AI used."
 
 # Level up. Move the cut-off from 2016 to 2015 and run your summary again. Does the
 # direction stay the same?
@@ -198,11 +276,16 @@ check("200 games", nrow(games) == 200)
 # Check yourself. You should get 11 games, with Terraria first at about 97.5%.
 
 
-check("11 games in the million club", nrow(million_club) == 11)
+if (exists("million_club")) {
+  check("11 games in the million club", nrow(million_club) == 11)
+}
+
+# 12:25–12:30   Upload once on iCampus ----
+# Submit one StudentID_D6.zip on iCampus by 12:30 p.m. KST on 30 December 2026.
+# Replace StudentID with your ID. Include only story.pdf, chart.png and detective.R.
+# Confirm receipt. Leave out the CSV and the car demonstration.
 
 
-# Hand in · chart PNG, short story, R script, source and which games you kept, one
-# partner comment with your change and any AI help.
-# Exit · An editor claims that an earlier launch causes a game to get more reviews. What
-# evidence would you need to distinguish launch timing from time available to accumulate
+# Exit · An editor claims that an earlier launch causes a game to get more reviews.
+# What evidence would distinguish launch timing from time available to accumulate
 # reviews?

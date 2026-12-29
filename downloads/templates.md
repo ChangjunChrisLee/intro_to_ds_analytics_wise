@@ -22,7 +22,17 @@ Panel C · conditional comparison
 Alternative explanation / data source / question we cannot resolve
 
 ## 06 · Individual visual data story
-Reader / question / source and sample / cleaning decision / visual / numeric finding / limitation / peer feedback / own revision / script / AI statement
+Use WISE_Day06_Story_Template.docx or the same layout. Prepare one page for the campus games club.
+
+- My question and headline
+- My source, snapshot date, observations kept and exclusions
+- My chart and units
+- Number of games in each period, both results and their gap
+- My reason for choosing the statistic and one limitation
+- I checked ___ by ___. The result was ___. I changed or kept ___ because ___.
+- AI tool and role, plus the result I verified in R, or “No AI used.”
+
+Upload StudentID_D6.zip by 12:30 p.m. KST on iCampus. Include story.pdf, chart.png and detective.R.
 
 ## 07 · Model card
 Intended decision / threshold and prediction time / training and test windows / features / excluded information / baseline and model with denominators / one branch / false alarms and misses / whom errors affect / limits
