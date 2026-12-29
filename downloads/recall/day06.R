@@ -96,10 +96,13 @@
 # for both outcomes. Do the directions of the median differences survive? Report both
 # cutoffs even if one contradicts your first headline.
 
-# 12:25–12:30   Upload once on iCampus ----
-# Submit one StudentID_D6.zip on iCampus by 12:30 p.m. KST on 30 December 2026.
+# 12:25–12:30   Submit via Google Forms ----
+# Upload one StudentID_D6.zip by 12:30 p.m. KST on 30 December 2026.
+# Sign in with Google and open the Day 6 form.
+# https://docs.google.com/forms/d/e/1FAIpQLSe_ORmTDQhQvb_tpi812ni0D2f9EveHUpX8jjSwZZmPd0d2DA/viewform
 # Replace StudentID with your ID. Include only story.pdf, chart.png and detective.R.
-# Confirm receipt. Leave out the CSV and the car demonstration.
+# Attach one ZIP. Click Submit and wait for confirmation.
+# Leave out the CSV and the car demonstration.
 
 
 # Exit · An editor claims that an earlier launch causes a game to get more reviews.
