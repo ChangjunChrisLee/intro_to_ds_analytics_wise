@@ -1,0 +1,83 @@
+---
+title: "Replace with your finding for the games club"
+author: "Your name and student ID"
+format:
+  html:
+    embed-resources: true
+    toc: false
+    page-layout: article
+execute:
+  echo: false
+
+---
+
+<!-- WISE Day 6. Keep this file beside WISE.Rproj. Open in Source view.
+     1. Click Render before editing. A starter report should open.
+     2. Replace every instruction in the prose. Edit your title and author above.
+     3. Put your analysis inside the R blocks. Keep the opening and closing fences.
+     4. Write at least one result in your narrative using an inline R expression.
+     5. Render again and check detective.html in your browser.
+     The original games file stays in data/. Do not put the CSV in the submission ZIP. -->
+
+```{r}
+#| label: import
+#| message: false
+library(tidyverse)
+games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
+raw_n <- nrow(games)
+```
+
+## What the club wants to know
+
+Replace this paragraph. Choose one comparison for games released before 2016 versus games released in 2016 or later. Route A looks at the positive share per game. Route B looks at the number of reviews per game. Why would the club care?
+
+## Which games count?
+
+The source file contains `r raw_n` games. Explain what one row represents, which games you kept, how many remained and why.
+
+```{r}
+#| label: audit
+# Write your checks here. Inspect IDs, missing values and the review totals.
+# Keep games intact. Create a new table with one release period per eligible game.
+# Check 2015, 2016 and the case of an unknown year.
+```
+
+## What the data show
+
+```{r}
+#| label: compare
+# Calculate group sizes, your statistic for each group and the difference.
+# Save your difference in an object, e.g. gap. Define the order of subtraction.
+# Show both group sizes and both results in a compact table or in your prose.
+# To display a table you create, you can use knitr::kable(your_table).
+```
+
+<!-- After computing gap, use an expression like the raw_n example with your own
+     computed variable. For example, replace raw_n with gap.
+     Put the expression in the paragraph below, outside this comment. -->
+
+Replace this paragraph with three or four sentences. Include a calculated result using inline R. Name the two values, the direction and size of the gap, the units and why you chose this statistic. Explain the implication for the games club.
+
+```{r}
+#| label: chart
+#| fig-width: 7.5
+#| fig-height: 3.8
+# Build one plot using the eligible game rows. Label both periods and units.
+# Add a clear title and source. If you name your graph p, finish with print(p).
+```
+
+**Limit.** Give one concrete reason to be cautious about the conclusion.
+
+## How I checked my work
+
+```{r}
+#| label: verify
+# Return to the original rows. Recalculate one number by a different method.
+# Compare the values before rounding. Keep the code for your check here.
+```
+
+I checked [value] by [method]. I changed or kept [choice] because [reason].
+
+**Source.** Give the data provider, date of the snapshot and course file name.
+
+**AI use.** Name the tool, what it helped with and one result you verified in R. If you did not use AI, write “No AI used.”

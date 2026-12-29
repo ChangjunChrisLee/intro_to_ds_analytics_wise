@@ -22,7 +22,12 @@ Panel C · conditional comparison
 Alternative explanation / data source / question we cannot resolve
 
 ## 06 · Individual visual data story
-Use WISE_Day06_Story_Template.docx or the same layout. Prepare one page for the campus games club.
+Choose one format. Both receive the same credit.
+
+- **Quarto (recommended)**. [Get the starter](https://changjunchrislee.github.io/intro_to_ds_analytics_wise/downloads/WISE_Day06_Quarto_Starter.zip). Complete your own analysis and numerical check in detective.qmd. Write a short English report, show the chart and insert at least one inline R result. Keep `embed-resources: true` in the HTML settings. Render and open detective.html by itself.
+- **Traditional**. Use WISE_Day06_Story_Template.docx or the same layout. Prepare one page in English, save the plot with ggsave() and rerun the script in a fresh session.
+
+Use these prompts for either format.
 
 - My question and headline
 - My source, snapshot date, observations kept and exclusions
@@ -32,7 +37,7 @@ Use WISE_Day06_Story_Template.docx or the same layout. Prepare one page for the 
 - I checked ___ by ___. The result was ___. I changed or kept ___ because ___.
 - AI tool and role, plus the result I verified in R, or “No AI used.”
 
-Upload StudentID_D6.zip by 11:59 p.m. KST on Saturday, 2 January 2027 via [the Day 6 Google Form](https://docs.google.com/forms/d/e/1FAIpQLSe_ORmTDQhQvb_tpi812ni0D2f9EveHUpX8jjSwZZmPd0d2DA/viewform). Include story.pdf, chart.png and detective.R. Sign in with Google, attach one ZIP, click **Submit** and wait for confirmation.
+Upload StudentID_D6.zip by 11:59 p.m. KST on Saturday, 2 January 2027 via [the Day 6 Google Form](https://docs.google.com/forms/d/e/1FAIpQLSe_ORmTDQhQvb_tpi812ni0D2f9EveHUpX8jjSwZZmPd0d2DA/viewform). Keep one ZIP at or below 10 MB. Recommended Quarto: detective.qmd and detective.html. Traditional: one-page story.pdf, chart.png and detective.R. Choose one format for the same credit. Leave out the CSV and all demo files. You may submit after class. Sign in with Google, attach one ZIP, click **Submit** and wait for confirmation.
 
 ## 07 · Model card
 Intended decision / threshold and prediction time / training and test windows / features / excluded information / baseline and model with denominators / one branch / false alarms and misses / whom errors affect / limits

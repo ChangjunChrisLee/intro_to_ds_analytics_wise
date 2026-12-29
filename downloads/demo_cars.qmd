@@ -1,0 +1,90 @@
+---
+title: "Do compact cars always go farther on a gallon?"
+subtitle: "WISE  •  Day 6  /  A worked example for the campus motoring club"
+format:
+  html:
+    embed-resources: true
+    toc: false
+    page-layout: article
+    link-external-newwindow: true
+execute:
+  echo: false
+
+---
+
+<!-- Open in RStudio's Source view and click Render.
+     Change only the quoted value on the comparison line from "suv" to "midsize".
+     Render again. What changed automatically? What does the writer still need to check?
+     Use this example to learn. Do not submit it. -->
+
+```{r}
+#| label: compare
+#| message: false
+library(tidyverse)
+comparison <- "suv"
+
+cars <- ggplot2::mpg
+chosen <- cars |>
+  filter(class %in% c("compact", comparison)) |>
+  drop_na(hwy)
+
+by_class <- chosen |>
+  group_by(class) |>
+  summarise(n_cars = n(), median_mpg = median(hwy), .groups = "drop")
+
+compact_mpg <- by_class |> filter(class == "compact") |> pull(median_mpg)
+other_mpg <- by_class |> filter(class == comparison) |> pull(median_mpg)
+gap_mpg <- compact_mpg - other_mpg
+other_name <- if_else(comparison == "suv", "SUVs", "midsize cars")
+```
+
+## What a car buyer can learn
+
+For **`r nrow(chosen)` vehicle configurations**, we compared the middle highway mileage ratings of compact cars and `r other_name`. The median gap was **`r gap_mpg` mpg** (compact cars minus `r other_name`).
+
+```{r}
+#| label: results
+by_class |>
+  mutate(class = if_else(class == "compact", "Compact cars", other_name)) |>
+  knitr::kable(col.names = c("Vehicle class", "Configurations", "Median highway mpg"))
+```
+
+```{r}
+#| label: distribution
+#| fig-width: 7.6
+#| fig-height: 3.2
+#| fig-alt: "Highway mileage distributions with a line at the median and dots for individual configurations."
+chosen |>
+  mutate(vehicle = if_else(class == "compact", "Compact cars", other_name)) |>
+  ggplot(aes(x = vehicle, y = hwy)) +
+  geom_boxplot(width = 0.46, fill = "#BFE6D9", colour = "#0A4942",
+               outlier.shape = NA) +
+  geom_point(position = position_jitter(width = 0.13, height = 0, seed = 6),
+             colour = "#124841", alpha = 0.48, size = 1.65) +
+  labs(title = "Highway ratings vary within each class",
+       x = NULL, y = "Miles per US gallon",
+       caption = "Source: ggplot2::mpg, 1999 and 2008 configurations") +
+  theme_minimal(base_size = 12)
+```
+
+Each dot represents one vehicle configuration. The line inside a box marks the median. The dots overlap across classes, so a class label alone cannot tell a buyer which of two specific vehicles goes farther on a gallon.
+
+## How I checked the wording
+
+```{r}
+#| label: verify
+# Check one median again from the original rows, outside the grouped summary.
+other <- cars |> filter(class == comparison) |> drop_na(hwy)
+check_mpg <- median(other$hwy)
+stopifnot(check_mpg == other_mpg)
+best_other <- max(other$hwy)
+lowest_compact <- min(chosen$hwy[chosen$class == "compact"])
+```
+
+I selected `r other_name` directly from the original table and confirmed their median of `r check_mpg` mpg. Their highest rating was `r best_other` mpg, above the lowest compact rating of `r lowest_compact` mpg. I removed the word *always* from my conclusion.
+
+**Limit.** The data cover 1999 and 2008. For a purchase today, I would check the exact model and year.
+
+---
+
+*Try it in RStudio.* In `demo_cars.qmd`, change `comparison <- "suv"` to `comparison <- "midsize"` and render again. Would you still print the headline “Compact cars have a higher median”? Check the numbers, then choose your words.

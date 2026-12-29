@@ -2,7 +2,7 @@
 # Run one block at a time in RStudio. No download is needed for the data.
 # Read the questions silently. Make a prediction before each run.
 
-# 09:35-09:40 | Turn a claim into a question ----
+# 09:35-09:39 | Turn a claim into a question ----
 # Draft claim: "Every compact car gets better highway mileage than every SUV."
 # What would it take to justify the word "every"?
 # Question: In these records, how do the two classes compare in median
@@ -21,7 +21,7 @@ chosen <- cars |>
   drop_na(hwy)
 nrow(chosen)
 
-# 09:40-09:45 | Calculate the two typical values and their gap ----
+# 09:39-09:42 | Calculate the two typical values and their gap ----
 # A few high highway ratings can pull the mean up. We want the middle.
 by_class <- chosen |>
   group_by(class) |>
@@ -34,7 +34,7 @@ suv_mpg <- by_class |> filter(class == "suv") |> pull(median_mpg)
 gap_mpg <- compact_mpg - suv_mpg
 print(gap_mpg)
 
-# 09:45-09:50 | Draw the distribution and save the figure ----
+# 09:42-09:45 | Draw the distribution and save the figure ----
 # Use the individual rows in chosen. A two-row table of medians loses the spread.
 p <- ggplot(chosen, aes(x = class, y = hwy)) +
   geom_boxplot(fill = "#B7E1D4", colour = "#143D39", width = 0.50) +
@@ -48,7 +48,7 @@ p <- ggplot(chosen, aes(x = class, y = hwy)) +
 print(p)
 ggsave("demo_cars.png", plot = p, width = 9, height = 5, dpi = 160, bg = "white")
 
-# 09:50-09:55 | Trace one number and revise the claim ----
+# 09:45-09:49 | Trace one number and revise the claim ----
 # Go back to the original table. Can we reproduce the SUV median directly?
 suv_check <- cars |>
   filter(class == "suv") |>
@@ -67,3 +67,12 @@ chosen |>
 # Revised claim: Among these 109 configurations, median highway fuel economy
 # was 27 mpg for 47 compacts and 17.5 mpg for 62 SUVs, a gap of 9.5 mpg.
 # Limit: These models come from 1999 and 2008. The pattern may differ today.
+
+# 09:49–09:55   Turn the same analysis into a Quarto report ----
+# Open demo_cars.qmd in RStudio. Render runs the R chunks and inserts calculated
+# values into the prose. Inspect the chart and the median gap in the HTML.
+# Change only comparison <- "suv" to comparison <- "midsize" and render again.
+# The second group changes from 62 SUVs to 41 midsize cars. The gap changes
+# from 9.5 mpg to 0 mpg. Reread the headline and revise the words yourself.
+# The demo is practice. Keep it out of your assignment ZIP.
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day6/q6-quarto

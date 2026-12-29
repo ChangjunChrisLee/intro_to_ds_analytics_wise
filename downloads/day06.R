@@ -1,4 +1,9 @@
 # Day 6 · Data Detective Challenge
+# Choose ONE format for the same credit. Keep the ZIP at or below 10 MB.
+# Recommended Quarto: detective.qmd + detective.html (self-contained).
+# Traditional: one-page story.pdf + chart.png + detective.R.
+# Leave out the CSV, demo and starter files. You may submit after class.
+# Quarto starter: https://changjunchrislee.github.io/intro_to_ds_analytics_wise/downloads/WISE_Day06_Quarto_Starter.zip
 #
 # R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day6/r-day6
 # R for Data Science (2e)
@@ -12,8 +17,8 @@
 # reviews, another compares the share of positive reviews. They have one page for a
 # chart and an honest explanation. Today you will choose a question, build an argument
 # independently and verify one number yourself.
-# This is the Individual Visual Data Story, worth 30% of the course. Keep your own
-# script and wording. The worked example uses cars so you can make your own decisions
+# This is the Individual Visual Data Story, worth 30% of the course. Use your own
+# code and wording. The worked example uses cars so you can make your own decisions
 # about games.
 # Start in the WISE project. Work through each block in order. Save your own attempts.
 # Hints and answers are on the lesson page.
@@ -83,7 +88,7 @@ if (exists("shares")) {
 
 # 09:35–09:55   Live demonstration · Compact cars and SUVs ----
 # Follow these blocks or open Day06_Live_Demo.R. Both use the same example.
-# 09:35-09:40 | Turn a claim into a question ----
+# 09:35-09:39 | Turn a claim into a question ----
 # Draft claim: "Every compact car gets better highway mileage than every SUV."
 # What would it take to justify the word "every"?
 # Question: In these records, how do the two classes compare in median
@@ -102,7 +107,7 @@ chosen <- cars |>
   drop_na(hwy)
 nrow(chosen)
 
-# 09:40-09:45 | Calculate the two typical values and their gap ----
+# 09:39-09:42 | Calculate the two typical values and their gap ----
 # A few high highway ratings can pull the mean up. We want the middle.
 by_class <- chosen |>
   group_by(class) |>
@@ -115,7 +120,7 @@ suv_mpg <- by_class |> filter(class == "suv") |> pull(median_mpg)
 gap_mpg <- compact_mpg - suv_mpg
 print(gap_mpg)
 
-# 09:45-09:50 | Draw the distribution and save the figure ----
+# 09:42-09:45 | Draw the distribution and save the figure ----
 # Use the individual rows in chosen. A two-row table of medians loses the spread.
 p <- ggplot(chosen, aes(x = class, y = hwy)) +
   geom_boxplot(fill = "#B7E1D4", colour = "#143D39", width = 0.50) +
@@ -129,7 +134,7 @@ p <- ggplot(chosen, aes(x = class, y = hwy)) +
 print(p)
 ggsave("demo_cars.png", plot = p, width = 9, height = 5, dpi = 160, bg = "white")
 
-# 09:50-09:55 | Trace one number and revise the claim ----
+# 09:45-09:49 | Trace one number and revise the claim ----
 # Go back to the original table. Can we reproduce the SUV median directly?
 suv_check <- cars |>
   filter(class == "suv") |>
@@ -149,6 +154,15 @@ chosen |>
 # was 27 mpg for 47 compacts and 17.5 mpg for 62 SUVs, a gap of 9.5 mpg.
 # Limit: These models come from 1999 and 2008. The pattern may differ today.
 
+
+# 09:49–09:55   Turn the same analysis into a Quarto report ----
+# Open demo_cars.qmd in RStudio. Render runs the R chunks and inserts calculated
+# values into the prose. Inspect the chart and the median gap in the HTML.
+# Change only comparison <- "suv" to comparison <- "midsize" and render again.
+# The second group changes from 62 SUVs to 41 midsize cars. The gap changes
+# from 9.5 mpg to 0 mpg. Reread the headline and revise the words yourself.
+# The demo is practice. Keep it out of your assignment ZIP.
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day6/q6-quarto
 
 # 09:55–10:10   Inspect the case file ----
 # Vote · Which variable would you count to check that games are represented once?
@@ -173,7 +187,8 @@ check("200 games", nrow(games) == 200)
 
 
 # 10:10–10:25   Timed investigation I · Commit to a question ----
-# Start a new detective.R alongside WISE.Rproj. Work independently for 90 minutes,
+# Open detective.qmd or start detective.R beside WISE.Rproj. Use your own code.
+# Work independently for 90 minutes,
 # pausing for the break. Read data/games_steam.csv. Compare games released before
 # 2016 with those from 2016 onward. Pick Route A (positive percentage per game) or B
 # (reviews per game). Explain which statistic best describes a typical game. Save a
@@ -212,8 +227,8 @@ check("200 games", nrow(games) == 200)
 
 
 # 11:00–11:30   Timed investigation III · Build the evidence ----
-# Save chart.png. Use percentage points for the difference between percentages and
-# reviews for the difference between counts.
+# Quarto: print the plot in a chunk. Traditional: save chart.png with ggsave().
+# Report percentage gaps in percentage points and count gaps in reviews.
 # Vote · Which values would disappear if you plotted only two bars for group means?
 
 
@@ -221,7 +236,7 @@ check("200 games", nrow(games) == 200)
 # 1. Summarise each period. Include the number of games.
 # 2. Draw a chart from the games themselves, so the spread is visible.
 # 3. Add a title, units and the source.
-# 4. Save it with `ggsave()`.
+# 4. Check the chart in the rendered HTML or the saved PNG.
 
 
 
@@ -233,7 +248,7 @@ check("200 games", nrow(games) == 200)
 # Your turn
 # 1. Write the result with both groups, the direction and the size of the gap.
 # 2. Add one limit.
-# 3. Restart R and run your file from the top. Fix the first error only, then run
+# 3. Render or restart R and run the script from the top. Fix the first error only, then run
 # again.
 # Save your draft by 11:50.
 
@@ -244,20 +259,30 @@ check("200 games", nrow(games) == 200)
 # missing values and units before revising.
 
 
-# 12:00–12:25   Revise and rerun ----
-# Compare the chart with the numbers. Record one change to the wording or chart, or
-# explain why you kept it. Give your data source and inclusion rule. Restart R and
-# run detective.R in WISE.Rproj. Check that it prints both group sizes and
-# statistics plus the gap, then creates a fresh chart.png. Open the exported image
-# and your final story.pdf.
-
-
-# Use WISE_Day06_Story_Template.docx or the same layout. Your one-page English story
-# needs a headline, a question, the chart, both group sizes and results, and the
-# source and sample decisions. In three or four sentences explain your statistic,
-# the direction and size of the gap and one limitation. Include your number check
-# and revision. Name any AI tool, its role and one result you verified in R, or
-# write "No AI used."
+# 12:00–12:10   Write for your reader ----
+# A driver asks which cars to short-list. An analyst asks how the gap was computed.
+# In the SUV comparison, a driver might read "The typical compact went 9.5 miles
+# farther per gallon on the highway." An analyst needs the group medians and
+# counts: 27 mpg for 47 compacts and 17.5 mpg for 62 SUVs. Both accounts are
+# limited to the 1999 and 2008 configurations in this table. After switching to
+# midsize cars, the medians tie. An inline value updates when rendered. Review
+# the words "farther" and the group label as well.
+#
+# For the games club, give your question and headline, statistic and rationale,
+# chart with units, both group sizes and results, direction and gap, source,
+# inclusion rule and one limit. Explain how you checked one result in R and
+# what you changed or kept and why. Name the AI tool, purpose and result you
+# verified, or write "No AI used."
+#
+# 12:10–12:25   Render or rerun ----
+# Quarto (recommended). In detective.qmd write your own analysis, number check
+# and short English report. Show your plot and at least one inline R result.
+# Keep embed-resources: true under format: html as in the template. Click
+# Render. Open detective.html on its own and verify the chart, numbers and words.
+# Traditional (same credit). In WISE.Rproj restart R, run detective.R from
+# the top and confirm the two counts, statistics and gap. Open the new chart.png
+# and compare it with your one-page English story.pdf. You may use the Word
+# template. Either format must reproduce the analysis from data/games_steam.csv.
 
 # Level up. Move the cut-off from 2016 to 2015 and run your summary again. Does the
 # direction stay the same?
@@ -284,9 +309,12 @@ if (exists("million_club")) {
 # Upload one StudentID_D6.zip by 11:59 p.m. KST on Saturday, 2 January 2027.
 # Sign in with Google and open the Day 6 form.
 # https://docs.google.com/forms/d/e/1FAIpQLSe_ORmTDQhQvb_tpi812ni0D2f9EveHUpX8jjSwZZmPd0d2DA/viewform
-# Replace StudentID with your ID. Include only story.pdf, chart.png and detective.R.
+# Replace StudentID with your ID.
+# Choose ONE format for the same credit. Keep the ZIP at or below 10 MB.
+# Recommended Quarto: detective.qmd + detective.html (self-contained).
+# Traditional: one-page story.pdf + chart.png + detective.R.
+# Leave out the CSV, demo and starter files. You may submit after class.
 # Attach one ZIP. Click Submit and wait for confirmation.
-# Leave out the CSV and the car demonstration.
 
 
 # Exit · An editor claims that an earlier launch causes a game to get more reviews.
