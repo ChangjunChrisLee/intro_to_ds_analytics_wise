@@ -32,7 +32,7 @@ Use WISE_Day06_Story_Template.docx or the same layout. Prepare one page for the 
 - I checked ___ by ___. The result was ___. I changed or kept ___ because ___.
 - AI tool and role, plus the result I verified in R, or “No AI used.”
 
-Upload StudentID_D6.zip by 12:30 p.m. KST via [the Day 6 Google Form](https://docs.google.com/forms/d/e/1FAIpQLSe_ORmTDQhQvb_tpi812ni0D2f9EveHUpX8jjSwZZmPd0d2DA/viewform). Include story.pdf, chart.png and detective.R. Sign in with Google, attach one ZIP, click **Submit** and wait for confirmation.
+Upload StudentID_D6.zip by 11:59 p.m. KST on Saturday, 2 January 2027 via [the Day 6 Google Form](https://docs.google.com/forms/d/e/1FAIpQLSe_ORmTDQhQvb_tpi812ni0D2f9EveHUpX8jjSwZZmPd0d2DA/viewform). Include story.pdf, chart.png and detective.R. Sign in with Google, attach one ZIP, click **Submit** and wait for confirmation.
 
 ## 07 · Model card
 Intended decision / threshold and prediction time / training and test windows / features / excluded information / baseline and model with denominators / one branch / false alarms and misses / whom errors affect / limits

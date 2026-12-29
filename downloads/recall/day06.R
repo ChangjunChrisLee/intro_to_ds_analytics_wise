@@ -96,8 +96,8 @@
 # for both outcomes. Do the directions of the median differences survive? Report both
 # cutoffs even if one contradicts your first headline.
 
-# 12:25–12:30   Submit via Google Forms ----
-# Upload one StudentID_D6.zip by 12:30 p.m. KST on 30 December 2026.
+# 12:25–12:30   Check your files and review the upload steps ----
+# Upload one StudentID_D6.zip by 11:59 p.m. KST on Saturday, 2 January 2027.
 # Sign in with Google and open the Day 6 form.
 # https://docs.google.com/forms/d/e/1FAIpQLSe_ORmTDQhQvb_tpi812ni0D2f9EveHUpX8jjSwZZmPd0d2DA/viewform
 # Replace StudentID with your ID. Include only story.pdf, chart.png and detective.R.
