@@ -1,7 +1,5 @@
 const $=(s,d=document)=>d.querySelector(s),all=(s,d=document)=>[...d.querySelectorAll(s)];
-const scratch={}; function get(k){try{return localStorage.getItem('wise-skku-2026-'+k)||scratch[k]||''}catch{return scratch[k]||''}}
-function set(k,v){scratch[k]=v;try{localStorage.setItem('wise-skku-2026-'+k,v)}catch{}}
-const main=$('main'),viewer=$('dialog');
+const viewer=$('dialog');
 
 function syncDecks(page){
  for(const frame of all('.lesson-deck iframe')){
@@ -22,10 +20,7 @@ function route(){
  const aim=spot?document.getElementById(spot):null;
  if(aim){if(aim.tagName==='DETAILS'){aim.hidden=false;aim.open=true}aim.scrollIntoView()}else window.scrollTo(0,0)
 }
-function saveBlob(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function dl(name,version){const a=document.createElement('a');a.href='downloads/'+name+(version?'?v='+version:'');a.download=name.split('/').pop();document.body.appendChild(a);a.click();a.remove()}
-function progress(){for(let area of all('[data-progress]')){let page=area.closest('section'),boxes=all('input[type=checkbox]',page);area.textContent=boxes.filter(x=>x.checked).length+' of '+boxes.length+' activities reviewed'}}
-for(let field of all('[data-key]')){let key=field.dataset.key,box=field.type==='checkbox';if(box)field.checked=get(key)==='1';else field.value=get(key);field.addEventListener('input',()=>{set(key,box?(field.checked?'1':'0'):field.value);if(box)progress()})}
 function show(idx){
  const menu=$('#slides'),count=menu.options.length;
  const current=Math.max(0,Math.min(count-1,idx));
@@ -66,9 +61,6 @@ document.addEventListener('click',async e=>{
  if(b.id==='prev'||b.id==='next')show($('#slides').selectedIndex+(b.id==='next'?1:-1));
  if(b.id==='live'){let f=$('#google');f.hidden=!f.hidden;f.src=f.hidden?'about:blank':f.dataset.src;b.textContent=f.hidden?'Load live slides':'Close live slides'}
  if(b.classList.contains('copy')){let el=$('code',b.closest('.source'));try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents(el);let s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl / Cmd + C'}setTimeout(()=>b.textContent='Copy code',2400)}
- if(d.export){let notes=all('textarea',b.closest('section')).map(t=>'## '+t.dataset.label+'\n'+t.value).join('\n\n');saveBlob('WISE-Day'+d.export+'-notes.md',new Blob([notes],{type:'text/plain;charset=utf-8'}))}
- if(d.feedback){let out=$('output',b.closest('.quiz'));out.textContent=d.feedback}
- if('focus' in d){let s=b.closest('section');let enabled=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(enabled));b.textContent=enabled?'Show examples again':'Hide examples for recall';all('.worked',s).forEach(el=>el.hidden=enabled)}
 });
 $('#search').oninput=e=>{let v=e.target.value.toLowerCase().trim();for(let a of all('.guide'))a.hidden=!a.textContent.toLowerCase().includes(v);$('#hits').textContent=all('.guide:not([hidden])').length+' chapters'};
-addEventListener('hashchange',route);route();progress();
+addEventListener('hashchange',route);route();
