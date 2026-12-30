@@ -1546,14 +1546,32 @@ Levels: quiet busy</pre></details></div>
 <p style="margin:0">The baseline gets every Quiet hour right and misses all 2,476 Busy hours. Its accuracy simply reflects how common Quiet was.</p></div>
 <h3>How do we make the comparison fair?</h3>
 <p>The 65.4% describes the past. If October and November are busier, the same Quiet rule will get fewer hours right. At 11:15 we’ll compare <strong>both rules on the same 1,313 test hours</strong>. We’ll keep the baseline fixed even if the most common label changes.</p>
-<h3>Why decide the cost of mistakes now?</h3>
-<p>An alert can lead to a quick dashboard check or a truck trip across town. The same wrong prediction can have very different consequences.</p>
-<ul><li><strong>False alarm (false positive).</strong> The model predicts Busy, but the hour is Quiet. Staff spend time checking a dashboard or send a truck unnecessarily.</li><li><strong>Miss (false negative).</strong> The model predicts Quiet, but the hour is Busy. Staff lose the chance to prepare for a rush.</li></ul>
-<p>Return to the six-hour example. The 08:00 split made one false alarm at 10:00. The lazy AI missed two rushes. Accuracy favours the split, 5 correct versus 4. Would both desks choose it?</p>
-<div class="scroll"><table aria-label="Illustrative costs for the six example hours"><thead><tr><th scope="col">Use of alert</th><th scope="col">08:00 split<br/>1 false alarm</th><th scope="col">Always Quiet<br/>2 misses</th><th scope="col">Lower cost</th></tr></thead><tbody>
-<tr><th scope="row">Check dashboard</th><td>1 × 1 = 1</td><td>2 × 3 = 6</td><td><strong>08:00 split</strong></td></tr>
-<tr><th scope="row">Send a truck</th><td>1 × 8 = 8</td><td>2 × 3 = 6</td><td><strong>Always Quiet</strong></td></tr></tbody></table></div>
-<p style="margin-top:12px">In this illustration, a miss costs 3 points. A needless check costs 1 point and a needless trip costs 8. The predictions stayed exactly the same. <strong>Changing the action changed which rule was cheaper.</strong> These points are classroom assumptions, not measured costs in Seoul.</p>
+<h3 id="day7-alert-costs">What happens when a Busy alert goes off?</h3>
+<p>It’s 10:00. The 08:00 split says <strong>Busy</strong>, but demand is actually <strong>Quiet</strong>. That’s a <strong>false alarm</strong>. Imagine two bike rental teams getting that same alert.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:16px 0">
+<section style="background:#edf6f2;color:#164d43;border:1px solid #bcd9ce;border-radius:12px;padding:18px">
+<strong>Team A · Check the dashboard</strong>
+<p>A staff member opens the station map, sees plenty of bikes and closes it. The interruption takes a few minutes. Nobody leaves the office.</p>
+<strong>1 point per false alarm</strong>
+<p style="margin-bottom:0">We use one quick check as our unit of cost. Every other mistake is measured in terms of how many quick checks it would be worth.</p>
+</section>
+<section style="background:#fff4e6;color:#713605;border:1px solid #efd3ac;border-radius:12px;padding:18px">
+<strong>Team B · Send a truck</strong>
+<p>The alert sends a driver across town to deliver extra bikes. The driver arrives to find plenty of bikes already there. Meanwhile, another station has to wait.</p>
+<strong>8 points per false alarm</strong>
+<p style="margin-bottom:0">Counting driver time, fuel and the delay elsewhere, suppose the team would trade eight quick checks to avoid one wasted trip.</p>
+</section>
+</div>
+<h3>Why does a missed rush cost 3 points for both teams?</h3>
+<p>Now rewind to 08:00. The “Always Quiet” AI predicts Quiet during a real rush. This is a <strong>miss</strong>. Neither team gets an alert, so neither prepares extra bikes. Riders may have to walk to another station.</p>
+<p>Suppose both teams would accept <strong>three quick checks</strong> to prevent that disruption. That gives each missed rush a cost of <strong>3 points</strong>. We keep this cost the same so we can see what changes when only the response to an alert changes.</p>
+<p>These are classroom estimates. The Seoul rental records tell us how many bikes people rented. They cannot tell us how much a wasted trip or a rider’s delay is worth. In practice, staff would use operating costs and rider feedback to set these values before comparing models.</p>
+<h3>Which rule costs less over the same six hours?</h3>
+<p>The <strong>08:00 split</strong> got 5 of 6 hours right. Its only error was the false alarm at 10:00. <strong>Always Quiet</strong> got 4 of 6 right. It missed both rushes, at 08:00 and 09:00, and never raised a false alarm.</p>
+<p>Count only the mistakes. Multiply the number of each kind of error by its cost, then add the two amounts. For Team B, one wasted trip costs 8 points. Missing both rushes costs 3 + 3 = 6 points. That’s how the more accurate rule can cost more.</p>
+<div class="scroll"><table aria-label="Total error costs in points over six hours"><thead><tr><th scope="col">Action on a Busy alert</th><th scope="col">08:00 split<br/>1 false alarm</th><th scope="col">Always Quiet<br/>2 misses</th><th scope="col">Lower total cost</th></tr></thead><tbody>
+<tr><th scope="row">A · Check dashboard</th><td>1 × 1 = <strong>1 point</strong></td><td>2 × 3 = 6 points</td><td><strong>08:00 split</strong></td></tr>
+<tr><th scope="row">B · Send a truck</th><td>1 × 8 = 8 points</td><td>2 × 3 = <strong>6 points</strong></td><td><strong>Always Quiet</strong></td></tr></tbody></table></div>
 <div class="box" id="decision7-1"><h3>Before the test · Agree on what matters</h3>
 <p>If we see the test results first, we might choose costs that make our favourite model win. Setting them now makes us explain what matters to the people using the alert.</p>
 <p>With your team, choose one use of the alert. Agree on a positive cost for each error and explain the difference in terms of staff time, travel or missed demand. For example, how many unnecessary checks would you accept to avoid one missed rush?</p>
