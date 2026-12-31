@@ -63,6 +63,10 @@ Claim | Evidence needed | R check | Independent check | Verdict | Correction
  | | | | |
 Privacy risk / unsupported inference / how I checked the answer / what I disclosed
 
+## 09 · Which clock hours look alike?
+
+One point represents ___ . When K changes from 2 to 3, 08:00 and 19:00 ___ . What the grouping cannot show ___ .
+
 ## 09 · Team question approval
 
 Dataset and source / proposed question / why it matters / quality check / WISE fallback / instructor decision and date / revisions requested
@@ -79,6 +83,16 @@ Audience / row unit / fields and units / exclusions / planned comparison / chart
 
 ## 11B · Main studio and rehearsal
 Evidence sequence / sensitivity check / reproduce from a clean session / peer objection / revision / named presenter and time for each part / likely questions
+
+## Gallery Walk · Days 9–11
+
+Open [WISE Team Lab](https://docs.google.com/presentation/d/1he-RRdFagKZkuLExdlOiZuao02BtHm11BKMzPVAf69c/edit) at today's divider. Keep earlier slides. Build from 11:30, post by 12:00, visit the next two team numbers for five minutes each and leave a comment on each (after 10, start at 1). Revise at 12:10 and save by 12:30.
+
+| Day | What we show | What the reader checks | Our response |
+|---|---|---|---|
+| 9 | Question, source, unit and reason | Which variable supports this comparison? | Edit and approval status |
+| 10 | Chart, headline, n and units | Which claim does the chart support? | Re-rendered change |
+| 11 | Two estimates and a limit | Which assumption matters most? | Rehearsed answer and timing |
 
 ## 12 · Showcase
 Seven-minute talk / three-minute Q&A / reproducible report / presentation / individual reflection on a decision changed by evidence

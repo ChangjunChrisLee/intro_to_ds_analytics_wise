@@ -180,12 +180,12 @@ check("The word changes", choose_word(10) == "Most" && choose_word(13) == "Fewer
 
 
 
-# Trade reports ----
+# Gallery Walk · Read the chart ----
 # Vote · Can someone identify the comparison without reading the script?
 
 
 # Your turn
-# 1. Swap pages with another team. The writers stay silent for one minute.
+# 1. Read two teams’ chart slides. The writers stay silent for one minute.
 # 2. Readers finish two sentences. “I think you found ___.” “I got lost at ___.”
 # 3. Writers choose one thing to fix.
 
@@ -223,3 +223,21 @@ check("The word changes", choose_word(10) == "Most" && choose_word(13) == "Fewer
 # chart, computed sentence, source and limitation. Restart R and render it. Save the
 # QMD and HTML for Day 11. If approval is pending, practise with the WISE example
 # only.
+
+# Last hour · Day 10 ----
+# 11:30–11:55 · Combine your approved question, a chart and one computed claim
+# in a Quarto page. Trace a number to the eligible rows. Keep the source and
+# HTML together with permitted data or access instructions.
+#
+# 11:55–12:00 · Post one slide in the Day 10 section of WISE Team Lab. Keep
+# earlier work intact.
+#
+# 12:00–12:10 · Gallery Walk. Visit the next two teams, wrapping from 10 to 1.
+# Leave one comment on each slide. What does the chart say to you? Point to a
+# value, unit or label that shaped your reading.
+#
+# 12:10–12:25 · Edit the wording or chart and render again from a clean
+# session.
+#
+# 12:25–12:30 · Record what changed, save your files and agree who opens them
+# next time.

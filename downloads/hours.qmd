@@ -1,0 +1,67 @@
+---
+title: "Do 08:00 and 19:00 look alike in Seoul?"
+author: "WISE • Worked example for Days 9–11"
+format:
+  html:
+    embed-resources: true
+    toc: false
+execute:
+  echo: false
+  message: false
+---
+
+<!-- Put this file beside data/ in WISE.Rproj. Render. In a copy, change
+     measure from "mean" to "median", then render again. Check the wording. -->
+
+```{r}
+#| label: compute
+library(tidyverse)
+measure <- "mean"
+stopifnot(measure %in% c("mean", "median"))
+summarize_hour <- if (measure == "mean") mean else median
+bike <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
+eligible <- bike |>
+  filter(functioning_day, hour %in% c(8, 19)) |>
+  mutate(period = if_else(weekday %in% c("Saturday", "Sunday"),
+                          "Sat–Sun", "Mon–Fri"))
+stopifnot(!anyNA(eligible$bike_count),
+          anyDuplicated(eligible[c("date", "hour")]) == 0)
+counts <- eligible |>
+  group_by(period, hour) |>
+  summarise(hours = n(), rentals = summarize_hour(bike_count),
+            .groups = "drop")
+stopifnot(nrow(counts) == 4)
+difference <- counts |>
+  group_by(period) |>
+  summarise(gap = rentals[hour == 19] - rentals[hour == 8],
+            .groups = "drop")
+weekday_gap <- difference$gap[difference$period == "Mon–Fri"]
+weekend_gap <- difference$gap[difference$period == "Sat–Sun"]
+signed <- function(x) sprintf("%+.1f", x)
+```
+
+The service planner wants to compare morning and evening rentals. We used the **`r measure`** for each clock hour on operating days. The evening minus morning difference was **`r signed(weekday_gap)`** rentals per operating hour on Monday–Friday and **`r signed(weekend_gap)`** on Saturday–Sunday. A positive value means more rentals at 19:00.
+
+```{r}
+#| label: compare
+#| fig-width: 7
+#| fig-height: 3.6
+#| fig-alt: "Two panels compare the rentals recorded at 08:00 and 19:00, with counts of operating hours."
+ggplot(counts, aes(x = sprintf("%02d:00", hour), y = rentals)) +
+  geom_col(width = 0.56, fill = "#116758") +
+  geom_text(aes(label = sprintf("%.1f (n = %d)", rentals, hours)),
+            vjust = -0.45, size = 3.1) +
+  facet_wrap(~period) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
+  labs(x = "Clock hour in Seoul",
+       y = paste("Rentals per operating hour (", measure, ")", sep = ""),
+       caption = "n counts operating hours in each bar") +
+  theme_minimal(base_size = 11)
+```
+
+Each record covers one citywide hour from December 2017 to November 2018. We kept operating hours at 08:00 and 19:00 and classified holidays by calendar weekday. Rental counts alone cannot identify riders, trip purpose or unmet demand.
+
+Source: [Seoul Bike Sharing Demand](https://doi.org/10.24432/C5F62R), UCI Machine Learning Repository. WISE classroom copy.
+
+<!-- Discuss which summary fits the planner. Add the limitation, revisions,
+     team contributions and AI disclosure appropriate to your own project. -->

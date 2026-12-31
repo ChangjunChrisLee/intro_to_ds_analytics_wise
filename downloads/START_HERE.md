@@ -16,9 +16,9 @@ Follow this updated timetable for class activities. Syllabus.docx is the origina
 | 06 | Wed 30 Dec 2026 | Data Detective Challenge · Individual Visual Data Story |
 | 07 | Thu 31 Dec 2026 | Prediction Without the Hype · Model card, team formation and final project brief |
 | 08 | Fri 1 Jan 2027 | From Patterns to Questions · Asynchronous WISE iCampus recordings and individual candidate |
-| 09 | Mon 4 Jan 2027 | AI-Assisted and Responsible Data Analysis · Live Seoul bike audit and team question approval |
-| 10 | Tue 5 Jan 2027 | A Data Story with Quarto · Film example and approved team draft |
-| 11 | Wed 6 Jan 2027 | Choose & Build Your Data Story · Combined studio, peer review and rehearsal |
+| 09 | Mon 4 Jan 2027 | AI-Assisted and Responsible Data Analysis · Seoul bike audit, K-means and team question approval |
+| 10 | Tue 5 Jan 2027 | A Data Story with Quarto · Film example and team chart gallery |
+| 11 | Wed 6 Jan 2027 | Choose & Build Your Data Story · Sensitivity check, gallery and rehearsal |
 | 12 | Thu 7 Jan 2027 | Tell Your Data Story · Seven-minute presentation, three-minute Q&A and individual reflection |
 
 ### Day 8 · Independent preparation
@@ -32,7 +32,9 @@ Use day08.R as a reading guide or open notebooks/day08.ipynb. You can complete t
 
 ### Days 9–12 · Team workflow
 
-In the last 20 minutes of Day 9, request approval for your team's question and data source. Record the decision in templates.md. For Day 10, render story.qmd in local RStudio, then build a page for the approved project. If approval is pending, work through the supplied WISE examples only.
+On Day 9, audit the simulated reply in day09.R, then open day09_clusters.R. See how grouping 24 hours differs from predicting busy hours. You can try the same comparison in hours.qmd. Clustering is optional for your own project.
+
+On Days 9–11 reserve 11:30–12:30 for [WISE Team Lab](https://docs.google.com/presentation/d/1he-RRdFagKZkuLExdlOiZuao02BtHm11BKMzPVAf69c/edit). Use the divider for the day. Build for 25 minutes, post for 5, visit two teams for 10, revise for 15 and save for 5. Day 9 teams request instructor approval from 11:45 and record the decision on their slide. For Day 10, render story.qmd in local RStudio, then build a page for the approved project. If approval is pending, work through the supplied WISE examples only.
 
 Day 11 has two parts in one class. Part A is an optional reference for the canvas and prototype. Use day11_choose.R, notebooks/day11_choose.ipynb or recall/day11_choose.R. Part B is the main studio. Use day11.R, notebooks/day11.ipynb or recall/day11.R with team.qmd. Save a reproducible draft and rehearse before the Day 12 showcase.
 

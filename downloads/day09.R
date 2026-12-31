@@ -8,7 +8,7 @@
 #
 # Monday, 4 January 2027 · Live class. Audit the simulated AI response using Seoul
 # bike data. Bring your individual candidate for the team approval discussion in the
-# last 20 minutes.
+# last hour. At 10:40 use day09_clusters.R, also included below.
 # Simulated reply to audit · “Seoul averaged 704.6 rentals per operating hour. The
 # 295 zero hours show that nobody wanted bikes. Stations near universities were
 # busiest. The 18:00 peak proves students commute home then.”
@@ -241,12 +241,73 @@ check("Rainy hours average about 167", round(min(rain_check$average)) == 167)
 # for before using it?
 
 
-# Team question approval ----
-# Use the last 20 minutes for your team proposal. Compare Day 8 candidates and select
-# one question your team can answer. Document the dataset and source, the question
-# and why it matters. Explain one planned quality check.
+# 10:40 · Group hours without a target label ----
+# Day 9 | Which clock hours look alike?
+# Run in WISE.Rproj. Start with the same classroom CSV used on Day 7.
+# One row in bike represents one citywide date and hour.
+library(tidyverse)
+bike <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
+operating <- bike |> filter(functioning_day)
 
-# For external proposals, show the public source, terms of use, size and variable
-# descriptions. Ask the instructor to review the question and source. Record approval
-# or requested changes, the review date and the next step. While approval is pending,
-# use only a WISE sample. Do not begin external data analysis before approval.
+# A. Give each clock hour two coordinates. Keep holidays on their calendar day.
+profiles <- operating |>
+  mutate(weekend = weekday %in% c("Saturday", "Sunday")) |>
+  group_by(hour) |>
+  summarise(mon_fri = mean(bike_count[!weekend]),
+            sat_sun = mean(bike_count[weekend]),
+            .groups = "drop") |>
+  arrange(hour)
+profiles |> filter(hour %in% c(8, 19)) |> print()
+stopifnot(nrow(profiles) == 24, !anyNA(profiles))
+
+# B. Use the two means as features. The clock hour identifies each point.
+# Pick starting profiles explicitly so the class can reproduce the display.
+x <- as.matrix(select(profiles, mon_fri, sat_sun))
+starts <- match(c(4, 18, 12), profiles$hour)
+fit2 <- kmeans(x, centers = x[starts[1:2], ], algorithm = "Lloyd")
+fit3 <- kmeans(x, centers = x[starts, ], algorithm = "Lloyd")
+groups <- profiles |>
+  mutate(k2 = fit2$cluster, k3 = fit3$cluster)
+groups |> filter(hour %in% c(8, 19)) |> print()
+print(fit2$size)
+print(fit3$size)
+print(round(fit3$centers, 1))
+
+# C. Each panel has its own group labels. Compare membership within each panel.
+panel <- groups |>
+  pivot_longer(c(k2, k3), names_to = "choice", values_to = "group")
+chart <- ggplot(panel, aes(mon_fri, sat_sun)) +
+  geom_point(aes(colour = factor(group), shape = factor(group)), size = 3) +
+  geom_text(data = filter(panel, hour %in% c(8, 19)),
+            aes(label = sprintf("%02d:00", hour)), nudge_y = 90) +
+  facet_wrap(~choice, nrow = 1) +
+  coord_equal(xlim = c(0, 1800), ylim = c(0, 1400)) +
+  labs(x = "Mon–Fri mean rentals per operating hour",
+       y = "Sat–Sun mean rentals per operating hour",
+       colour = "Group", shape = "Group") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom")
+print(chart)
+# Which hours stay together? What can these groups tell you about trip purpose?
+# No Busy/Quiet label entered the fit. There is no known group answer to score.
+# Source: WISE classroom copy of Seoul Bike Sharing Demand (UCI, 10.24432/C5F62R).
+
+# Last hour · Day 9 ----
+# 11:30–11:55 · Compare your Day 8 candidates. Choose a reader, a question and
+# a source. Explain the unit, inclusion rule, why the question matters and one
+# quality check. Request instructor approval from 11:45. For external data,
+# check the documentation and reuse terms first. Work with WISE examples while
+# waiting for approval.
+#
+# 11:55–12:00 · Post one slide in the Day 9 section of WISE Team Lab. Keep
+# earlier work intact.
+#
+# 12:00–12:10 · Gallery Walk. Visit the next two teams, wrapping from 10 to 1.
+# Leave one comment on each slide. Can the proposed data answer the question?
+# Name one field you would need.
+#
+# 12:10–12:25 · Record the revision and instructor decision. If pending, ask
+# for a WISE fallback before analysis.
+#
+# 12:25–12:30 · Record what changed, save your files and agree who opens them
+# next time.

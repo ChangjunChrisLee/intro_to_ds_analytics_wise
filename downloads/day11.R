@@ -201,3 +201,21 @@ check("No shuffle beats the real gap", sum(abs(shuffled) >= real_gap) == 0)
 
 # Exit · A headline stays positive after reweighting, but the gap halves. What should
 # you report?
+
+# Last hour · Day 11 ----
+# 11:30–11:55 · Rehearse once for seven minutes plus three minutes of
+# questions. Show how one change affects the result. Prepare to answer the
+# strongest objection in a second timed rehearsal.
+#
+# 11:55–12:00 · Post one slide in the Day 11 section of WISE Team Lab. Keep
+# earlier work intact.
+#
+# 12:00–12:10 · Gallery Walk. Visit the next two teams, wrapping from 10 to 1.
+# Leave one comment on each slide. Which assumption could change the
+# conclusion? Ask a question the team can answer with the two results.
+#
+# 12:10–12:25 · Allow five minutes to repair the answer, then run the full 7 +
+# 3 again.
+#
+# 12:25–12:30 · Record what changed, save your files and agree who opens them
+# next time.
