@@ -23,7 +23,22 @@ check <- function(label, ok) {
 }
 
 
-# Restart and recover ----
+# 09:00–09:15   Would your claim survive a different rule?
+# Start with yesterday’s feedback. In the film example, the count changed from 89 to
+# 60 of 146 when the threshold moved from 10 to 15 points. Would changing the
+# summary reverse a comparison?
+#
+# Open hours.qmd beside data/ in RStudio. Confirm data/travel_seoul_bikes.csv is
+# present. Render once with measure set to "mean", then with "median". Compare 19:00
+# minus 08:00 on weekdays and weekends. Which sign changes?
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day11/b11-1
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/downloads/data/travel_seoul_bikes.csv
+
+# Use your own Day 10 report throughout the studio. The Steam code below is an
+# optional worked example. If you try it, run the games import first. Mark your own
+# data source, unit and check in your project.
+
+# 09:15–09:35   Restart and recover ----
 # Predict · What result should the analyst expect before running anything?
 library(tidyverse)
 games <- read_csv("data/games_steam.csv", show_col_types = FALSE)
@@ -38,7 +53,24 @@ games |>
 
 
 
-# See how weighting changes a question ----
+# 09:35–10:00   Make the comparison visible ----
+# Choose one comparison. Show the eligible counts, the unit and the summary. A
+# boxplot uses the individual rows. A two-row summary cannot show how the values
+# vary within a group.
+sample_games <- games |>
+  mutate(plan = if_else(is_free, "Free", "Paid"))
+sample_games |>
+  group_by(plan) |>
+  summarise(titles = n(), typical = median(positive_pct),
+            .groups = "drop")
+
+prototype <- ggplot(sample_games, aes(plan, positive_pct)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Positive reviews per title (%)",
+       title = "Steam sample, July 2026")
+prototype
+
+# 10:00–10:30   See how weighting changes a question ----
 # Predict · Will pooling move the answer closer to 90% or 50%?
 tiny <- tibble(positive = c(9, 1), reviews = c(10, 2))
 tiny |>
@@ -83,7 +115,9 @@ rates
 
 
 
-# Choose a visual sequence ----
+# 10:30–10:40   Break ----
+
+# 10:40–11:05   Choose a visual sequence ----
 # Predict · What does your second visual add that a sentence could not?
 rates |>
   pivot_longer(cols = c(typical, avg, pooled),
@@ -100,48 +134,14 @@ rates |>
 
 
 
-# Make the report auditable ----
+# 11:05–11:30   Make the report auditable ----
 # Predict · If your input uses several rows per title, should a title-level uniqueness
 # check pass?
 
 
-# Try · Save a copy beside data. Replace the example with your own question, source,
-# code, figure, check, implications and credit. Render in a fresh session. For an
-# intentionally different unit, write an appropriate test and explain it.
-# Write your attempt here.
-
-
-
-# Review another team’s work ----
-# Predict · Which claim would an informed skeptic challenge first?
-
-
-# Try · Exchange drafts. For each criterion, label one item clear or needs work and
-# identify a line or chart as evidence. Give the team one priority revision, one
-# question and one result you verified independently.
-# Write your attempt here.
-
-
-
-# Rehearse with a timer ----
-# Predict · Which sentence will you drop if the opening runs long?
-
-
-# Try · Draft a speaking order. Practise a seven-minute talk and three minutes of questions. Record the end time, first unclear term
-# and one audience question from your listener.
-# Write your attempt here.
-
-
-
-# Freeze a reproducible draft ----
-# Predict · Does the presentation use numbers from the latest render?
-
-
-# Try · Compare every displayed number with your report. Save a contribution record and
-# disclose AI use and checks. Give one teammate the job of opening the files on a second
-# machine or in a clean folder.
-# Write your attempt here.
-
+# Try · Continue in your Day 10 QMD. Trace one result from the input through a filter and
+# summary to the chart and sentence. Render in a fresh session. If the result
+# changes, explain why. Use team.qmd as an optional example.
 
 # Extra · Build the comparison and chart ----
 # Level up. Put the group sizes in your chart or your caption. Does the comparison
@@ -187,35 +187,39 @@ check("Paid leads at every cut-off", all(gaps_by_cutoff$gap > 0))
 
 check("No shuffle beats the real gap", sum(abs(shuffled) >= real_gap) == 0)
 
-# Extra · Rehearse twice and edit ----
-# Level up. Your timer says six minutes and you haven’t shown the chart. What do you
-# cut?
+# Day 11 · Team work and Gallery Walk ----
 
+# Day 11 · WISE Team Lab
+# https://docs.google.com/presentation/d/1he-RRdFagKZkuLExdlOiZuao02BtHm11BKMzPVAf69c/edit#slide=id.wise11_intro
 
-
-# Further study · Rows or people? ----
-# Your data has one row per purchase, and some customers buy twice. You wrote “60%
-# of customers chose the free plan”. What is wrong, and how would you fix it?
-
-
-
-# Exit · A headline stays positive after reweighting, but the gap halves. What should
-# you report?
-
-# Last hour · Day 11 ----
-# 11:30–11:55 · Rehearse once for seven minutes plus three minutes of
-# questions. Show how one change affects the result. Prepare to answer the
-# strongest objection in a second timed rehearsal.
+# 11:30–11:45 · Plan the argument. Assign speakers, a timer and someone to question
+# the claim. Cover the reader, source, comparison, evidence, limitation and action.
+# What would change your mind?
 #
-# 11:55–12:00 · Post one slide in the Day 11 section of WISE Team Lab. Keep
-# earlier work intact.
+# 11:45–11:55 · First rehearsal. Present for seven minutes and take three minutes of
+# questions. Record when your first result appears, one unclear term and a question.
+
+# 11:55–12:00 · Post one slide for Day 11. Choose your team number and add members.
+# Show the claim, both estimates with n and units, one reason to keep or narrow the
+# claim, and a limitation. Reserve the final box for your answer and rehearsal
+# times. Keep earlier slides intact.
+
+# 12:00–12:10 · Gallery Walk. Give five minutes to each of the next two team
+# numbers. After Team 10, continue with Team 1. Ask which assumption could change
+# the conclusion. Point to one of the two estimates. Leave one comment on each
+# slide. If comments are unavailable, give the teams your questions directly.
+
+# 12:10–12:15 · Address the hardest question. Write one sentence with a number and
+# one with a limitation. Revise the report, talk and team slide together.
 #
-# 12:00–12:10 · Gallery Walk. Visit the next two teams, wrapping from 10 to 1.
-# Leave one comment on each slide. Which assumption could change the
-# conclusion? Ask a question the team can answer with the two results.
-#
-# 12:10–12:25 · Allow five minutes to repair the answer, then run the full 7 +
-# 3 again.
-#
-# 12:25–12:30 · Record what changed, save your files and agree who opens them
-# next time.
+# 12:15–12:25 · Second rehearsal. Run the seven-minute talk and three minutes of
+# questions again. Have another teammate answer the gallery question first. Record
+# the actual timing.
+
+# 12:25–12:30 · Check the displayed numbers against the latest report. Save the
+# rehearsed slides, QMD, HTML, permitted data or access instructions, credits,
+# contributions and AI disclosure. Keep an offline copy and name the person who will
+# open it tomorrow. No separate upload today.
+
+# Exit · A headline stays positive after reweighting, but the gap halves. What
+# should you report?

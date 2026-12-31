@@ -210,7 +210,7 @@ repair <- ggplot(scores, aes(x = group, y = score)) +
 repair
 
 # Try · Add `labs()` to a new object named `after`. Include a finding in the title,
-# identify the score and unit, and credit the film sample and year. Save the PNG with an
+# identify the score and unit, and credit the film sample and year. Save 03-after.png with an
 # explicit `plot` argument. Let a classmate recover the direction and approximate gap.
 # Write your attempt here.
 
@@ -269,8 +269,11 @@ pairs_plot
 # Stretch · Choose a different cutoff for large disagreement before running the code.
 # Report how many titles change groups. Explain why the underlying ratings do not
 # change.
-# Submit · Submit the original and revised PNGs, an R script that generates both, and
+# Keep · Save 03-before.png and 03-after.png, an R script that generates both, and
 # your short design rationale. In the rationale, explain when you would use the paired
 # film plot instead.
+# 03-before.png is the draft. After you create the revised plot named after, use
+# ggsave("03-after.png", plot = after, width = 7, height = 4)
+# Show your work in class and keep a local copy. No separate upload.
 # Exit · A club keeps only the average audience and critic scores. Can it reconstruct
 # how many titles scored higher with audiences? Give a two-film counterexample.

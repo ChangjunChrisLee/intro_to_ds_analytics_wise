@@ -20,7 +20,9 @@ function route(){
  const aim=spot?document.getElementById(spot):null;
  if(aim){if(aim.tagName==='DETAILS'){aim.hidden=false;aim.open=true}aim.scrollIntoView()}else window.scrollTo(0,0)
 }
-function dl(name,version){const a=document.createElement('a');a.href='downloads/'+name+(version?'?v='+version:'');a.download=name.split('/').pop();document.body.appendChild(a);a.click();a.remove()}
+function dl(name,version){const a=document.createElement('a');a.href='downloads/'+name+(version?'?v='+version:'');const filename=name.split('/').pop();
+ a.download=name.startsWith('recall/') && name!=='recall/day08.R' ? filename.replace(/\.R$/, '_recall.R') : filename;
+ document.body.appendChild(a);a.click();a.remove()}
 function show(idx){
  const menu=$('#slides'),count=menu.options.length;
  const current=Math.max(0,Math.min(count-1,idx));

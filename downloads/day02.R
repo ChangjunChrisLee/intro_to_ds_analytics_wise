@@ -265,11 +265,12 @@ saved |> count(status)
 # Without changing `clean`, compare `mean(clean$minutes, na.rm = TRUE)` with
 # `mean(replace_na(clean$minutes, 0))`. Explain which assumption changes, then propose
 # one improvement to the survey form that would reduce future cleaning.
-# Submit · Submit `survey_clean.csv` plus a brief quality log. For each issue, record an
+# Keep · Save `survey_clean.csv` and a brief quality log. For each issue, record an
 # example ID, your decision, the number of affected records and a check. Cover the
 # export retry, country spelling and unmatched code, missing responses, the out-of-range
 # value and genuine zeros. End with your headline, denominator, uncertainty and one peer
 # clarification. Keep the script so you can reproduce the export.
+# Show your work in class and keep a local copy. No separate upload.
 # Exit · A new respondent reports 0 minutes and gives an unknown country code. What
 # happens to the overall usable denominator, the count reaching at least one hour and
 # the named-country comparison? Explain each change in plain language.

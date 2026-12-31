@@ -22,3 +22,6 @@ world <- read_csv("data/global_gapminder.csv", show_col_types = FALSE)
 # 4 Write two lists with the same median and IQR but different lowest values. ----
 
 
+
+# Keep your script and chart for Day 6. No separate upload.
+# Optional · Compare the 2007 median gap with and without Afghanistan and Haiti.

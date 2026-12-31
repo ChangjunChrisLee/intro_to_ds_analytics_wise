@@ -1,4 +1,5 @@
 # Day 11 · Choose & Build Your Data Story · Part A · Recall practice
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day11
 # Wednesday, 6 January 2027 · Optional reference for choosing a comparison and
 # prototyping a chart. Revisit your Day 9 approval and Day 10 draft. Use only the
 # sections you need, then continue with day11.R, Part B.

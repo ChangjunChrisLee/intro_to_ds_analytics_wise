@@ -6,6 +6,7 @@
 # Group the rows · https://r4ds.hadley.nz/data-transform.html#group_by
 # Compare distributions · https://r4ds.hadley.nz/data-visualize.html#a-numerical-and-a-categorical-variable
 #
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day11
 # Wednesday, 6 January 2027 · Optional reference for choosing a comparison and
 # prototyping a chart. Revisit your Day 9 approval and Day 10 draft. Use only the
 # sections you need, then continue with day11.R, Part B.

@@ -1,4 +1,7 @@
 # Day 6 · Data Detective Challenge · Recall practice
+# Work individually. Compare two groups on one chart. Verify one number a second way
+# and explain one choice you changed or kept. Use the current Day 6 checklist.
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day6/finish6
 # Choose ONE format for the same credit. Keep the ZIP at or below 10 MB.
 # Recommended Quarto: detective.qmd + detective.html (self-contained).
 # Traditional: one-page story.pdf + chart.png + detective.R.

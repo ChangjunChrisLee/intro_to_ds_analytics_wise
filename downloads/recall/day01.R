@@ -2,14 +2,26 @@
 # Work from the questions. Use the lesson if stuck.
 # Files: data/media_day.csv
 
-# 09:00–09:15   What does a play count measure? ----
+# 09:00–09:15   Course introduction ----
+# Meet your classmates and complete the team survey in the opening slides.
+# Day 6 is an individual investigation. Show two groups on one chart and verify one
+# number a second way. Follow the Day 6 checklist for the files and deadline.
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day6/finish6
+
+# 09:15–09:22   What does a play count measure? ----
+# Station A played the song 100 times in 2,000 slots. Station B played it 60 times
+# in 600 slots. Which played it more often? Which had the higher share of slots?
 # On paper, divide the song count by all slots at that station. Tell a partner what each
 # denominator includes. Then name a measurement from your major that could be
 # misleading.
 
 
 
-# 09:15–09:30   Read three records before opening R ----
+# 09:22–09:30   Read three records before opening R ----
+# Each record gives an alias, day type, music minutes and video minutes.
+# A01 · Class · 20 · 60
+# A02 · Class · 35 · 45
+# A03 · Class · 65 · 20
 # Write one question that uses two columns. Circle a case and say its value with a unit.
 # Ask your partner to rewrite an unanswerable question using what is measured.
 
@@ -76,7 +88,7 @@
 
 
 # 12:25–12:30   A zero and a blank ----
-# Hand in your chart and sentence. Then answer the exit question below on your own.
+# Show your chart and sentence to a partner. Then answer the exit question below on your own.
 
 
 
@@ -84,9 +96,10 @@
 # minutes exceed commute minutes. Explain why subtracting commute time from listening
 # time cannot reliably measure music at home. What extra field would make that question
 # easier?
-# Submit · My data selfie · use one alias. Include your question, alias and
+# Keep · My data selfie · use one alias. Include your question, alias and
 # day type, a chart with units, one comparison with numbers and one sentence about what
 # the chart cannot show. Keep your own R script with the chart.
+# Show your work in class and keep a local copy. No separate upload.
 # Exit · A new student has 0 music minutes and a blank video field. Which value can you
 # count as zero? Write a question you can still answer about this record and one you
 # must postpone.

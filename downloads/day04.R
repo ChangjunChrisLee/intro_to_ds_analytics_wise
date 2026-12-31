@@ -12,6 +12,11 @@ check <- function(label, ok) {
 }
 
 
+# 09:00–09:15   Which line would you join? ----
+# Class starts in ten minutes. The last five waits at the noodle stand were 4, 5, 6,
+# 7 and 8 minutes. At the sandwich stand they were 1, 2, 6, 10 and 11. Both averages
+# are six minutes. Which line would you join? Explain what the average hides.
+
 # 09:15  What if one person waits 38 minutes? ----
 # Vote. Which will move, the mean or the median?
 library(tidyverse)
@@ -89,6 +94,8 @@ check("24 rows, two continents in 12 years", nrow(by_year) == 24)
 check("Five continents", nrow(spread_change) == 5)
 check("Africa grew most", spread_change$continent[which.max(spread_change$change)] == "Africa")
 
+
+# 10:30–10:40   Break ----
 
 # 10:40  Mission 2 · Watch ----
 # Vote. Which box will be taller?
@@ -211,6 +218,12 @@ check("Five African countries found", nrow(above) == 5 && all(above$continent ==
 check("142 countries in 2007", nrow(world07) == 142)
 
 
+# 12:10–12:30   Let a reader challenge one word ----
+# Show your headline to a partner. Does it refer to countries or people? Ask your
+# reader to challenge one word. Keep the revised claim, R script and
+# day04-headline.png for Day 6. No separate upload.
+
+# Optional practice after class ----
 # Further study A · Histogram ----
 # If you double the width of the bars, does the number of diamonds change?
 nrow(diamonds)
@@ -229,7 +242,7 @@ sample07 |>
             by_population = weighted.mean(life_expectancy, population))
 
 
-# Further study C · Sensitivity check ----
+# Optional study C · Sensitivity check ----
 # Without Afghanistan and Haiti, will the median gap grow past one year? Run the
 # Mission 2 Level up first.
 sensitivity <- flags07 |>

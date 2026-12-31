@@ -29,6 +29,9 @@ games |>
 
 
 # 09:15–09:30   Calibrate the audience ----
+# “Charging more makes people happier.” We compared the median share of positive
+# reviews per game for free and paid titles in a single Steam snapshot. Did we
+# observe price changes or measure happiness?
 # Predict · Which two words in that headline overreach?
 
 
@@ -91,21 +94,20 @@ games |>
 # __ by __. If I did not, I verified __ independently.
 # Write your attempt here.
 
-
-
 # 12:20–12:30   Return to the first question ----
-# Predict · What evidence would make you change your recommendation?
+# Share one defensible claim and one unanswered question. Check your team files and
+# personal reflection against the Day 12 checklist.
 
+# https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day12/finish12
+# Submit · Use the Day 12 checklist for the current submission instructions and
+# deadlines.
+#
+# Team · One representative submits the editable Quarto analysis (.qmd), rendered
+# HTML and presentation for the team. Include permitted inputs or access
+# instructions, sources, contributions and AI disclosure. Check that a teammate can
+# reproduce the report.
+#
+# Individual · Each student submits their own reflection separately. Describe one
+# decision, the evidence that informed it and a remaining limitation.
 
-# Try · Share one defensible claim and one unanswered question. Confirm the final team
-# files and individual reflection are ready for the course submission channel.
-# Write your attempt here.
-
-
-
-# Stretch · Write an alternative 30-second explanation for a skeptical expert. Keep the
-# numerical result identical and change only the context and terminology.
-# Submit · Final reproducible data story, presentation and individual reflection.
-# Include the editable analysis and rendered report with permitted data access
-# instructions, sources, contributions and AI disclosure.
 # Exit · Which claim can you defend today, and which one would require a new dataset?

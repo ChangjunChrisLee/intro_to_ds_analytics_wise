@@ -21,6 +21,8 @@ check <- function(label, ok) {
 
 
 # 09:00–09:10   Would you send more bikes tomorrow? ----
+# At 14:00 in Seoul there were 116 rentals at −12.1 °C on 26 January 2018 and
+# 2,128 at 22.8 °C on 19 May. What would you predict for 38.7 °C?
 # Your turn
 # 1. Sketch two curves that both pass through the January and May points. One keeps
 # rising. One turns down.
@@ -176,6 +178,8 @@ afternoons |> slice_max(temperature_c, n = 1)
 
 
 
+# 10:40–10:50   Break ----
+
 # 10:50–11:05   Turn dates into comparable months ----
 # Vote · Would June and August contribute the same number of operating afternoons?
 monthly <- afternoons |>
@@ -320,5 +324,7 @@ check("Dew point is strongest", names(clues)[which.max(abs(unlist(clues)))] == "
 
 
 
+# Show all three charts with captions in class. Keep your R script, charts and one
+# limitation for Day 6. No separate upload.
 # Exit · At 18:00 the summer association is weakly positive. Does that prove the 14:00
 # analysis is wrong? Identify the changed condition and one possible reason it matters.

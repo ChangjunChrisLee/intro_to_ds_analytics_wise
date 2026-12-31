@@ -6,8 +6,9 @@
 # Count correct predictions · https://r4ds.hadley.nz/logicals.html#sec-numeric-summaries-of-logicals
 # Build a wide table · https://r4ds.hadley.nz/data-tidy.html#widening-data
 #
-# Thursday, 31 December 2026 · Prediction lab, team formation and final project
-# brief. Reserve the last 15 minutes for your team.
+# Thursday, 31 December 2026 · Work with your assigned team from the start. Use your
+# prediction results on the team decision board from 11:35, then take part in the
+# Gallery Walk at 12:15.
 # Would a rule based only on the clock help a team spot busy rental hours?
 # A Seoul bike operations team wants to flag hours that might need extra attention. For
 # this exercise, a busy hour means at least 800 recorded rentals across the system. We
@@ -26,7 +27,8 @@ check <- function(label, ok) {
 }
 
 
-# Would you buy this AI? ----
+# 09:00–09:10   Would you buy this AI? ----
+# A vendor gets about 65% right by calling every hour quiet. Which busy hours would you catch?
 # Your turn
 # 1. It’s 07:55. Sort these four into “I know it” and “I don’t know it yet”. The
 # clock time, the rain from 8 to 9, the final number of rentals, a forecast from
@@ -36,7 +38,10 @@ check <- function(label, ok) {
 
 
 
-# Try a decision tree on paper ----
+# 09:10–09:35   Try a decision tree on paper ----
+# Six hours start at 05:00, 06:00, 07:00, 08:00, 09:00 and 10:00. Their rental
+# counts are 100, 230, 740, 920, 810 and 610. Label 800 or more as busy. Each leaf
+# predicts its majority label. If tied, predict quiet.
 # Vote · How many errors would an always-quiet rule make?
 
 
@@ -50,7 +55,7 @@ check <- function(label, ok) {
 
 
 
-# Build one label per operating hour ----
+# 09:35–09:55   Build one label per operating hour ----
 # Vote · How would 799, 800 and 801 be labelled?
 library(tidyverse)
 raw <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
@@ -92,7 +97,7 @@ check("The best cut is 8", splits$cut[which.min(splits$errors)] == 8)
 check("18:00 is the busiest clock hour", by_clock$hour[which.max(by_clock$share)] == 18)
 
 
-# Protect a future test period ----
+# 09:55–10:10   Protect a future test period ----
 # Vote · Which table receives the hour beginning on 1 October at midnight if it is
 # open?
 cutoff <- as.Date("2018-10-01")
@@ -112,7 +117,7 @@ nrow(test)
 check("Nothing lost in the split", nrow(train) + nrow(test) == nrow(hours))
 
 
-# Give a simple guess a fair chance ----
+# 10:10–10:30   Give a simple guess a fair chance ----
 # Vote · What kind of error can a constant quiet rule never make?
 frequency <- train |> count(actual, sort = TRUE)
 frequency
@@ -127,7 +132,21 @@ guess
 
 
 
-# Fit the tree and follow its branches ----
+# Set the costs before testing ----
+# On the six paper hours, the split at 08:00 gives one false alarm. Always quiet
+# misses both busy hours. If a missed rush costs 3 points, two misses cost 6. A
+# wasted dashboard check might cost 1 point, a wasted truck trip 8. Which rule costs
+# less in each setting?
+#
+# Choose a use and agree on two positive costs before seeing the test results.
+# Explain who bears each cost. These are illustrative points. The rental data cannot
+# tell us how much a delay or a truck trip costs.
+
+# 10:30–10:40   Break ----
+
+# 10:40–11:15   Fit the tree and follow its branches ----
+# At each split, the tree seeks groups with more consistent labels.
+# The maximum depth limits how many questions it can ask along a path.
 # Vote · Could two leaves make the same prediction but contain different proportions
 # of busy hours?
 tree <- rpart::rpart(
@@ -170,7 +189,7 @@ check("The deeper tree is slightly better in training", accuracy(tree3) > accura
 check("Your rule matches the tree", mean(my_rule == predict(tree, train, type = "class")) == 1)
 
 
-# Open the test set once ----
+# 11:15–11:25   Open the test set once ----
 # Vote · Will the training majority necessarily remain equally common in October and
 # November?
 labels <- predict(tree, newdata = select(test, hour), type = "class")
@@ -185,12 +204,13 @@ scored |>
 # 1. Turn 668 and 904 into percentages by hand.
 # 2. How many percentage points is the tree ahead?
 # 3. Why must both rules face the same 1,313 hours?
-# Check yourself. You should get 50.9%, 68.9% and a gap of 18.0 points.
+# Check yourself. You should get 50.9%, 68.8% and a gap of 18.0 points.
+# For the gap, calculate 100 * (904 - 668) / 1313 before rounding.
 
 
 
 
-# Count mistakes before recommending an alert ----
+# 11:25–11:35   Count mistakes before recommending an alert ----
 # Vote · Which cell contains a missed rush?
 scored |>
   count(actual, predicted) |>
@@ -206,8 +226,20 @@ scored |>
 
 
 
-# Level up. A false alarm costs 1 and a missed rush costs 3. Which rule is cheaper?
-# What if a false alarm costs 10?
+# Compare both rules on the same test hours. Each prediction can trigger an
+# unnecessary response (false alarm) or fail to flag a busy hour (miss). The
+# predicted row below is the tree.
+errors <- scored |>
+  pivot_longer(c(baseline, predicted),
+               names_to = "rule", values_to = "call") |>
+  group_by(rule) |>
+  summarise(false_alarms = sum(call == "busy" & actual == "quiet"),
+            misses = sum(call == "quiet" & actual == "busy"),
+            .groups = "drop")
+errors
+
+# Baseline has 0 false alarms and 645 misses. Tree has 102 and 307.
+# Return to these totals for the 11:35 team mission.
 
 
 
@@ -227,38 +259,52 @@ check("Weekday share is about 58", round(max(eight$busy_share)) == 58)
 
 check("Season helps most", which.max(clue_scores) == 3)
 
+# Optional · Compare how many operating hours would be labeled busy at 600, 800 and
+# 1,000 rentals. How would a new threshold affect the baseline?
 
-# Write a model card and challenge it ----
-# Vote · Would you send a truck automatically for every alert?
+# Team decision board ----
 
+# Day 7 · WISE Team Lab
+# https://docs.google.com/presentation/d/1he-RRdFagKZkuLExdlOiZuao02BtHm11BKMzPVAf69c/edit#slide=id.wise7_intro
+# 11:35–11:40 · Assign roles for checking the data, operations, costs and riders. A
+# fifth person can coordinate. Combine roles as needed and name one editor.
+#
+# 11:40–11:50 · Check one result independently. How did the two rules perform on the
+# same test hours? Which mistakes matter in your setting?
+#
+# 11:50–12:05 · Use the costs your team agreed on before testing. Replace the two
+# example values. Multiply each count by its cost and add. Change just one cost and
+# compare again.
+fp_cost <- 5  # replace with your team's assumption
+fn_cost <- 3  # replace with your team's assumption
+errors |>
+  mutate(total_cost = fp_cost * false_alarms +
+                      fn_cost * misses)
 
-# Your turn
-# 1. Write a model card in five lines. What it is for. What it knows. How it was
-# tested. What it misses. What you would do with an alert.
-# 2. Swap with a partner. They check one number.
-# 3. Go back to 09:00. What would you ask the start-up now?
+# With the example values 5 and 3, the baseline costs 1,935 points and the tree
+# costs 1,431. What changes if only the false alarm cost rises to 10?
+#
+# 12:05–12:15 · Post one slide. Pick Day 7 and your team number, then add members.
+# Recommend deploy, reject or deploy with conditions for review or dispatch. Show
+# both costs, a test result and what changed in your second scenario. Name a
+# limitation and one extra measurement or safeguard. Citywide rentals cannot tell a
+# driver which station needs a truck.
+#
+# 12:15–12:20 · Gallery Walk. Visit the next two team numbers, wrapping from Team 10
+# to Team 1. Leave one question about evidence or costs on each slide. If commenting
+# is unavailable, bring the questions to the discussion. Edit only your team’s
+# slide.
+#
+# 12:20–12:25 · Discuss one challenge as a class. Keep your slide and comments. No
+# separate upload.
 
-
-# Further study · Move the line · What if “busy” meant 600 or 1,000? ----
-# For the cut-offs 600, 800 and 1,000, find the share of operating hours that would
-# be busy.
-
-
-
-# Exit · A teammate proposes adding the total number of rentals for the predicted day.
-# Is this safe at 08:00? Suggest a replacement.
-
-
-# Team formation and final project brief ----
-# Form your final project team in the last 15 minutes. Choose a shared place for
-# notes and assign someone to record decisions. Each person should suggest a possible
-# audience and decision.
-
-# Choose Your Data Story counts for 40% of the course. Use a WISE dataset or propose
-# an external public source. Explain one question, support a comparison with a clear
-# visual and discuss a limitation. The team showcase on Thursday, 7 January includes
-# seven minutes to present and three minutes for questions.
-
-# Prepare one candidate individually on Day 8. Bring your source, question,
-# motivation and quality check on Day 9. Teams request approval then. Do not analyze
-# an external dataset before instructor approval.
+# 12:25–12:30 · Before you leave, agree where to keep drafts. On 7 January your team
+# has seven minutes to present and three minutes for questions. The final team
+# project and presentation count for 40%.
+#
+# On Day 8, watch both recordings. Individually bring a question, source and date,
+# reason it matters, unit and quality check for Day 9. Wait for approval before
+# analyzing external data.
+#
+# Exit · A teammate wants to use total rentals for the predicted day. Is that known
+# at 08:00? Suggest one usable alternative.

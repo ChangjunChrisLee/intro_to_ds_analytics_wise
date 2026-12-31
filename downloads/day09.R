@@ -1,4 +1,4 @@
-# Day 9 · AI-Assisted and Responsible Data Analysis
+# Day 9 · Checking AI Answers with Data
 #
 # R help · https://changjunchrislee.github.io/intro_to_ds_analytics_wise/#day9/r-day9
 # R for Data Science (2e)
@@ -8,7 +8,7 @@
 #
 # Monday, 4 January 2027 · Live class. Audit the simulated AI response using Seoul
 # bike data. Bring your individual candidate for the team approval discussion in the
-# last hour. At 10:40 use day09_clusters.R, also included below.
+# last hour. At 10:40 run the cluster section here OR day09_clusters.R once.
 # Simulated reply to audit · “Seoul averaged 704.6 rentals per operating hour. The
 # 295 zero hours show that nobody wanted bikes. Stations near universities were
 # busiest. The 18:00 peak proves students commute home then.”
@@ -26,7 +26,7 @@ check <- function(label, ok) {
 }
 
 
-# How many of these four sentences would you publish? ----
+# 09:00–09:15   How many of these four sentences would you publish? ----
 # Your turn
 # 1. For each sentence, name the column you would need.
 # 2. Give each one a first verdict. Can test, can’t test, or partly.
@@ -34,7 +34,7 @@ check <- function(label, ok) {
 
 
 
-# Audit 1 lab · Check the available evidence ----
+# 09:15–09:30   Audit 1 lab · Check the available evidence ----
 # Vote · Would `is.na()` tell you whether a proposed column exists?
 library(tidyverse)
 bike <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
@@ -72,7 +72,7 @@ check("All needed columns exist", all(needed %in% names(bike)))
 check("365 complete days", nrow(per_day) == 365 && all(per_day$rows == 24))
 
 
-# Audit 2 · Reproduce before repairing ----
+# 09:30–09:45   Audit 2 · Reproduce before repairing ----
 # Vote · For the counts 0, 3 and 9, what happens when the zero represents a
 # closure?
 all_hours <- bike |>
@@ -94,7 +94,7 @@ round(all_hours$average, 4)
 check("Reproduced the AI number", round(all_hours$average, 1) == 704.6)
 
 
-# Audit 2 lab · Find the missing condition ----
+# 09:45–10:00   Audit 2 lab · Find the missing condition ----
 # Vote · A new row has a true service flag and zero rentals. Should it enter an
 # operating-hour average?
 bike |>
@@ -114,7 +114,7 @@ check("8,465 operating hours", nrow(operating) == 8465)
 check("Mean is about 729.2", round(mean(operating$bike_count), 1) == 729.2)
 
 
-# Audit 3 · Verify by a second route ----
+# 10:00–10:10   Audit 3 · Verify by a second route ----
 # Vote · What assumption would fail if a closed hour had a positive rental count?
 operating <- bike |> filter(functioning_day)
 direct <- mean(operating$bike_count)
@@ -153,7 +153,7 @@ check("Autumn has the largest gap", by_season$season[which.max(by_season$gap)] =
 check("13 dates with closed hours", nrow(closed_days) == 13)
 
 
-# Audit 3 lab · Debug a convincing peak ----
+# 10:10–10:20   Audit 3 lab · Debug a convincing peak ----
 # Vote · Can a high average at 18:00 establish who took the trips?
 operating |>
   group_by(hour) |>
@@ -170,7 +170,7 @@ operating |>
 
 
 
-# Audit 4 · Ask for help without sharing records ----
+# 10:20–10:30   Audit 4 · Ask for help without sharing records ----
 # Vote · Could an assistant explain the problem using three invented rows?
 toy <- tibble(open = c(FALSE, TRUE, TRUE), rentals = c(0, 3, 9))
 toy |> filter(open) |> summarise(average = mean(rentals))
@@ -199,57 +199,60 @@ toy |> filter(open) |> summarise(average = mean(rentals))
 
 # Level up. How many of the four sentences can be published exactly as written?
 
+# Check one corrected sentence before the break. State the period, unit, denominator
+# and corrected result. Keep your four verdicts, R checks, data credit and AI
+# disclosure. Tell a partner which check you will reuse.
 
+# Optional check 1 · Does the 18:00 peak hold for both weekday and weekend hours?
+# Predict first. Calculate the hourly means on operating dates. Keep the peak for
+# each group in peaks with weekend (TRUE on Saturday and Sunday), hour and average.
+# Can these rows identify students?
+peaks <- operating |>
+  mutate(weekend = weekday %in% c("Saturday", "Sunday")) |>
+  group_by(weekend, hour) |>
+  summarise(average = mean(bike_count), .groups = "drop") |>
+  group_by(weekend) |>
+  slice_max(average, n = 1, with_ties = FALSE) |>
+  ungroup()
+print(peaks)
 
-# Advanced 1. Give the AI’s last sentence a fair test. Compare the busiest hours on
-# weekdays and at weekends. Does the 18:00 peak hold for both? Does that prove
-# anything about students?
-# Check yourself. On weekdays 18:00 leads with about 1,724. At weekends 17:00 leads
-# with about 1,161.
+check("Peaks at 18:00 on weekdays and 17:00 on weekends",
+      nrow(peaks) == 2 && is.logical(peaks$weekend) &&
+      setequal(peaks$weekend, c(FALSE, TRUE)) &&
+      identical(as.numeric(peaks$hour[!peaks$weekend]), 18) &&
+      identical(as.numeric(peaks$hour[peaks$weekend]), 17) &&
+      round(peaks$average[!peaks$weekend]) == 1724 &&
+      round(peaks$average[peaks$weekend]) == 1161)
 
+# Optional check 2 · How do wet and dry hours compare? Save rain_check with rain
+# (TRUE when rainfall_mm > 0) and average. After checking the two means, add a
+# filter for hour == 18 in a separate copy. Would your sentence still hold?
+rain_check <- operating |>
+  group_by(rain = rainfall_mm > 0) |>
+  summarise(average = mean(bike_count), .groups = "drop")
+print(rain_check)
 
-check("Weekday peak is 18:00", peaks$hour[which.max(peaks$average)] == 18)
+check("Average rentals per operating hour in rain and dry weather",
+      nrow(rain_check) == 2 && is.logical(rain_check$rain) &&
+      setequal(rain_check$rain, c(FALSE, TRUE)) &&
+      round(rain_check$average[rain_check$rain]) == 167 &&
+      round(rain_check$average[!rain_check$rain]) == 766)
 
-# Advanced 2. Write a claim that survives. Your turn to be the AI. Compare operating
-# hours with rain and without rain. Write one sentence with two numbers. Then try to
-# break it. Does it still hold if you look only at 18:00?
-# Check yourself. You should get about 167 rentals per hour in the rain and 766 when
-# it is dry. At 18:00 the means are about 265 and 1,657.
+# Optional · Give each of the 24 clock-hour means equal weight. Does that result
+# match the average of all operating hours? Why might they differ?
 
+# 10:30–10:40   Break ----
 
-check("Rainy hours average about 167", round(min(rain_check$average)) == 167)
-
-
-# Run it once more ----
-# Vote · Which statement from the original reply was easiest to believe?
-
-
-# Your turn
-# 1. Restart R and run your script from the top.
-# 2. Check that your corrected sentence has a number, a period and the words
-# “operating hour”.
-# 3. Tell your partner one check you will use in your team project.
-
-
-# Further study · Equal hours · Does each clock hour deserve one vote? ----
-# Find the mean for each clock hour. Then take the mean of those 24 numbers. Compare
-# it with 729.157.
-
-
-
-# Exit · An AI assistant invents a station map from the same file. What would you ask
-# for before using it?
-
-
-# 10:40 · Group hours without a target label ----
-# Day 9 | Which clock hours look alike?
-# Run in WISE.Rproj. Start with the same classroom CSV used on Day 7.
-# One row in bike represents one citywide date and hour.
+# Group hours without a target label ----
+# 10:40–10:55 · On Day 7 we predicted a known label. Here we give each clock hour
+# two coordinates, its mean rentals on weekdays and weekends. Which hours look
+# alike? Compare 08:00 and 19:00 first. Run this section here or in day09_clusters.R
+# once.
 library(tidyverse)
 bike <- read_csv("data/travel_seoul_bikes.csv", show_col_types = FALSE)
 operating <- bike |> filter(functioning_day)
 
-# A. Give each clock hour two coordinates. Keep holidays on their calendar day.
+# Keep holidays on their calendar day.
 profiles <- operating |>
   mutate(weekend = weekday %in% c("Saturday", "Sunday")) |>
   group_by(hour) |>
@@ -260,7 +263,10 @@ profiles <- operating |>
 profiles |> filter(hour %in% c(8, 19)) |> print()
 stopifnot(nrow(profiles) == 24, !anyNA(profiles))
 
-# B. Use the two means as features. The clock hour identifies each point.
+# 10:55–11:15 · Choose K. Start with centers at 04:00 and 18:00, then add noon.
+# Assign each point to its nearest center. Replace each center with its group
+# average and repeat until the assignments settle.
+# Use the two means as features. The clock hour identifies each point.
 # Pick starting profiles explicitly so the class can reproduce the display.
 x <- as.matrix(select(profiles, mon_fri, sat_sun))
 starts <- match(c(4, 18, 12), profiles$hour)
@@ -282,32 +288,45 @@ chart <- ggplot(panel, aes(mon_fri, sat_sun)) +
             aes(label = sprintf("%02d:00", hour)), nudge_y = 90) +
   facet_wrap(~choice, nrow = 1) +
   coord_equal(xlim = c(0, 1800), ylim = c(0, 1400)) +
-  labs(x = "Mon–Fri mean rentals per operating hour",
-       y = "Sat–Sun mean rentals per operating hour",
+  labs(x = "Mon-Fri mean rentals per operating hour",
+       y = "Sat-Sun mean rentals per operating hour",
        colour = "Group", shape = "Group") +
   theme_minimal(base_size = 11) +
   theme(legend.position = "bottom")
 print(chart)
-# Which hours stay together? What can these groups tell you about trip purpose?
-# No Busy/Quiet label entered the fit. There is no known group answer to score.
+# 11:15–11:30 · Check the two plots. With K = 2, 08:00 and 19:00 are together. With
+# K = 3, they split. Which coordinate explains the split? Pick one grouping for a
+# service briefing and name its limit. There are no true group labels to score.
+# These data cannot tell us who rode or why. Clustering is optional for the final
+# project.
 # Source: WISE classroom copy of Seoul Bike Sharing Demand (UCI, 10.24432/C5F62R).
 
-# Last hour · Day 9 ----
-# 11:30–11:55 · Compare your Day 8 candidates. Choose a reader, a question and
-# a source. Explain the unit, inclusion rule, why the question matters and one
-# quality check. Request instructor approval from 11:45. For external data,
-# check the documentation and reuse terms first. Work with WISE examples while
-# waiting for approval.
-#
-# 11:55–12:00 · Post one slide in the Day 9 section of WISE Team Lab. Keep
-# earlier work intact.
-#
-# 12:00–12:10 · Gallery Walk. Visit the next two teams, wrapping from 10 to 1.
-# Leave one comment on each slide. Can the proposed data answer the question?
-# Name one field you would need.
-#
-# 12:10–12:25 · Record the revision and instructor decision. If pending, ask
-# for a WISE fallback before analysis.
-#
-# 12:25–12:30 · Record what changed, save your files and agree who opens them
-# next time.
+# Day 9 · Team work and Gallery Walk ----
+
+# Day 9 · WISE Team Lab
+# https://docs.google.com/presentation/d/1he-RRdFagKZkuLExdlOiZuao02BtHm11BKMzPVAf69c/edit#slide=id.wise9_intro
+
+# 11:30–11:55 · Compare the ideas you brought from Day 8. Choose a reader and a
+# question worth answering. From 11:45, ask the instructor to review the question
+# and source. For external data, check the documentation, permissions, size and
+# fields. Use only the WISE example while waiting for approval.
+
+# 11:55–12:00 · Post one slide for Day 9. Choose your team number and add members.
+# Show the reader, question, reason, source, snapshot date, unit, fields and first
+# quality check. Mark the approval status as pending until confirmed. Keep earlier
+# slides intact.
+
+# 12:00–12:10 · Gallery Walk. Give five minutes to each of the next two team
+# numbers. After Team 10, continue with Team 1. Ask which field supports the
+# proposed comparison. Leave one comment on each slide. If comments are unavailable,
+# give the teams your questions directly.
+
+# 12:10–12:25 · Use the comments to revise the question or explain why it stands.
+# Confirm the approval status with the instructor. If still pending, ask for a WISE
+# fallback before analyzing data.
+
+# 12:25–12:30 · Save the source, decision, revision and first check for Day 10.
+# Agree who will open the file. No separate upload today.
+
+# Exit · An AI assistant invents a station map from the same file. What evidence
+# would you need before using it?
